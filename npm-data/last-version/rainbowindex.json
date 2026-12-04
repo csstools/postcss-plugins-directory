@@ -1,0 +1,226 @@
+{
+	"_id": "rainbowindex@1.0.0",
+	"bin": {
+		"rainbowindex": "dist/cli.mjs"
+	},
+	"bugs": {
+		"url": "https://github.com/rainbowindex/rainbowindex/issues"
+	},
+	"dist": {
+		"shasum": "9e1bf3d0501bbc4ae6bf6bd7daf8c4c27c4221c7",
+		"tarball": "https://registry.npmjs.org/rainbowindex/-/rainbowindex-1.0.0.tgz",
+		"fileCount": 68,
+		"integrity": "sha512-d4joMILYJ7VgmCaOdd+GGlc7n1BVqi2ewWehVFcMK8xjh5D2gxQ5JvxC2MseWHcFcjNDjNbL691k4FqtP0rgqg==",
+		"signatures": [
+			{
+				"sig": "MEQCIFJmA0UC0I9GsiFmiNCctLFsGsVJzTCpMJijAcd+yrWWAiAJ4JuaTpx55XtJXWM7cWjJidS5yZ3vqnb0G2cP0PaL1A==",
+				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+			},
+			{
+				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+				"sig": "MEQCIEp/eLj0HiIC4EVtVoyZT8EKfIxyq6MUEHMNmIclGLRjAiAWZlH8peNS+4mRlJQ2Jr46B1U4EAWGq3S1OFxkdUytJQ=="
+			}
+		],
+		"attestations": {
+			"url": "https://registry.npmjs.org/-/npm/v1/attestations/rainbowindex@1.0.0",
+			"provenance": {
+				"predicateType": "https://slsa.dev/provenance/v1"
+			}
+		},
+		"unpackedSize": 1304788
+	},
+	"main": "./dist/index.mjs",
+	"name": "rainbowindex",
+	"type": "module",
+	"_from": "file:/home/runner/work/_temp/tarball/rainbowindex.tgz",
+	"style": "./dist/index.css",
+	"types": "./dist/index.d.ts",
+	"author": {
+		"url": "https://github.com/rainbowindex",
+		"name": "rainbowindex"
+	},
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
+	"exports": {
+		".": {
+			"node": "./dist/index.mjs",
+			"style": "./dist/index.css",
+			"types": {
+				"browser": "./dist/browser.d.ts",
+				"default": "./dist/index.d.ts"
+			},
+			"browser": "./dist/browser.mjs",
+			"default": "./dist/index.mjs"
+		},
+		"./farm": {
+			"types": "./dist/farm.d.ts",
+			"default": "./dist/farm.mjs"
+		},
+		"./vite": {
+			"types": "./dist/vite.d.ts",
+			"default": "./dist/vite.mjs"
+		},
+		"./editor": {
+			"types": "./dist/editor.d.ts",
+			"default": "./dist/editor.mjs"
+		},
+		"./eslint": {
+			"types": "./dist/eslint.d.ts",
+			"default": "./dist/eslint.mjs"
+		},
+		"./oxlint": {
+			"types": "./dist/oxlint.d.ts",
+			"default": "./dist/oxlint.mjs"
+		},
+		"./recipe": {
+			"types": "./dist/recipe.d.ts",
+			"default": "./dist/recipe.mjs"
+		},
+		"./rollup": {
+			"types": "./dist/rollup.d.ts",
+			"default": "./dist/rollup.mjs"
+		},
+		"./rspack": {
+			"types": "./dist/rspack.d.ts",
+			"default": "./dist/rspack.mjs"
+		},
+		"./esbuild": {
+			"types": "./dist/esbuild.d.ts",
+			"default": "./dist/esbuild.mjs"
+		},
+		"./webpack": {
+			"types": "./dist/webpack.d.ts",
+			"default": "./dist/webpack.mjs"
+		},
+		"./unplugin": {
+			"types": "./dist/unplugin.d.ts",
+			"default": "./dist/unplugin.mjs"
+		},
+		"./index.css": "./dist/index.css",
+		"./package.json": "./package.json",
+		"./tailwind.css": "./dist/tailwind.css",
+		"./themes/*.css": "./dist/themes/*.css"
+	},
+	"license": "MIT",
+	"scripts": {
+		"api": "node scripts/public-api.mjs --check",
+		"gen": "node scripts/generators.mjs",
+		"lint": "biome lint .",
+		"test": "vitest run --project unit",
+		"bench": "pnpm --filter @rainbowindex/bench run bench",
+		"build": "tsup",
+		"check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:compat && pnpm test:artifacts",
+		"format": "biome format --write .",
+		"prepare": "pnpm build",
+		"lint:fix": "biome lint --write .",
+		"bench:cli": "pnpm --filter @rainbowindex/bench run bench:cli",
+		"typecheck": "tsc --noEmit && tsc --noEmit -p __tests__/tsconfig.json && tsc -p scripts",
+		"api:update": "node scripts/public-api.mjs",
+		"test:watch": "vitest",
+		"test:compat": "vitest run --project compat",
+		"bench:parity": "pnpm --filter @rainbowindex/bench run bench:parity",
+		"format:check": "biome format .",
+		"bench:profile": "pnpm --filter @rainbowindex/bench run bench:profile",
+		"test:coverage": "vitest run --coverage --project unit",
+		"examples:build": "pnpm --filter \"@rainbowindex-example/*\" run build && pnpm --filter \"@rainbowindex-example/*\" --if-present run typecheck && node examples/verify.mjs",
+		"prepublishOnly": "pnpm check",
+		"test:artifacts": "pnpm build && vitest run --project artifacts",
+		"test:golden:update": "vitest run __tests__/golden -u"
+	},
+	"version": "1.0.0",
+	"_npmUser": {
+		"name": "GitHub Actions",
+		"email": "npm-oidc-no-reply@github.com",
+		"trustedPublisher": {
+			"id": "github",
+			"oidcConfigId": "c5c98bbe-8bb8-4f6d-bbf7-67a90ac24465"
+		}
+	},
+	"homepage": "https://rainbowindex.dev",
+	"keywords": [
+		"css",
+		"utility-css",
+		"atomic-css",
+		"design-tokens",
+		"design-system",
+		"theming",
+		"dark-mode",
+		"oklch",
+		"fluid-typography",
+		"google-fonts",
+		"postcss",
+		"postcss-plugin",
+		"vite-plugin",
+		"vite-plus",
+		"oxlint",
+		"class-merge",
+		"classnames",
+		"tailwind",
+		"tailwindcss",
+		"cli"
+	],
+	"_resolved": "/home/runner/work/_temp/tarball/rainbowindex.tgz",
+	"_integrity": "sha512-d4joMILYJ7VgmCaOdd+GGlc7n1BVqi2ewWehVFcMK8xjh5D2gxQ5JvxC2MseWHcFcjNDjNbL691k4FqtP0rgqg==",
+	"repository": {
+		"url": "git+https://github.com/rainbowindex/rainbowindex.git",
+		"type": "git"
+	},
+	"_npmVersion": "11.19.1",
+	"description": "CSS-first system for building and maintaining consistent user interfaces",
+	"directories": {},
+	"maintainers": [
+		{
+			"name": "rainbowindex",
+			"email": "me@milo.ag"
+		}
+	],
+	"sideEffects": [
+		"**/*.css"
+	],
+	"_nodeVersion": "24.22.3",
+	"dependencies": {
+		"chokidar": "^5.0.0",
+		"unplugin": "^3.3.0",
+		"tinyglobby": "^0.2.17",
+		"lightningcss": "^1.33.0"
+	},
+	"_hasShrinkwrap": false,
+	"packageManager": "pnpm@12.4.2",
+	"devDependencies": {
+		"tsup": "^8.5.1",
+		"vite": "8.2.2",
+		"oxfmt": "^0.67.0",
+		"eslint": "^10.10.0",
+		"rollup": "^4.63.1",
+		"vitest": "^4.1.11",
+		"esbuild": "^0.28.2",
+		"js-yaml": "^4.3.2",
+		"postcss": "^8.5.28",
+		"webpack": "^5.110.3",
+		"prettier": "^3.9.6",
+		"stylelint": "^17.15.0",
+		"typescript": "^6.0.3",
+		"@types/node": "^25.9.5",
+		"@rspack/core": "^2.2.3",
+		"@biomejs/biome": "^2.5.12",
+		"@capsizecss/metrics": "^4.2.0",
+		"@vitest/coverage-v8": "^4.1.11",
+		"vscode-css-languageservice": "^6.3.10",
+		"vscode-languageserver-textdocument": "^1.0.14"
+	},
+	"peerDependencies": {
+		"vite": "^8.2.2",
+		"postcss": "^8.5.0"
+	},
+	"peerDependenciesMeta": {
+		"vite": {
+			"optional": true
+		}
+	},
+	"_npmOperationalInternal": {
+		"host": "s3://npm-registry-packages-npm-production",
+		"tmp": "tmp/rainbowindex_1.0.0_1796331134167_0.06750388833632104"
+	},
+	"_time": "2026-12-03T20:52:14.290Z"
+}
