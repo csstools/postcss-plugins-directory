@@ -1,10 +1,63 @@
 {
+	"_id": "postcss-sort-media-queries@6.7.2",
+	"bugs": {
+		"url": "https://github.com/yunusga/postcss-sort-media-queries/issues"
+	},
+	"dist": {
+		"shasum": "8a5358fa470da491e9680e3ed43fd1d4d59c1417",
+		"tarball": "https://registry.npmjs.org/postcss-sort-media-queries/-/postcss-sort-media-queries-6.7.2.tgz",
+		"fileCount": 8,
+		"integrity": "sha512-t47JjdCvp1G+tIBVpm3QoeP1yIX5H8mO0vN1RUpFyBKBUiqmW+3e/rnFu1ixY7xkUsHbA6AxBim8isAMpCw8fg==",
+		"signatures": [
+			{
+				"sig": "MEUCIFXZWIy5w4/Akr6ddZSK4uwANXjp/4MFqlReLqYCtkdhAiEAov16xtFms+MMhbsvglVikVS8rjQm1gB7ehrN60UJBKY=",
+				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+			},
+			{
+				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+				"sig": "MEYCIQCglHz41jugkNIWxoarJqR8ZQTBDm4rp5/yq92oYGJNTAIhAKKgvpM6aBJoXk5btZq7WMLhmCEVS4Ddt9RIm8pN+1/M"
+			}
+		],
+		"unpackedSize": 27362
+	},
+	"main": "src/index.js",
 	"name": "postcss-sort-media-queries",
-	"description": "PostCSS plugin for sorting and combining CSS media queries with mobile first / **desktop first methodologies",
-	"version": "6.7.1",
+	"type": "module",
+	"types": "./dist/index.d.ts",
+	"author": {
+		"name": "Yunus Gaziyev",
+		"email": "yunusga@yandex.ru"
+	},
+	"module": "src/index.js",
 	"engines": {
 		"node": ">=20.0.0"
 	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js",
+			"require": "./dist/wrapper.cjs"
+		}
+	},
+	"gitHead": "92a12cf3dc157ab33b686240598b8debd37dec9b",
+	"license": "MIT",
+	"scripts": {
+		"lint": "eslint",
+		"test": "npm run build && vitest run",
+		"build": "npm run build:cjs && cpy \"src/**/*\" dist",
+		"format": "prettier --write .",
+		"prepare": "husky",
+		"coverage": "vitest --coverage",
+		"build:cjs": "esbuild src/index.js --outfile=dist/index.cjs --format=cjs --bundle --platform=node --external:postcss",
+		"test:watch": "vitest --watch"
+	},
+	"version": "6.7.2",
+	"_npmUser": {
+		"name": "yunusga",
+		"email": "yunusga@yandex.ru"
+	},
+	"homepage": "https://yunusga.uz/postcss-sort-media-queries",
 	"keywords": [
 		"postcss",
 		"postcss-plugin",
@@ -22,79 +75,12 @@
 		"css-mqpacker",
 		"node-css-mqpacker"
 	],
-	"author": {
-		"name": "Yunus Gaziyev",
-		"email": "yunusga@yandex.ru"
-	},
-	"license": "MIT",
 	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/yunusga/postcss-sort-media-queries.git"
+		"url": "git+https://github.com/yunusga/postcss-sort-media-queries.git",
+		"type": "git"
 	},
-	"bugs": {
-		"url": "https://github.com/yunusga/postcss-sort-media-queries/issues"
-	},
-	"homepage": "https://yunusga.uz/postcss-sort-media-queries",
-	"type": "module",
-	"main": "src/index.js",
-	"module": "src/index.js",
-	"types": "./dist/index.d.ts",
-	"exports": {
-		".": {
-			"types": "./dist/index.d.ts",
-			"require": "./dist/wrapper.cjs",
-			"import": "./dist/index.js",
-			"default": "./dist/index.js"
-		}
-	},
-	"scripts": {
-		"test": "npm run build && vitest run",
-		"test:watch": "vitest --watch",
-		"coverage": "vitest --coverage",
-		"lint": "eslint",
-		"format": "prettier --write .",
-		"prepare": "husky",
-		"build": "npm run build:cjs && cpy \"src/**/*\" dist",
-		"build:cjs": "esbuild src/index.js --outfile=dist/index.cjs --format=cjs --bundle --platform=node --external:postcss"
-	},
-	"devDependencies": {
-		"@eslint/js": "^10.0.1",
-		"@vitest/coverage-v8": "^4.1.10",
-		"cpy-cli": "^7.0.0",
-		"esbuild": "^0.28.1",
-		"eslint": "^10.7.0",
-		"globals": "^17.7.0",
-		"husky": "^9.1.7",
-		"prettier": "3.9.6",
-		"vitest": "^4.1.10"
-	},
-	"peerDependencies": {
-		"postcss": "^8.5.21"
-	},
-	"dependencies": {
-		"sort-css-media-queries": "^3.0.5"
-	},
-	"gitHead": "fe54c3401637a6b153277a30e038499f87ac827d",
-	"_id": "postcss-sort-media-queries@6.7.1",
-	"_nodeVersion": "24.13.1",
-	"_npmVersion": "11.11.0",
-	"dist": {
-		"integrity": "sha512-NU+cVdLaPMYspggR6JSpk7YdAoRY9Y9jNacHRjA/5vJ0iP6/Stgg2FV82IVnryTQKbtp7B5cQ33KrWbVe07VSQ==",
-		"shasum": "89500dfd51bd9a4230560fef277dcbb72eaba1fb",
-		"tarball": "https://registry.npmjs.org/postcss-sort-media-queries/-/postcss-sort-media-queries-6.7.1.tgz",
-		"fileCount": 8,
-		"unpackedSize": 27284,
-		"signatures": [
-			{
-				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-				"sig": "MEQCICnlHar8e/sDT6pyXSi8tEdaoayz0AgEMxOzOXyZHMvkAiAVfoXyB2hOsVd9952elOoc/cc0g4zNyFZvQQgircxm7A=="
-			}
-		]
-	},
-	"_npmUser": {
-		"name": "yunusga",
-		"email": "yunusga@yandex.ru"
-	},
+	"_npmVersion": "12.0.2",
+	"description": "PostCSS plugin for sorting and combining CSS media queries with mobile first / **desktop first methodologies",
 	"directories": {},
 	"maintainers": [
 		{
@@ -102,10 +88,28 @@
 			"email": "yunusga@yandex.ru"
 		}
 	],
-	"_npmOperationalInternal": {
-		"host": "s3://npm-registry-packages-npm-production",
-		"tmp": "tmp/postcss-sort-media-queries_6.7.1_1784874379785_0.22584540889493288"
+	"_nodeVersion": "24.18.1",
+	"dependencies": {
+		"sort-css-media-queries": "^3.0.5"
 	},
 	"_hasShrinkwrap": false,
-	"_time": "2026-07-24T06:26:19.910Z"
+	"devDependencies": {
+		"husky": "^9.1.7",
+		"eslint": "^10.16.0",
+		"vitest": "^5.1.2",
+		"cpy-cli": "^7.0.0",
+		"esbuild": "^0.28.2",
+		"globals": "^17.15.0",
+		"prettier": "3.10.2",
+		"@eslint/js": "^10.0.1",
+		"@vitest/coverage-v8": "^5.1.2"
+	},
+	"peerDependencies": {
+		"postcss": "^8.5.21"
+	},
+	"_npmOperationalInternal": {
+		"host": "s3://npm-registry-packages-npm-production",
+		"tmp": "tmp/postcss-sort-media-queries_6.7.2_1796527736419_0.5797382115271965"
+	},
+	"_time": "2026-12-06T03:28:56.528Z"
 }
