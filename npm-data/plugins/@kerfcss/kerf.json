@@ -1,9 +1,9 @@
 {
 	"_id": "@kerfcss/kerf",
-	"_rev": "17-a260bd558e5874f5b7bc0089ca0927bc",
+	"_rev": "18-d9ec0a7b17789f145f633395f97bc4fd",
 	"name": "@kerfcss/kerf",
 	"dist-tags": {
-		"latest": "0.11.0"
+		"latest": "0.12.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -1961,12 +1961,40 @@
 			}
 		},
 		"0.11.0": {
-			"_id": "@kerfcss/kerf@0.11.0",
-			"bin": {
-				"kerf": "dist/cli/index.js"
+			"name": "@kerfcss/kerf",
+			"version": "0.11.0",
+			"keywords": [
+				"css",
+				"css-framework",
+				"design-system",
+				"design-tokens",
+				"accessibility",
+				"a11y",
+				"wcag",
+				"contrast",
+				"linter",
+				"vite-plugin",
+				"language-server",
+				"nextjs",
+				"postcss-plugin"
+			],
+			"author": {
+				"name": "SourceCode"
 			},
+			"license": "MIT",
+			"_id": "@kerfcss/kerf@0.11.0",
+			"maintainers": [
+				{
+					"name": "sourcecodespain",
+					"email": "hello@sourcecode.es"
+				}
+			],
+			"homepage": "https://kerfcss.dev",
 			"bugs": {
 				"url": "https://github.com/SourceCodeSpain/kerf/issues"
+			},
+			"bin": {
+				"kerf": "dist/cli/index.js"
 			},
 			"dist": {
 				"shasum": "87c08340f2e208b310fd1d5ade2a5ff2cf15050c",
@@ -1979,8 +2007,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIQC1iGFl1mqBs40T1l9ChsUC6lhaYNASKt5FqiEiZnGBXgIgTB01F6xZZPy1EL2w9gNrsFqrqBfdVu5JdLAAYlg4so4="
+						"sig": "MEUCIQC1iGFl1mqBs40T1l9ChsUC6lhaYNASKt5FqiEiZnGBXgIgTB01F6xZZPy1EL2w9gNrsFqrqBfdVu5JdLAAYlg4so4=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1991,11 +2019,7 @@
 				},
 				"unpackedSize": 925742
 			},
-			"name": "@kerfcss/kerf",
 			"type": "module",
-			"author": {
-				"name": "SourceCode"
-			},
 			"engines": {
 				"node": ">=20"
 			},
@@ -2041,6 +2065,147 @@
 				}
 			},
 			"gitHead": "e0eeea3b7cf8c8bce292f71ff34a8817cc4704bd",
+			"scripts": {
+				"dev": "tsup --watch",
+				"test": "vitest run",
+				"build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsup",
+				"typecheck": "tsc --noEmit",
+				"test:watch": "vitest",
+				"prepublishOnly": "npm run typecheck && npm test && npm run build"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "d10f8e08-d7fe-4038-bd47-d3339dc39c5b"
+				}
+			},
+			"repository": {
+				"url": "git+https://github.com/SourceCodeSpain/kerf.git",
+				"type": "git"
+			},
+			"_npmVersion": "11.21.3",
+			"description": "A CSS framework that enforces your design system and accessibility at build time.",
+			"directories": {},
+			"_nodeVersion": "24.22.3",
+			"dependencies": {
+				"parse5": "^7.3.0"
+			},
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"tsup": "^8",
+				"vite": "^8.4.1",
+				"vitest": "^5.1.2",
+				"postcss": "^8.5.34",
+				"typescript": "^5",
+				"@types/node": "^24"
+			},
+			"peerDependencies": {
+				"vite": ">=6",
+				"@types/react": "*"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"@types/react": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/kerf_0.11.0_1796599714625_0.5950857115068129",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.12.0": {
+			"_id": "@kerfcss/kerf@0.12.0",
+			"bin": {
+				"kerf": "dist/cli/index.js"
+			},
+			"bugs": {
+				"url": "https://github.com/SourceCodeSpain/kerf/issues"
+			},
+			"dist": {
+				"shasum": "e3c6295b4fb21b6f0a007c89fb641171bdf5c67a",
+				"tarball": "https://registry.npmjs.org/@kerfcss/kerf/-/kerf-0.12.0.tgz",
+				"fileCount": 30,
+				"integrity": "sha512-xBdkoxprYxBflXKafbRlHcN2ya0pcjSzgM4fqGb5R7xdI8v77v6Jn6yDKFBb1UljhK07+B4Fkv3x834eD75lLA==",
+				"signatures": [
+					{
+						"sig": "MEQCH0lhqtd2QJZKLiR6Mf12CIfYL0Z8OOSaMOfA6h7BAzMCIQD4zi7I5jDmGcAC/PVvRy7lMWnCK5wRGQPbBV6OxZNTQw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQCre5+Mq+6CC7Povmquwuvr8F7NxwGZXuYkz9WlC0Ob0QIgIOeH91kJdI9z/49ElA8GXvELN3ZVsUfd05BH2FUTItc="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@kerfcss%2fkerf@0.12.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1094989
+			},
+			"name": "@kerfcss/kerf",
+			"type": "module",
+			"author": {
+				"name": "SourceCode"
+			},
+			"engines": {
+				"node": ">=20"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js"
+				},
+				"./jsx": {
+					"types": "./jsx.d.ts"
+				},
+				"./next": {
+					"import": {
+						"types": "./dist/next.d.ts",
+						"default": "./dist/next.js"
+					},
+					"require": {
+						"types": "./dist/next.d.cts",
+						"default": "./dist/next.cjs"
+					}
+				},
+				"./tabs": {
+					"types": "./dist/tabs.d.ts",
+					"import": "./dist/tabs.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js"
+				},
+				"./astro": {
+					"types": "./dist/astro.d.ts",
+					"import": "./dist/astro.js"
+				},
+				"./loader": {
+					"import": "./dist/loader.js",
+					"require": "./dist/loader.cjs"
+				},
+				"./postcss": {
+					"import": {
+						"types": "./dist/postcss.d.ts",
+						"default": "./dist/postcss.js"
+					},
+					"require": {
+						"types": "./dist/postcss.d.cts",
+						"default": "./dist/postcss.cjs"
+					}
+				}
+			},
+			"gitHead": "2513c5a52a98ae41579e2f81c90f7f4d3c4ba881",
 			"license": "MIT",
 			"scripts": {
 				"dev": "tsup --watch",
@@ -2050,7 +2215,7 @@
 				"test:watch": "vitest",
 				"prepublishOnly": "npm run typecheck && npm test && npm run build"
 			},
-			"version": "0.11.0",
+			"version": "0.12.0",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -2073,7 +2238,15 @@
 				"vite-plugin",
 				"language-server",
 				"nextjs",
-				"postcss-plugin"
+				"postcss-plugin",
+				"utility-css",
+				"tailwind-alternative",
+				"dark-mode",
+				"astro",
+				"wordpress",
+				"build-tool",
+				"a11y-linter",
+				"wcag-contrast"
 			],
 			"repository": {
 				"url": "git+https://github.com/SourceCodeSpain/kerf.git",
@@ -2118,13 +2291,13 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/kerf_0.11.0_1796599714625_0.5950857115068129"
+				"tmp": "tmp/kerf_0.12.0_1796697273781_0.11796749398238193"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-04T02:05:39.910Z",
-		"modified": "2026-12-06T23:28:35.162Z",
+		"modified": "2026-12-08T02:34:34.267Z",
 		"0.0.0-stage": "2026-12-04T02:05:39.910Z",
 		"0.1.0": "2026-12-04T02:07:46.881Z",
 		"0.1.3": "2026-12-04T03:06:52.651Z",
@@ -2141,7 +2314,8 @@
 		"0.8.0": "2026-12-05T13:14:21.403Z",
 		"0.9.0": "2026-12-05T22:22:41.479Z",
 		"0.10.0": "2026-12-05T22:44:51.395Z",
-		"0.11.0": "2026-12-06T23:28:34.729Z"
+		"0.11.0": "2026-12-06T23:28:34.729Z",
+		"0.12.0": "2026-12-08T02:34:33.893Z"
 	},
 	"bugs": {
 		"url": "https://github.com/SourceCodeSpain/kerf/issues"
@@ -2164,7 +2338,15 @@
 		"vite-plugin",
 		"language-server",
 		"nextjs",
-		"postcss-plugin"
+		"postcss-plugin",
+		"utility-css",
+		"tailwind-alternative",
+		"dark-mode",
+		"astro",
+		"wordpress",
+		"build-tool",
+		"a11y-linter",
+		"wcag-contrast"
 	],
 	"repository": {
 		"url": "git+https://github.com/SourceCodeSpain/kerf.git",
@@ -2177,11 +2359,12 @@
 			"email": "hello@sourcecode.es"
 		}
 	],
-	"readme": "# Kerf\n\nA CSS framework that enforces your design system and accessibility when you build.\n\nYou describe the system once: a brand hue, a spacing scale, a type scale, colour roles and a few components. In markup you write `s=\"…\"` with words from it; Kerf rewrites that to classes and writes a stylesheet with exactly what your pages use.\n\n```html\n<main s=\"max 1024 pad 24 stack 16 md:grid 3\">\n  <a href=\"/start\" s=\"button primary\">Start</a>\n  <p s=\"text-muted\">No account needed.</p>\n</main>\n```\n\nIt checks the work as it goes. Off-scale values, WCAG contrast failures (against the background each element actually sits on, in light and dark mode), buttons and other interactive components below the tap-target size, form fields without labels, images without alt or without width and height, links in a sentence without an underline, links and buttons with no name, pages without `lang`, a `for` or `aria-labelledby` pointing at an id that isn't there, duplicate ids, blocked zoom, `tabindex` above 0, a control inside another, an `<iframe>` without a title and `outline: none` with no focus ring in its place are build errors (skipped heading levels, personal fields without `autocomplete`, vague link text like \"Read more\", videos without captions and tables without header cells are warnings), with the file, the line and a fix:\n\n```\n✗ src/index.html:2  pad 13 — not in space scale → nearest: 12 or 16\n✗ src/index.html:4  fg:text on bg:accent — contrast 2.2:1, needs 4.5:1 → try on-accent\n```\n\n## Start\n\n```sh\nnpm install --save-dev @kerfcss/kerf\nnpx kerf init\nnpx kerf build          # src/ → dist/, with dist/kerf.css\nnpx kerf build --watch\nnpx kerf build --live   # --watch, and open pages update as you save\nnpx kerf check --json   # diagnostics as JSON, for CI and AI agents\n```\n\n### Without Node\n\nFor PHP, Laravel, WordPress, Django, Rails or plain HTML projects without Node, install the standalone `kerf` binary. It has the same commands, and `kerf lsp` for editors:\n\n```sh\ncurl -fsSL https://kerfcss.dev/install.sh | sh        # Linux, macOS\nirm https://kerfcss.dev/install.ps1 | iex             # Windows (PowerShell)\nkerf init\nkerf build --live\n```\n\nOr `brew install sourcecodespain/kerf/kerf` ([tap](https://github.com/SourceCodeSpain/homebrew-kerf)), or with Scoop: `scoop bucket add kerf https://github.com/SourceCodeSpain/scoop-kerf` then `scoop install kerf/kerf`.\n\nThe install script puts it in `~/.kerf/bin`, which the script adds to your PATH; run it again to update. For a version: `curl -fsSL https://kerfcss.dev/install.sh | KERF_VERSION=0.8.0 sh`; or download the archives from [GitHub releases](https://github.com/SourceCodeSpain/kerf/releases) (with `SHA256SUMS`). Binaries: Linux x64 and arm64 (glibc, and musl for Alpine, which needs `apk add libstdc++ libgcc`), macOS Apple Silicon and Intel, Windows x64. The Vite, Next.js and PostCSS plugins need the npm package.\n\nWith `--live`, pages served by your own server (PHP, Laravel, a static server) connect to Kerf on `localhost:35729` (`--port` to change it): when only CSS changed (your `.css` or the config) the stylesheets are swapped without a reload, when the markup changed (`s=` included) the page reloads, and a failed build shows its errors in the page. The script tag is only added while `--live` runs, and removed when you stop it. Vite and Next.js have their own hot reload.\n\n`kerf init` also writes an `AGENTS.md`, so AI coding agents write `s=` and run the checks.\n\nIn VS Code, the [Kerf extension](https://marketplace.visualstudio.com/items?itemName=kerfcss.kerf), and in WebStorm, PhpStorm and the other JetBrains IDEs, the [Kerf plugin](https://plugins.jetbrains.com/plugin/37065-kerf), show the checks as you type, complete `s=` words from your config, show the CSS on hover and fix problems in one click. Other editors can use `kerf lsp`, a standard language server.\n\nWith Vite:\n\n```js\n// vite.config.js\nimport kerf from \"@kerfcss/kerf/vite\";\nexport default { plugins: [kerf()] };\n```\n\nWith Next.js (Turbopack or webpack), run `npx kerf init` in the app, then:\n\n```js\n// next.config.mjs\nimport withKerf from \"@kerfcss/kerf/next\";\nexport default withKerf({ /* your Next config */ });\n```\n\n```css\n/* app/globals.css */\n@kerf;\n```\n\n`s=` works in server and client components (`.jsx` and `.tsx`, and `.js` or `.mjs` files that use `s=` in JSX; other JavaScript is left alone), errors stop the build and show in the dev overlay, and `kerf-env.d.ts` (from `kerf init`) types the `s` attribute in TSX. With Vite and TypeScript, `kerf init` writes `src/kerf-env.d.ts` the same way; elsewhere, add `/// <reference types=\"@kerfcss/kerf/jsx\" />` to a `.d.ts` file. webpack without Next can use `@kerfcss/kerf/loader` as a `pre` loader, and other tools that run PostCSS `@kerfcss/kerf/postcss` with the same `@kerf;` (it reports CSS problems only: run `npx kerf check` for the markup). From JavaScript, `compile()` from `@kerfcss/kerf` compiles and checks strings ([API](https://kerfcss.dev/docs/tools/#api)).\n\nYour own CSS can use the same scales (`var(--k-space-16)`, `var(--k-text-lg)`, `var(--k-text-muted)`), and `.css` files in your project are checked: off-scale spacing, font sizes and raw colours are warnings, with the variable to use.\n\n`menu` turns a list of links into a panel a button opens on phones and a row from a breakpoint up, with the browser's `popover` and no JavaScript. `tabs` is a row of buttons with a panel for each: the build checks its shape, and `kerf.js` (written next to `kerf.css`, or `import \"@kerfcss/kerf/tabs\"` in a bundled app) adds the roles, ids and arrow keys screen readers expect. Without JavaScript, every panel shows. Buttons that open dialogs and popovers with `command` and `popovertarget` are checked too: a typo or the wrong kind of target is a build error.\n\n`hover:` changes a colour, `round` or `shadow` on hover and keyboard focus (`s=\"card hover:shadow 2\"`), and its contrast is checked too. Changes ease in over 0.15s, and not at all for people who ask for reduced motion.\n\n`prose` styles everything inside it, for content from Markdown or a CMS that can't carry `s=`: headings on your text scale, spacing on your space scale, quotes, lists, code and tables.\n\nStatus messages come in four colours, each tinted for light and dark mode and checked for contrast: `alert danger`, `alert success`, `alert warning` and `alert info` for messages, `badge success` and the rest for labels, and `text-success` and the like for text. Their colours only reach the stylesheet when something uses them.\n\n`<dialog>` gets a panel and a dimmed backdrop; a dialog with no name is an error, and one with no close button a warning. Disabled buttons (`disabled` or `aria-disabled=\"true\"`) look disabled, and `disabled` on a link, where it does nothing, is an error.\n\nImages get a shape with `ratio 16:9`, fill it with `cover` or `contain`, and round with `round` (the brand radius) or `round full`.\n\nPlain HTML pages can share layouts and partials: `<kerf-layout src=\"_layouts/base.html\">` wraps a page, `<kerf-include src=\"_partials/footer.html\">` drops one in, and links to the current page get `aria-current=\"page\"`.\n\nWorks in HTML, PHP, Blade, Twig, Nunjucks, Jinja, Liquid, ERB, EJS, Handlebars, Mustache, Vue, Svelte, Astro and JSX/TSX (and `.js` or `.mjs` files that use `s=` in JSX). Node 20 or later.\n\n## Documentation\n\nhttps://kerfcss.dev/docs/\n",
+	"readme": "# Kerf\n\n[![npm](https://img.shields.io/npm/v/@kerfcss/kerf)](https://www.npmjs.com/package/@kerfcss/kerf) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)\n\n**A CSS framework that enforces your design system and accessibility when you build.** The build fails on off-scale values, low contrast and missing labels, tells you the fix, and ships only the CSS your pages use.\n\n[Website](https://kerfcss.dev) · [Try it in your browser](https://kerfcss.dev/play/) · [Docs](https://kerfcss.dev/docs/) · [Every check](https://kerfcss.dev/docs/checks/) · [Coming from Tailwind](https://kerfcss.dev/docs/tailwind/)\n\nYou describe the system once: a brand hue, a spacing scale, a type scale, colour roles and a few components. In markup you write `s=\"…\"` with words from it; Kerf rewrites that to classes and writes a stylesheet with exactly what your pages use.\n\n```html\n<main s=\"max 1024 pad 24 stack 16 md:grid 3\">\n  <a href=\"/start\" s=\"button primary\">Start</a>\n  <p s=\"text-muted\">No account needed.</p>\n</main>\n```\n\nIt checks the work as it goes, with the file, the line and a fix:\n\n```\n✗ src/index.html:2  pad 13 — not in space scale → nearest: 12 or 16\n✗ src/index.html:4  fg:text on bg:accent — contrast 2.2:1, needs 4.5:1 → try on-accent\n```\n\n- **Your scale:** spacing, type and colours that aren't in your system.\n- **Contrast:** WCAG contrast against the background each element actually sits on, in light and dark mode.\n- **Tap targets:** buttons and other controls below 44px.\n- **Names and labels:** form fields without labels, images without alt, links and buttons with no name, `<iframe>`s without a title.\n- **ARIA and the keyboard:** misspelled roles and `aria-*` attributes, controls inside `aria-hidden`, `role=\"button\"` the keyboard can't reach, `tabindex` above 0, `outline: none` with no focus ring.\n- **The page:** missing `lang` or `<title>`, blocked zoom, duplicate ids, sound that plays on its own, `<meta http-equiv=\"refresh\">` timers.\n- **Warnings** for skipped heading levels, vague link text, videos without captions, small links packed too close together, and more.\n\n[The full list is on the website.](https://kerfcss.dev/docs/checks/) It works with plain HTML, PHP, WordPress, Vite, Next.js, Astro, Vue, React and Svelte, and in VS Code and JetBrains IDEs as you type.\n\nA check that's new in a release reports a warning first, saying when it becomes an error, so an update never fails a build that passed the day before:\n\n```\n! src/index.html:6  role=\"buton\" isn't a role: the browser ignores it (an error from 0.13) → try role=\"button\"\n```\n\n## Start\n\n```sh\nnpm install --save-dev @kerfcss/kerf\nnpx kerf init\nnpx kerf build          # src/ → dist/, with dist/kerf.css\nnpx kerf build --watch\nnpx kerf build --live   # --watch, and open pages update as you save\nnpx kerf check --json   # diagnostics as JSON, for CI and AI agents\n```\n\n### Without Node\n\nFor PHP, Laravel, WordPress, Django, Rails or plain HTML projects without Node, install the standalone `kerf` binary. It has the same commands, and `kerf lsp` for editors:\n\n```sh\ncurl -fsSL https://kerfcss.dev/install.sh | sh        # Linux, macOS\nirm https://kerfcss.dev/install.ps1 | iex             # Windows (PowerShell)\nkerf init\nkerf build --live\n```\n\nOr `brew install sourcecodespain/kerf/kerf` ([tap](https://github.com/SourceCodeSpain/homebrew-kerf)), or with Scoop: `scoop bucket add kerf https://github.com/SourceCodeSpain/scoop-kerf` then `scoop install kerf/kerf`.\n\nThe install script puts it in `~/.kerf/bin`, which the script adds to your PATH; run it again to update. For a version: `curl -fsSL https://kerfcss.dev/install.sh | KERF_VERSION=0.8.0 sh`; or download the archives from [GitHub releases](https://github.com/SourceCodeSpain/kerf/releases) (with `SHA256SUMS`). Binaries: Linux x64 and arm64 (glibc, and musl for Alpine, which needs `apk add libstdc++ libgcc`), macOS Apple Silicon and Intel, Windows x64. The Vite, Next.js and PostCSS plugins need the npm package.\n\nWith `--live`, pages served by your own server (PHP, Laravel, a static server) connect to Kerf on `localhost:35729` (`--port` to change it): when only CSS changed (your `.css` or the config) the stylesheets are swapped without a reload, when the markup changed (`s=` included) the page reloads, and a failed build shows its errors in the page. The script tag is only added while `--live` runs, and removed when you stop it. Vite and Next.js have their own hot reload.\n\n`kerf init` also writes an `AGENTS.md`, so AI coding agents write `s=` and run the checks.\n\nIn VS Code, the [Kerf extension](https://marketplace.visualstudio.com/items?itemName=kerfcss.kerf), and in WebStorm, PhpStorm and the other JetBrains IDEs, the [Kerf plugin](https://plugins.jetbrains.com/plugin/37065-kerf), show the checks as you type, complete `s=` words from your config, show the CSS on hover and fix problems in one click. Other editors can use `kerf lsp`, a standard language server.\n\nWith Vite:\n\n```js\n// vite.config.js\nimport kerf from \"@kerfcss/kerf/vite\";\nexport default { plugins: [kerf()] };\n```\n\nWith Next.js (Turbopack or webpack), run `npx kerf init` in the app, then:\n\n```js\n// next.config.mjs\nimport withKerf from \"@kerfcss/kerf/next\";\nexport default withKerf({ /* your Next config */ });\n```\n\n```css\n/* app/globals.css */\n@kerf;\n```\n\n`s=` works in server and client components (`.jsx` and `.tsx`, and `.js` or `.mjs` files that use `s=` in JSX; other JavaScript is left alone), errors stop the build and show in the dev overlay, and `kerf-env.d.ts` (from `kerf init`) types the `s` attribute in TSX. With Vite and TypeScript, `kerf init` writes `src/kerf-env.d.ts` the same way; elsewhere, add `/// <reference types=\"@kerfcss/kerf/jsx\" />` to a `.d.ts` file. webpack without Next can use `@kerfcss/kerf/loader` as a `pre` loader, and other tools that run PostCSS `@kerfcss/kerf/postcss` with the same `@kerf;` (it reports CSS problems only: run `npx kerf check` for the markup). From JavaScript, `compile()` from `@kerfcss/kerf` compiles and checks strings ([API](https://kerfcss.dev/docs/tools/#api)).\n\nWith Astro:\n\n```js\n// astro.config.mjs\nimport { defineConfig } from \"astro/config\";\nimport kerf from \"@kerfcss/kerf/astro\";\nexport default defineConfig({ integrations: [kerf()] });\n```\n\n`s=` compiles in `.astro` components and in the React, Vue and Svelte components under `src/`, errors stop `astro build` and show in the dev overlay, and the stylesheet is added to every page. In the Vite plugin itself, `include: [\"src\"]` limits the check on start to those folders.\n\nYour own CSS can use the same scales (`var(--k-space-16)`, `var(--k-text-lg)`, `var(--k-text-muted)`), and `.css` files in your project are checked: off-scale spacing, font sizes and raw colours are warnings, with the variable to use.\n\n`menu` turns a list of links into a panel a button opens on phones and a row from a breakpoint up, with the browser's `popover` and no JavaScript. `tabs` is a row of buttons with a panel for each: the build checks its shape, and `kerf.js` (written next to `kerf.css`, or `import \"@kerfcss/kerf/tabs\"` in a bundled app) adds the roles, ids and arrow keys screen readers expect. Without JavaScript, every panel shows. Buttons that open dialogs and popovers with `command` and `popovertarget` are checked too: a typo or the wrong kind of target is a build error.\n\n`hover:` changes a colour, `round` or `shadow` on hover and keyboard focus (`s=\"card hover:shadow 2\"`), and its contrast is checked too. Changes ease in over 0.15s, and not at all for people who ask for reduced motion.\n\n`prose` styles everything inside it, for content from Markdown or a CMS that can't carry `s=`: headings on your text scale, spacing on your space scale, quotes, lists, code and tables.\n\nStatus messages come in four colours, each tinted for light and dark mode and checked for contrast: `alert danger`, `alert success`, `alert warning` and `alert info` for messages, `badge success` and the rest for labels, and `text-success` and the like for text. Their colours only reach the stylesheet when something uses them.\n\n`<dialog>` gets a panel and a dimmed backdrop; a dialog with no name is an error, and one with no close button a warning. Disabled buttons (`disabled` or `aria-disabled=\"true\"`) look disabled, and `disabled` on a link, where it does nothing, is an error.\n\nImages get a shape with `ratio 16:9`, fill it with `cover` or `contain`, and round with `round` (the brand radius) or `round full`.\n\nPlain HTML pages can share layouts and partials: `<kerf-layout src=\"_layouts/base.html\">` wraps a page, `<kerf-include src=\"_partials/footer.html\">` drops one in, and links to the current page get `aria-current=\"page\"`.\n\nWorks in HTML, PHP, Blade, Twig, Nunjucks, Jinja, Liquid, ERB, EJS, Handlebars, Mustache, Vue, Svelte, Astro and JSX/TSX (and `.js` or `.mjs` files that use `s=` in JSX). Node 20 or later.\n\n## Documentation\n\nhttps://kerfcss.dev/docs/\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
 		0,
 		2491,
+		2734,
 		2734
 	]
 }
