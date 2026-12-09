@@ -1,9 +1,9 @@
 {
 	"_id": "rainbowindex",
-	"_rev": "13-aa2cc559d5792e51df9df2d422fd8545",
+	"_rev": "14-425b98e848380a39d6aee79b6987ff8b",
 	"name": "rainbowindex",
 	"dist-tags": {
-		"latest": "1.0.0"
+		"latest": "1.1.0"
 	},
 	"versions": {
 		"0.0.0": {
@@ -1690,12 +1690,48 @@
 			}
 		},
 		"1.0.0": {
-			"_id": "rainbowindex@1.0.0",
-			"bin": {
-				"rainbowindex": "dist/cli.mjs"
+			"name": "rainbowindex",
+			"version": "1.0.0",
+			"keywords": [
+				"css",
+				"utility-css",
+				"atomic-css",
+				"design-tokens",
+				"design-system",
+				"theming",
+				"dark-mode",
+				"oklch",
+				"fluid-typography",
+				"google-fonts",
+				"postcss",
+				"postcss-plugin",
+				"vite-plugin",
+				"vite-plus",
+				"oxlint",
+				"class-merge",
+				"classnames",
+				"tailwind",
+				"tailwindcss",
+				"cli"
+			],
+			"author": {
+				"url": "https://github.com/rainbowindex",
+				"name": "rainbowindex"
 			},
+			"license": "MIT",
+			"_id": "rainbowindex@1.0.0",
+			"maintainers": [
+				{
+					"name": "rainbowindex",
+					"email": "me@milo.ag"
+				}
+			],
+			"homepage": "https://rainbowindex.dev",
 			"bugs": {
 				"url": "https://github.com/rainbowindex/rainbowindex/issues"
+			},
+			"bin": {
+				"rainbowindex": "dist/cli.mjs"
 			},
 			"dist": {
 				"shasum": "9e1bf3d0501bbc4ae6bf6bd7daf8c4c27c4221c7",
@@ -1708,8 +1744,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIEp/eLj0HiIC4EVtVoyZT8EKfIxyq6MUEHMNmIclGLRjAiAWZlH8peNS+4mRlJQ2Jr46B1U4EAWGq3S1OFxkdUytJQ=="
+						"sig": "MEQCIEp/eLj0HiIC4EVtVoyZT8EKfIxyq6MUEHMNmIclGLRjAiAWZlH8peNS+4mRlJQ2Jr46B1U4EAWGq3S1OFxkdUytJQ==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1719,6 +1755,195 @@
 					}
 				},
 				"unpackedSize": 1304788
+			},
+			"main": "./dist/index.mjs",
+			"type": "module",
+			"_from": "file:/home/runner/work/_temp/tarball/rainbowindex.tgz",
+			"style": "./dist/index.css",
+			"types": "./dist/index.d.ts",
+			"engines": {
+				"node": "^20.19.0 || >=22.12.0"
+			},
+			"exports": {
+				".": {
+					"node": "./dist/index.mjs",
+					"style": "./dist/index.css",
+					"types": {
+						"browser": "./dist/browser.d.ts",
+						"default": "./dist/index.d.ts"
+					},
+					"browser": "./dist/browser.mjs",
+					"default": "./dist/index.mjs"
+				},
+				"./farm": {
+					"types": "./dist/farm.d.ts",
+					"default": "./dist/farm.mjs"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"default": "./dist/vite.mjs"
+				},
+				"./editor": {
+					"types": "./dist/editor.d.ts",
+					"default": "./dist/editor.mjs"
+				},
+				"./eslint": {
+					"types": "./dist/eslint.d.ts",
+					"default": "./dist/eslint.mjs"
+				},
+				"./oxlint": {
+					"types": "./dist/oxlint.d.ts",
+					"default": "./dist/oxlint.mjs"
+				},
+				"./recipe": {
+					"types": "./dist/recipe.d.ts",
+					"default": "./dist/recipe.mjs"
+				},
+				"./rollup": {
+					"types": "./dist/rollup.d.ts",
+					"default": "./dist/rollup.mjs"
+				},
+				"./rspack": {
+					"types": "./dist/rspack.d.ts",
+					"default": "./dist/rspack.mjs"
+				},
+				"./esbuild": {
+					"types": "./dist/esbuild.d.ts",
+					"default": "./dist/esbuild.mjs"
+				},
+				"./webpack": {
+					"types": "./dist/webpack.d.ts",
+					"default": "./dist/webpack.mjs"
+				},
+				"./unplugin": {
+					"types": "./dist/unplugin.d.ts",
+					"default": "./dist/unplugin.mjs"
+				},
+				"./index.css": "./dist/index.css",
+				"./package.json": "./package.json",
+				"./tailwind.css": "./dist/tailwind.css",
+				"./themes/*.css": "./dist/themes/*.css"
+			},
+			"scripts": {
+				"api": "node scripts/public-api.mjs --check",
+				"gen": "node scripts/generators.mjs",
+				"lint": "biome lint .",
+				"test": "vitest run --project unit",
+				"bench": "pnpm --filter @rainbowindex/bench run bench",
+				"build": "tsup",
+				"check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test && pnpm test:compat && pnpm test:artifacts",
+				"format": "biome format --write .",
+				"prepare": "pnpm build",
+				"lint:fix": "biome lint --write .",
+				"bench:cli": "pnpm --filter @rainbowindex/bench run bench:cli",
+				"typecheck": "tsc --noEmit && tsc --noEmit -p __tests__/tsconfig.json && tsc -p scripts",
+				"api:update": "node scripts/public-api.mjs",
+				"test:watch": "vitest",
+				"test:compat": "vitest run --project compat",
+				"bench:parity": "pnpm --filter @rainbowindex/bench run bench:parity",
+				"format:check": "biome format .",
+				"bench:profile": "pnpm --filter @rainbowindex/bench run bench:profile",
+				"test:coverage": "vitest run --coverage --project unit",
+				"examples:build": "pnpm --filter \"@rainbowindex-example/*\" run build && pnpm --filter \"@rainbowindex-example/*\" --if-present run typecheck && node examples/verify.mjs",
+				"prepublishOnly": "pnpm check",
+				"test:artifacts": "pnpm build && vitest run --project artifacts",
+				"test:golden:update": "vitest run __tests__/golden -u"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "c5c98bbe-8bb8-4f6d-bbf7-67a90ac24465"
+				}
+			},
+			"_resolved": "/home/runner/work/_temp/tarball/rainbowindex.tgz",
+			"_integrity": "sha512-d4joMILYJ7VgmCaOdd+GGlc7n1BVqi2ewWehVFcMK8xjh5D2gxQ5JvxC2MseWHcFcjNDjNbL691k4FqtP0rgqg==",
+			"repository": {
+				"url": "git+https://github.com/rainbowindex/rainbowindex.git",
+				"type": "git"
+			},
+			"_npmVersion": "11.19.1",
+			"description": "CSS-first system for building and maintaining consistent user interfaces",
+			"directories": {},
+			"sideEffects": [
+				"**/*.css"
+			],
+			"_nodeVersion": "24.22.3",
+			"dependencies": {
+				"chokidar": "^5.0.0",
+				"unplugin": "^3.3.0",
+				"tinyglobby": "^0.2.17",
+				"lightningcss": "^1.33.0"
+			},
+			"_hasShrinkwrap": false,
+			"packageManager": "pnpm@12.4.2",
+			"devDependencies": {
+				"tsup": "^8.5.1",
+				"vite": "8.2.2",
+				"oxfmt": "^0.67.0",
+				"eslint": "^10.10.0",
+				"rollup": "^4.63.1",
+				"vitest": "^4.1.11",
+				"esbuild": "^0.28.2",
+				"js-yaml": "^4.3.2",
+				"postcss": "^8.5.28",
+				"webpack": "^5.110.3",
+				"prettier": "^3.9.6",
+				"stylelint": "^17.15.0",
+				"typescript": "^6.0.3",
+				"@types/node": "^25.9.5",
+				"@rspack/core": "^2.2.3",
+				"@biomejs/biome": "^2.5.12",
+				"@capsizecss/metrics": "^4.2.0",
+				"@vitest/coverage-v8": "^4.1.11",
+				"vscode-css-languageservice": "^6.3.10",
+				"vscode-languageserver-textdocument": "^1.0.14"
+			},
+			"peerDependencies": {
+				"vite": "^8.2.2",
+				"postcss": "^8.5.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/rainbowindex_1.0.0_1796331134167_0.06750388833632104",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"1.1.0": {
+			"_id": "rainbowindex@1.1.0",
+			"bin": {
+				"rainbowindex": "dist/cli.mjs"
+			},
+			"bugs": {
+				"url": "https://github.com/rainbowindex/rainbowindex/issues"
+			},
+			"dist": {
+				"shasum": "dc652f45240fd613ab3ab1ac01d2845747689030",
+				"tarball": "https://registry.npmjs.org/rainbowindex/-/rainbowindex-1.1.0.tgz",
+				"fileCount": 75,
+				"integrity": "sha512-Eg363ssNWiezvE68sO5VWLdqJ+iFaJYJOBXFTN/tDmu1oOTvb7f9pHGUzd357mkQrF047WMmdmsbJH4zpyZr2w==",
+				"signatures": [
+					{
+						"sig": "MEUCIQCsLjHu+UkVjaICukOezrvPB4Oqn972W+fpxH0zAONUiAIgNXC8Q5U87yPBqI0CCpWoO8iPaXISqpW4qrfVIvkoUHQ=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEQCIAVCY123cEJ8Zyks2HyMH2WwfQK1uez3tBxANWeWJkw4AiAL8ozfn+gg+25IvqpQiWLy2cps4neFGSu3ZUmlvm45hA=="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/rainbowindex@1.1.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1327333
 			},
 			"main": "./dist/index.mjs",
 			"name": "rainbowindex",
@@ -1819,7 +2044,7 @@
 				"test:artifacts": "pnpm build && vitest run --project artifacts",
 				"test:golden:update": "vitest run __tests__/golden -u"
 			},
-			"version": "1.0.0",
+			"version": "1.1.0",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -1852,7 +2077,7 @@
 				"cli"
 			],
 			"_resolved": "/home/runner/work/_temp/tarball/rainbowindex.tgz",
-			"_integrity": "sha512-d4joMILYJ7VgmCaOdd+GGlc7n1BVqi2ewWehVFcMK8xjh5D2gxQ5JvxC2MseWHcFcjNDjNbL691k4FqtP0rgqg==",
+			"_integrity": "sha512-Eg363ssNWiezvE68sO5VWLdqJ+iFaJYJOBXFTN/tDmu1oOTvb7f9pHGUzd357mkQrF047WMmdmsbJH4zpyZr2w==",
 			"repository": {
 				"url": "git+https://github.com/rainbowindex/rainbowindex.git",
 				"type": "git"
@@ -1911,13 +2136,13 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/rainbowindex_1.0.0_1796331134167_0.06750388833632104"
+				"tmp": "tmp/rainbowindex_1.1.0_1796762399825_0.917590222331938"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-01-23T21:27:59.683Z",
-		"modified": "2026-12-03T20:52:14.628Z",
+		"modified": "2026-12-08T20:40:00.312Z",
 		"0.0.0": "2026-01-23T21:27:59.822Z",
 		"0.1.4": "2026-02-06T00:22:20.427Z",
 		"0.2.0": "2026-07-16T23:56:42.547Z",
@@ -1930,7 +2155,8 @@
 		"0.5.1": "2026-08-28T21:38:35.167Z",
 		"0.6.0": "2026-09-01T17:22:55.781Z",
 		"0.7.0": "2026-09-07T18:11:09.092Z",
-		"1.0.0": "2026-12-03T20:52:14.290Z"
+		"1.0.0": "2026-12-03T20:52:14.290Z",
+		"1.1.0": "2026-12-08T20:39:59.957Z"
 	},
 	"bugs": {
 		"url": "https://github.com/rainbowindex/rainbowindex/issues"
@@ -1974,7 +2200,7 @@
 			"email": "me@milo.ag"
 		}
 	],
-	"readme": "<p align=\"center\">\n  <a href=\"https://rainbowindex.dev\" target=\"_blank\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-dark.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-light.svg\">\n      <img alt=\"Rainbow Index\" src=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-light.svg\" width=\"161\" height=\"41\" style=\"max-width: 100%;\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/rainbowindex/rainbowindex/actions/workflows/ci.yml\"><img alt=\"CI\" src=\"https://github.com/rainbowindex/rainbowindex/actions/workflows/ci.yml/badge.svg?branch=main\"></a>\n  <a href=\"https://www.npmjs.com/package/rainbowindex\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/rainbowindex.svg\"></a>\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/npm/l/rainbowindex.svg\"></a>\n</p>\n\n**Rainbow Index** compiles a design system out of CSS. Your theme lives in CSS directives rather than a JavaScript config, and the compiler turns it into utilities, a typed contract for your editor and numbered diagnostics when something's wrong.\n\n- **The theme is CSS.** `@color { brand: 0.18 330; }` declares a generative OKLCH palette, and `@text`, `@breakpoint`, `@shadow` and the rest work the same way. There's no config file to keep in sync.\n- **Nothing ships until you name it.** `text-lg` and `bg-blue-500` don't exist until a directive defines them, so the output is your system rather than a filtered copy of someone else's. One import brings Tailwind v4's scales.\n- **The compiler tells you when you're wrong.** Numbered diagnostics for a color that fails contrast, a class that can never match and a token that resolves to nothing. The build drops an unknown utility with no warning, and the extension and the `no-unknown-class` lint rule report it.\n- **Your editor knows your theme.** `rainbowindex/editor` enumerates ~5,900 completions from your own CSS, and says what a class compiles to and why a merge dropped one.\n\nIt compiles [100% of Tailwind v4's class surface](#tailwind-class-coverage), so moving over is mostly copy-paste. `rainbowindex migrate tailwind` translates the theme, then lists the classes that stop resolving ([docs/migrating.md](docs/migrating.md)). [Why Rainbow Index?](docs/why.md) compares it with Tailwind CSS, UnoCSS, Panda CSS and StyleX, losses included.\n\nThe documentation is in [docs/](docs/README.md) and at [rainbowindex.dev](https://rainbowindex.dev). [docs/frameworks.md](docs/frameworks.md) has setup you can paste for Vite, React Router, SvelteKit, Astro and Next.js.\n\n## Install\n\n```sh\npnpm add rainbowindex\n```\n\nRequires Node.js `^20.19.0 || >=22.12.0`. The package is ESM only. There's no CommonJS build, so `require(\"rainbowindex\")` works only on runtimes that can `require()` ES modules (Node.js 20.19 or later on the 20 line, 22.12 or later after it). Use `import` otherwise, as in an ESM `postcss.config.js` or `.mjs`. `postcss` is a required peer dependency and `vite` an optional one. `lightningcss`, `chokidar`, `tinyglobby` and `unplugin` are direct dependencies.\n\n## Quick start (Vite)\n\nAdd the Vite plugin to `vite.config.ts`. It adds the PostCSS config and finds your CSS entry the first time the dev server starts.\n\n```ts\n// vite.config.ts\nimport { defineConfig } from \"vite\";\nimport rainbowindex from \"rainbowindex/vite\";\n\nexport default defineConfig({\n\tplugins: [rainbowindex()],\n});\n```\n\nThen pick a starting theme, and import the stylesheet from your app entry.\n\n**From your own tokens.** Declare the tokens your design system has, and nothing else.\n\n```css\n/* src/index.css */\n@import \"rainbowindex\";\n\n@color {\n\tbrand: 0.18 330;\n}\n\n@text { body: 1rem, 1.5; }\n@breakpoint { sm: 40rem; }\n```\n\n```tsx\n// src/App.tsx\nexport default function App() {\n\treturn <div className=\"sm:flex gap-4 px-6 py-3 text-body bg-brand-500 text-white\">Hello</div>;\n}\n```\n\n**From Tailwind's names.** One extra import brings Tailwind v4's default theme: 26 color families, the `sm` to `2xl` breakpoints, `text-xs` to `text-9xl`, and the weight, leading, tracking, radius, shadow, blur, easing and animation names.\n\n```css\n/* src/index.css */\n@import \"rainbowindex\";\n@import \"rainbowindex/tailwind.css\";\n```\n\n```tsx\n// src/App.tsx\nexport default function App() {\n\treturn <div className=\"sm:flex gap-4 px-6 py-3 text-lg font-bold rounded-lg shadow-md bg-blue-600 text-white\">Hello</div>;\n}\n```\n\n### What doesn't ship by default\n\nThe package ships 2 scales: the neutral `theme` color and the `0.25rem` spacing base. Breakpoints, text sizes, weights, leading, tracking, radii, shadows, blur, easing, animations and fluid ranges start empty, so `sm:flex`, `text-lg`, `font-bold`, `shadow-md` and `rounded-lg` compile to nothing until a directive names them. The fixed color names `black`, `white`, `paper`, `ink`, `transparent`, `current` and `inherit` are always there, and `blue-500` doesn't exist until you declare it.\n\nAn unknown variant warns with `[RI-1004]`. An unknown utility gets no warning from the build, so install the extension or turn on the lint rules. See [When a class doesn't resolve](docs/getting-started.md#when-a-class-doesnt-resolve).\n\nThe forms that compute rather than look up need no theme: `p-4`, `rounded-4`, `font-600`, `z-10`, `text-[18px]`, `blur-none`.\n\n`rainbowindex/tailwind.css` is a plain directive file you can read and copy from. Import it after the package, and override any token by declaring it again below. It costs what you use: its tokens are pruned to what your build references, so a page that names 4 colors emits 4.\n\nTo scaffold a new app, or wire an existing Vite app, use the CLI:\n\n```sh\npnpm dlx rainbowindex create my-app --template react-ts\n```\n\n```sh\npnpm dlx rainbowindex init\n```\n\n## CLI\n\nThe `rainbowindex` binary's default command is `build`. [docs/cli.md](docs/cli.md) has every command and flag.\n\n```\nrainbowindex <glob> [options]        Generate CSS from source files\nrainbowindex init                    Wire Rainbow Index into the current Vite app\nrainbowindex create <dir>            Scaffold a Vite app with Rainbow Index ready\nrainbowindex migrate tailwind        Translate a Tailwind v4 project into Rainbow Index directives\nrainbowindex generate-types          Generate TypeScript types for ri() autocomplete\nrainbowindex generate-snapshot       Generate a theme snapshot module so client ri() is theme-aware\nrainbowindex generate-tokens         Generate typed token exports and a W3C Design Tokens file\nrainbowindex preload-fonts           Generate <link rel=\"preload\"> tags\nrainbowindex scan <file...>          Show what the class scanner extracts\n```\n\n```sh\nrainbowindex \"src/**/*.{ts,tsx}\" -o dist/styles.css --watch\n```\n\nThe CLI can't expand `@apply`. Use the PostCSS plugin for that.\n\n## PostCSS plugin\n\nThe package's default Node.js export is a PostCSS plugin. [docs/postcss-plugin.md](docs/postcss-plugin.md) has its options.\n\n```js\n// postcss.config.js\nimport rainbowindex from \"rainbowindex\";\n\nexport default {\n\tplugins: [rainbowindex({ sources: [\"src/**/*.{ts,tsx,html}\"] })],\n};\n```\n\n## Vite plugin\n\n```ts\nimport rainbowindex from \"rainbowindex/vite\";\n```\n\nIt finds your CSS entry, adds a PostCSS config if there's none and handles hot updates. It takes no options, so to pass PostCSS options, create a `postcss.config.js` and register the PostCSS plugin there yourself. See [docs/vite-plugin.md](docs/vite-plugin.md).\n\n## Other bundlers\n\n```ts\nimport rainbowindex from \"rainbowindex/webpack\";   // or /rspack, /rollup, /esbuild, /farm\n```\n\nThese publish your theme into the client bundle, which is what makes `ri()` correct in a browser: it asks the published theme whether `text-lg` is a size or a color. The plugin builds the theme from your CSS entries and prepends its import to each module that reaches `ri()`.\n\nYour CSS is still compiled by the PostCSS plugin on these bundlers, through `postcss-loader` or your usual PostCSS setup. `rainbowindex/vite` wires both up for you. `rainbowindex/unplugin` exports the raw [unplugin](https://github.com/unjs/unplugin) factory for anything not listed above.\n\n**Next.js is the exception.** Next.js 16 builds with Turbopack by default and Turbopack has no JavaScript plugin API, so run `rainbowindex generate-snapshot` there and import the file it writes. See [docs/class-merge.md](docs/class-merge.md).\n\n## Vite+\n\n[Vite+](https://viteplus.dev) works with Rainbow Index. Write your directives in their canonical forms and there's nothing to configure beyond the Vite plugin. If a stylesheet still uses a removed form, the plugin hides that file from the formatter, so `vp check` keeps running. See [docs/vite-plus.md](docs/vite-plus.md).\n\n## Component variants\n\n`recipe()` is a typed variant layer whose output is ordinary class names. It has the shape of `cva` and `tv`, and it merges through `ri()`, so conflicts resolve against your compiled theme.\n\n```ts\nimport { recipe } from \"rainbowindex/recipe\";\n\nconst button = recipe({\n\tbase: \"inline-flex items-center rounded-card font-medium\",\n\tvariants: {\n\t\ttone: { solid: \"bg-brand-600 text-white\", quiet: \"text-brand-700\" },\n\t\tsize: { sm: \"h-8 px-3 text-sm\", md: \"h-10 px-4\" },\n\t},\n\tdefaultVariants: { tone: \"solid\", size: \"md\" },\n});\n\nbutton({ size: \"sm\" });   // → \"inline-flex … bg-brand-600 text-white h-8 px-3 text-sm\"\nbutton({ size: \"xl\" });   // ✗ Type error: \"xl\" isn't a size\n```\n\nThe classes live in the config, where the scanner already reads them. See [docs/recipe.md](docs/recipe.md).\n\n## Editor support\n\nRainbow Index for VS Code gives you diagnostics, completions, hovers, color boxes, refactors and the Theme and Elements views from your own theme. The extension prefers the copy of Rainbow Index your project installs, so the editor and the build run the same engine. With no usable copy installed, it runs the one it bundles, which may not match your build. There's nothing for other editors yet. See [docs/editor.md](docs/editor.md). The source is at https://github.com/rainbowindex/code.\n\n## Lint rules\n\n3 opt-in rules for Oxlint and ESLint. `no-unknown-class` reports a class that compiles to nothing, with the typo suggestion as an editor fix. `no-conflicting-classes` reports a class that another class in the same string erases. Both read your compiled theme, so they can say a class is wrong rather than unusual. `prefer-ri` reports an import of `clsx`, `classnames` or `tailwind-merge`.\n\n```ts\n// vite.config.ts\nexport default defineConfig({\n\tlint: {\n\t\tjsPlugins: [{ name: \"rainbowindex\", specifier: \"rainbowindex/oxlint\" }],\n\t\trules: {\n\t\t\t\"rainbowindex/no-unknown-class\": \"error\",\n\t\t\t\"rainbowindex/no-conflicting-classes\": \"warn\",\n\t\t\t\"rainbowindex/prefer-ri\": \"error\",\n\t\t},\n\t},\n});\n```\n\nSee [docs/lint.md](docs/lint.md) for the ESLint flat-config form and the options.\n\n## Class syntax\n\n### Utilities\n\nThe same utility families as Tailwind (spacing, sizing, typography, color, layout, borders, effects, animations and SVG), but not the same named tokens. `text-lg` and `shadow-md` resolve only once a directive names them, or once you import the preset. See [What doesn't ship by default](#what-doesnt-ship-by-default). [docs/utilities.md](docs/utilities.md) lists every family and the differences from Tailwind.\n\n### Variants\n\nPrefix any utility with one or more variants, separated by `:`.\n\n```html\n<button class=\"bg-brand-500 hover:bg-brand-600 dark:bg-brand-400 sm:px-6\">…</button>\n```\n\n- **Pseudo-classes:** `hover`, `focus`, `focus-visible`, `active`, `visited`, `disabled`, `enabled`, `checked`, `empty`, `first`, `last`, `odd`, `even`, `only`\n- **Pseudo-elements:** `before`, `after`, `placeholder`, `file`, `marker`, `selection`, `first-line`, `first-letter`, `backdrop`\n- **Media:** `dark`, `print`, `portrait`, `landscape`, `motion-safe`, `motion-reduce`, `starting`\n- **Breakpoints:** each name from `@breakpoint`, and none ships\n- **Container queries:** the same names with an `@` prefix\n- **Attribute selectors:** `data-[state=open]`, `aria-[pressed=true]`\n- **Arbitrary:** `[selector]`, `[@media(...)]`\n\nThis list is a subset. The full tables are in [docs/class-syntax.md](docs/class-syntax.md).\n\n### Arbitrary values\n\n```html\n<div class=\"w-[37rem] bg-[#1a73e8] data-[state=open]:opacity-100\"></div>\n```\n\nCSS variable shorthand:\n\n```html\n<div class=\"bg-(--brand-color) text-(--brand-text)\"></div>\n```\n\n### Variant groups\n\nWhen several classes in `@apply` share a variant prefix, group them with `(…)` instead of repeating the prefix:\n\n```css\n.link {\n  /* These two lines are equivalent */\n  @apply hover:text-brand-500 hover:bg-brand-100 hover:underline;\n  @apply hover:(text-brand-500 bg-brand-100 underline);\n}\n```\n\nPrefixes chain (`sm:hover:(bg-theme-700 text-white)`) and groups nest (`sm:(hover:(a b) c)`). Only plain prefixes work: bracketed variants like `data-[state=open]:` can't prefix a group. Expansion input is capped at 500,000 characters, and what it adds at 100,000.\n\nA class list has no groups. The browser reads `class=\"hover:{underline p-4}\"` word by word and nothing rewrites it, so the build emits no rule for it and `[RI-1413]` names the classes to write: `hover:underline hover:p-4`.\n\n## Theming\n\nYou write your theme in your CSS input. The compiler recognizes these directives, and [docs/theming.md](docs/theming.md) has each one in full:\n\n| Directive | Purpose |\n| --- | --- |\n| `@color` | Color tokens and dark-mode options: generative (`chroma hue`), explicit (`oklch(...)`, `#rrggbb`), light and dark pairs and aliases. |\n| `@text` | Text size tokens (`size, line-height`). |\n| `@spacing` | The spacing base unit. |\n| `@font` | Font slots, from Google or your own files. Known families get a metrics-adjusted fallback (`metrics: none` opts out). Plain `@font-face` rules pass through. |\n| `@rounded` | Corner shape (`round`, `squircle`, `superellipse(N)`) and named radii. Unnamed radii are spacing multiples: `rounded-4`. |\n| `@breakpoint`, `@shadow`, `@weight`, `@ease`, `@blur`, `@z`, `@leading`, `@tracking`, `@opacity`, `@duration` | Key-value token scales. `key: initial;` removes a token. |\n| `@animate` | Named animations with keyframes. |\n| `@fluid` | Fluid type and spacing ranges. |\n| `@utility` | Custom utilities, static or functional (`name-*`). |\n| `@custom` | Custom variants. `@slot` marks the insertion point. |\n| `@apply`, `@a` | Utility composition inside a rule. |\n| `@source` | Scan globs. Supports `not \"...\"` and `inline(\"...\")`. |\n| `@preflight` | Base style control. |\n| `@cascade` | Cascade-layer placement of the output. Standard `@layer` passes through. |\n| `@register` | CSS `@property` registration. |\n\nStandard at-rules such as `@media` and `@import` are CSS and stay CSS. A named scale can also hold utilities: a `name { … }` block with no colon before it defines a utility in that scale's class family, so `@shadow { lifted-\\* { … } }` makes `shadow-lifted-*`. See [Utility blocks](docs/theming.md#utility-blocks).\n\n```css\n@import \"rainbowindex\";\n\n@color {\n\tbrand: 0.18 330;                   /* generative: chroma hue */\n\tbrand-soft: oklch(0.92 0.04 330);  /* explicit */\n\tsurface: oklch(0.98 0.01 260) / oklch(0.15 0.01 260);  /* light and dark pair */\n}\n\n@spacing { base: 0.5rem; }\n\n@text {\n\tdisplay: 4rem, 1.05;\n\tbody: 1rem, 1.5;\n}\n\n@font {\n\tsans {\n\t\tfamily: \"Inter\", ui-sans-serif, sans-serif;\n\t\tfrom: google;\n\t\tweight: 400 700;\n\t}\n\tdisplay {\n\t\tfamily: \"Satoshi\";\n\t\tweight: 300 900;\n\t\tface { src: url(\"/fonts/Satoshi.woff2\"); }\n\t\tface { src: url(\"/fonts/Satoshi-Italic.woff2\"); style: italic; }\n\t}\n}\n\n@source \"emails/**/*.html\";\n@source not \"src/**/legacy/*\";\n```\n\n## `ri()`: runtime class merger\n\n`ri()` merges class strings, and the right-most class wins a conflict. It replaces `clsx` for conditional composition and `tailwind-merge` for conflict resolution, and it reads your own theme to decide what each class sets.\n\n```ts\nimport { ri } from \"rainbowindex\";\n\nri(\"px-2 py-1\", isActive && \"bg-brand-500\", \"px-4\");\n// → \"py-1 bg-brand-500 px-4\"   (px-2 is dropped: px-4 wins)\n```\n\nIt takes strings, falsy values and arrays of them. The object form of `clsx` isn't supported. A shorthand claims its longhands, so `ri(\"px-2 py-1\", \"p-4\")` returns `\"p-4\"`. A longhand to the right doesn't drop a shorthand to its left: `ri(\"p-4\", \"px-2\")` returns `\"p-4 px-2\"`, and the cascade settles it.\n\n### `ri()` or `createRi()`\n\n| Situation | Use | What you have to do |\n| --- | --- | --- |\n| Vite: client, SSR and build | `ri()` | Nothing. Add the plugin from `rainbowindex/vite`. |\n| Webpack, Rspack, Rollup, esbuild, Farm | `ri()` | Nothing. Add the plugin for your bundler. |\n| A bundler with no plugin API, such as Next.js on Turbopack | `ri()` | Run `rainbowindex generate-snapshot`, then import the file once. |\n| Node.js with no bundler: a script, a server, a test | `ri()` or a bound merger | Publish a theme, or bind one. A compile doesn't publish. |\n| Many themes in one process: multi-tenant, per-request themes | `createRi(snapshot)` | Build one merger per theme. |\n\n`ri()` asks the published theme what properties a class sets. Each text size, weight, font slot and color name is project-defined, so with no theme published, `ri(\"text-lg text-white\")` reads `text-lg` as a color and returns only `text-white`. It warns `[RI-2004]` once per process when that happens, naming the class it had to guess about. Publishing a theme silences it.\n\nCompiling doesn't publish a theme. The Vite and bundler plugins publish one for you. Where no plugin can attach, a generated module does the same job:\n\n```sh\nrainbowindex generate-snapshot   # writes rainbowindex-snapshot.ts\n```\n\n```ts\n// app entry, before anything that calls ri()\nimport \"./rainbowindex-snapshot\";\n```\n\nIf 2 requests can merge classes against 2 different themes in the same process, bind each to its own frozen snapshot with `createRi(snapshot)`:\n\n```ts\nimport { createRi } from \"rainbowindex\";\nimport { createEditorSession } from \"rainbowindex/editor\";\n\n// At server startup, once per theme:\nconst ri = createRi(createEditorSession({ css }).snapshot());\n\n// In your request handler:\nfunction render(req, res) {\n\tconst html = `<div class=\"${ri(\"px-2 py-1\", req.dark && \"dark:bg-slate-900\")}\">…</div>`;\n\tres.send(html);\n}\n```\n\nSee [docs/class-merge.md](docs/class-merge.md).\n\n## Editor tooling API\n\n`rainbowindex/editor` lets you build an editor integration or a sandbox on the compiler. Strings go in and structures come out, with no `node:` imports in its module graph, so it runs in a browser as it does in Node.js. Feature-detect with `editorCapabilities` rather than versions, since an integration loads whichever version the workspace installed.\n\n```ts\nimport { createEditorSession } from \"rainbowindex/editor\";\n\nconst session = createEditorSession({ css: themeCss });\n\nsession.diagnostics;                     // positioned problems in the CSS input\nsession.inspector.validate(\"felx\");      // { ok: false, reason: \"unknown-utility\", offender: \"felx\", suggestion: \"flex\" }\nsession.inspector.explain(\"px-4\");       // parsed structure, generated CSS and sort key\nsession.enumerate();                     // ~5,900 probe-verified completions, plus templates\nsession.analyzeMerge([\"px-2\", \"px-4\"]);  // which classes ri() drops, and what overrode them\nsession.swatch(\"brand\", 500);            // light and dark oklch and hex, for completions\nsession.extractCandidates(source, path); // class tokens with exact source spans\nsession.setCss(nextCss);                 // the theme changed: every cache invalidates together\n```\n\nSee [docs/editor-api.md](docs/editor-api.md) for the rest of the surface and what its tests hold.\n\n## Environment variables\n\n| Variable | Effect |\n| --- | --- |\n| `RI_DEBUG` | Any non-empty value turns on `[RI-DEBUG]` logs. |\n| `RI_OFFLINE` | `1` or `true` fetches nothing and uses cached font data. |\n| `RI_FETCH_FONTS` | `0` or `false` stops Google Fonts metadata requests. |\n| `RI_CACHE_DIR` | The font cache directory, as a relative path (default: `node_modules/.cache/rainbowindex`). |\n| `RI_FONT_CACHE_TTL` | The font cache lifetime in seconds (default: `604800`, 7 days). |\n| `RI_DOCS_ORIGIN` | The host of the documentation URLs the compiler prints. |\n\nSee [docs/environment-variables.md](docs/environment-variables.md).\n\n## Diagnostics\n\nDiagnostics carry `RI-NNNN` codes. Ranges:\n\n| Range | Subsystem |\n| --- | --- |\n| 00xx | Plugin bootstrap: an integration's options. Thrown. |\n| 10xx | Compilation and directives. |\n| 11xx | Color directives and resolver catch-alls. |\n| 12xx | Fonts. |\n| 13xx | Merge context registration. Dev only. |\n| 14xx | Source scanner. |\n| 15xx | Typography utilities. |\n| 16xx | Integrations: Vite, PostCSS and CLI wiring. |\n| 20xx | CSS functions, the `ri()` runtime and `compile()` validation. |\n\nWarnings are deduplicated per compile and capped at 200, with the last 20 slots held for errors. See [docs/diagnostics.md](docs/diagnostics.md) for each code's cause and fix.\n\n## Benchmarks\n\nMeasured against a generated 10,000-file codebase (12.75 MB of source, 13,507 distinct classes), with Rainbow Index loading its Tailwind preset so all 3 engines compile the same strings. The note under the table says which run each column comes from.\n\n| Engine | Cold build | Rebuild (watched) | Rebuild (unchanged) | Rebuild (1 file) | Scan only | Output | Peak RSS |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| rainbowindex 0.7.0 | 856 ms | 138 ms | 601 ms | 601 ms | 554 ms | **932 KB** | 358 MB |\n| Tailwind CSS 4.3.3 | **325 ms** | 42 ms | **39 ms** | **82 ms** | **40 ms** | 1.01 MB | 357 MB |\n| UnoCSS 66.8.1 | 1.37 s | **31 ms** | 506 ms | 508 ms | 432 ms | 1.00 MB | 452 MB |\n\n**Rainbow Index produces the smallest stylesheet of the 3, and Tailwind beats it on every timing.** On a cold build the gap to Tailwind is about 2.6×, and on a watched rebuild, what you pay when you save a file, it's about 3.3×. Against UnoCSS, Rainbow Index wins cold build, output size and peak memory, and UnoCSS wins every rebuild column and the scan. Peak memory against Tailwind is a tie: 358 MB against 357 MB is noise, not a result.\n\n**Where these numbers come from.** **Output** doesn't depend on the machine, so that column is the current one, measured 2026-09-18: 954,219 bytes for rainbowindex, 1,054,402 for Tailwind, 1,051,111 for UnoCSS. The recorded runs measured 982 KB (1,005,466 bytes) for rainbowindex, so the 5.1% drop postdates them. Tailwind's and UnoCSS's byte counts are unchanged across all 3 runs. Every **timing** and the **peak RSS** column is the 2026-09-07 record: an Apple M4 (10 cores) on Node.js 24.20.0. Treat them as the shape of the gap, not as what today's compiler does on your hardware. Timings only compare within one run, and the next recorded run replaces the table whole.\n\n**Rebuild (watched)** is the column that describes a dev server. Each engine runs its own watch path over the tree on disk and is told which file changed. The other 2 rebuild columns hand each engine the whole file list on every iteration, which compares full-rebuild cost fairly and models a dev server badly. Rainbow Index's 138 ms is an upper bound: watch mode also drops a per-file `stat()` worth about 24 ms of it, which the harness can't reach through public API.\n\nOn a cold build, almost all of the gap is the scanner, 554 ms of an 856 ms build on that run, because Tailwind's is compiled Rust (`@tailwindcss/oxide`) and this one is JavaScript. On a watched rebuild it isn't: 1 file is scanned, and about 40% of the 138 ms is PostCSS re-parsing and re-assembling the generated stylesheet.\n\n### Tailwind class coverage\n\n```bash\npnpm bench:parity\n```\n\nThis asks Tailwind v4 for its own class list, the 23,289 names its IntelliSense uses, renders each one and reports which Rainbow Index doesn't implement.\n\n**100.00%.** All 23,289 render, and the sweep recomputes that on demand. The figure covers Tailwind's own list: spellings Tailwind keeps off it, such as `bg-gradient-to-r`, aren't covered, and some classes on it compile differently. See [differences from Tailwind](docs/utilities.md#differences-from-tailwind).\n\nThe harness, the method and where the comparison stops being fair are in [bench/README.md](bench/README.md). Reproduce with:\n\n```bash\npnpm bench --sizes=1k,10k\n```\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the test layout, how to add a utility and how `RI-NNNN` codes are allocated. Security reports go through [SECURITY.md](SECURITY.md).\n\n[docs/stability.md](docs/stability.md) says what's already a contract before 1.0, what warning a change gives you and which runtimes are supported.\n\n## License\n\nMIT. See [LICENSE](LICENSE). Rainbow Index began as a fork of Tailwind CSS v4 and carries work derived from `tailwind-merge` and `tw-animate-css`. Their notices are in [NOTICE.md](NOTICE.md).\n",
+	"readme": "<p align=\"center\">\n  <a href=\"https://rainbowindex.dev\" target=\"_blank\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-dark.svg\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-light.svg\">\n      <img alt=\"Rainbow Index\" src=\"https://raw.githubusercontent.com/rainbowindex/rainbowindex/HEAD/.github/assets/logo-light.svg\" width=\"161\" height=\"41\" style=\"max-width: 100%;\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://github.com/rainbowindex/rainbowindex/actions/workflows/ci.yml\"><img alt=\"CI\" src=\"https://github.com/rainbowindex/rainbowindex/actions/workflows/ci.yml/badge.svg?branch=main\"></a>\n  <a href=\"https://www.npmjs.com/package/rainbowindex\"><img alt=\"npm\" src=\"https://img.shields.io/npm/v/rainbowindex.svg\"></a>\n  <a href=\"LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/npm/l/rainbowindex.svg\"></a>\n</p>\n\n**Rainbow Index** compiles a design system out of CSS. Your theme lives in CSS directives rather than a JavaScript config, and the compiler turns it into utilities, a typed contract for your editor and numbered diagnostics when something's wrong.\n\n- **The theme is CSS.** `@color { brand: 0.18 330; }` declares a generative OKLCH palette, and `@text`, `@breakpoint`, `@shadow` and the rest work the same way. There's no config file to keep in sync.\n- **Nothing ships until you name it.** `text-lg` and `bg-blue-500` don't exist until a directive defines them, so the output is your system rather than a filtered copy of someone else's. One import brings Tailwind v4's scales.\n- **The compiler tells you when you're wrong.** Numbered diagnostics for a color that fails contrast, a class that can never match and a token that resolves to nothing. The build drops an unknown utility with no warning, and the extension and the `no-unknown-class` lint rule report it.\n- **Your editor knows your theme.** `rainbowindex/editor` enumerates ~5,900 completions from your own CSS, and says what a class compiles to and why a merge dropped one.\n\nIt compiles [100% of Tailwind v4's class surface](#tailwind-class-coverage), so moving over is mostly copy-paste. `rainbowindex migrate tailwind` translates the theme, then lists the classes that stop resolving ([docs/migrating.md](docs/migrating.md)). [Why Rainbow Index?](docs/why.md) compares it with Tailwind CSS, UnoCSS, Panda CSS and StyleX, losses included.\n\nThe documentation is in [docs/](docs/README.md) and at [rainbowindex.dev](https://rainbowindex.dev). [docs/frameworks.md](docs/frameworks.md) has setup you can paste for Vite, React Router, SvelteKit, Astro and Next.js.\n\n## Install\n\n```sh\npnpm add rainbowindex\n```\n\nRequires Node.js `^20.19.0 || >=22.12.0`. The package is ESM only. There's no CommonJS build, so `require(\"rainbowindex\")` works only on runtimes that can `require()` ES modules (Node.js 20.19 or later on the 20 line, 22.12 or later after it). Use `import` otherwise, as in an ESM `postcss.config.js` or `.mjs`. `postcss` is a required peer dependency and `vite` an optional one. `lightningcss`, `chokidar`, `tinyglobby` and `unplugin` are direct dependencies.\n\n## Quick start (Vite)\n\nAdd the Vite plugin to `vite.config.ts`. It adds the PostCSS config and finds your CSS entry the first time the dev server starts.\n\n```ts\n// vite.config.ts\nimport { defineConfig } from \"vite\";\nimport rainbowindex from \"rainbowindex/vite\";\n\nexport default defineConfig({\n\tplugins: [rainbowindex()],\n});\n```\n\nThen pick a starting theme, and import the stylesheet from your app entry.\n\n**From your own tokens.** Declare the tokens your design system has, and nothing else.\n\n```css\n/* src/index.css */\n@import \"rainbowindex\";\n\n@color {\n\tbrand: 0.18 330;\n}\n\n@text { body: 1rem, 1.5; }\n@breakpoint { sm: 40rem; }\n```\n\n```tsx\n// src/App.tsx\nexport default function App() {\n\treturn <div className=\"sm:flex gap-4 px-6 py-3 text-body bg-brand-500 text-white\">Hello</div>;\n}\n```\n\n**From Tailwind's names.** One extra import brings Tailwind v4's default theme: 26 color families, the `sm` to `2xl` breakpoints, `text-xs` to `text-9xl`, and the weight, leading, tracking, radius, shadow, blur, easing and animation names.\n\n```css\n/* src/index.css */\n@import \"rainbowindex\";\n@import \"rainbowindex/tailwind.css\";\n```\n\n```tsx\n// src/App.tsx\nexport default function App() {\n\treturn <div className=\"sm:flex gap-4 px-6 py-3 text-lg font-bold rounded-lg shadow-md bg-blue-600 text-white\">Hello</div>;\n}\n```\n\n### What doesn't ship by default\n\nThe package ships 3 scales: the neutral `theme` color, the `0.25rem` spacing base and an [elevation scale](docs/theming.md#elevation-shadows) of shadows that follows light and dark: `shadow-px` and `shadow-1` to `shadow-7`. Breakpoints, text sizes, weights, leading, tracking, radii, blur, easing, animations, fluid ranges and every other shadow name start empty, so `sm:flex`, `text-lg`, `font-bold`, `shadow-md` and `rounded-lg` compile to nothing until a directive names them. The fixed color names `black`, `white`, `paper`, `ink`, `transparent`, `current` and `inherit` are always there, and `blue-500` doesn't exist until you declare it.\n\nAn unknown variant warns with `[RI-1004]`. An unknown utility gets no warning from the build, so install the extension or turn on the lint rules. See [When a class doesn't resolve](docs/getting-started.md#when-a-class-doesnt-resolve).\n\nThe forms that compute rather than look up need no theme: `p-4`, `rounded-4`, `font-600`, `z-10`, `text-[18px]`, `blur-none`.\n\n`rainbowindex/tailwind.css` is a plain directive file you can read and copy from. Import it after the package, and override any token by declaring it again below. It costs what you use: its tokens are pruned to what your build references, so a page that names 4 colors emits 4.\n\nTo scaffold a new app, or wire an existing Vite app, use the CLI:\n\n```sh\npnpm dlx rainbowindex create my-app --template react-ts\n```\n\n```sh\npnpm dlx rainbowindex init\n```\n\n## CLI\n\nThe `rainbowindex` binary's default command is `build`. [docs/cli.md](docs/cli.md) has every command and flag.\n\n```\nrainbowindex <glob> [options]        Generate CSS from source files\nrainbowindex init                    Wire Rainbow Index into the current Vite app\nrainbowindex create <dir>            Scaffold a Vite app with Rainbow Index ready\nrainbowindex migrate tailwind        Translate a Tailwind v4 project into Rainbow Index directives\nrainbowindex generate-types          Generate TypeScript types for ri() autocomplete\nrainbowindex generate-snapshot       Generate a theme snapshot module so client ri() is theme-aware\nrainbowindex generate-tokens         Generate typed token exports and a W3C Design Tokens file\nrainbowindex preload-fonts           Generate <link rel=\"preload\"> tags\nrainbowindex scan <file...>          Show what the class scanner extracts\n```\n\n```sh\nrainbowindex \"src/**/*.{ts,tsx}\" -o dist/styles.css --watch\n```\n\nThe CLI can't expand `@apply`. Use the PostCSS plugin for that.\n\n## PostCSS plugin\n\nThe package's default Node.js export is a PostCSS plugin. [docs/postcss-plugin.md](docs/postcss-plugin.md) has its options.\n\n```js\n// postcss.config.js\nimport rainbowindex from \"rainbowindex\";\n\nexport default {\n\tplugins: [rainbowindex({ sources: [\"src/**/*.{ts,tsx,html}\"] })],\n};\n```\n\n## Vite plugin\n\n```ts\nimport rainbowindex from \"rainbowindex/vite\";\n```\n\nIt finds your CSS entry, adds a PostCSS config if there's none and handles hot updates. It takes no options, so to pass PostCSS options, create a `postcss.config.js` and register the PostCSS plugin there yourself. See [docs/vite-plugin.md](docs/vite-plugin.md).\n\n## Other bundlers\n\n```ts\nimport rainbowindex from \"rainbowindex/webpack\";   // or /rspack, /rollup, /esbuild, /farm\n```\n\nThese publish your theme into the client bundle, which is what makes `ri()` correct in a browser: it asks the published theme whether `text-lg` is a size or a color. The plugin builds the theme from your CSS entries and prepends its import to each module that reaches `ri()`.\n\nYour CSS is still compiled by the PostCSS plugin on these bundlers, through `postcss-loader` or your usual PostCSS setup. `rainbowindex/vite` wires both up for you. `rainbowindex/unplugin` exports the raw [unplugin](https://github.com/unjs/unplugin) factory for anything not listed above.\n\n**Next.js is the exception.** Next.js 16 builds with Turbopack by default and Turbopack has no JavaScript plugin API, so run `rainbowindex generate-snapshot` there and import the file it writes. See [docs/class-merge.md](docs/class-merge.md).\n\n## Vite+\n\n[Vite+](https://viteplus.dev) works with Rainbow Index. Write your directives in their canonical forms and there's nothing to configure beyond the Vite plugin. If a stylesheet still uses a removed form, the plugin hides that file from the formatter, so `vp check` keeps running. See [docs/vite-plus.md](docs/vite-plus.md).\n\n## Component variants\n\n`recipe()` is a typed variant layer whose output is ordinary class names. It has the shape of `cva` and `tv`, and it merges through `ri()`, so conflicts resolve against your compiled theme.\n\n```ts\nimport { recipe } from \"rainbowindex/recipe\";\n\nconst button = recipe({\n\tbase: \"inline-flex items-center rounded-card font-medium\",\n\tvariants: {\n\t\ttone: { solid: \"bg-brand-600 text-white\", quiet: \"text-brand-700\" },\n\t\tsize: { sm: \"h-8 px-3 text-sm\", md: \"h-10 px-4\" },\n\t},\n\tdefaultVariants: { tone: \"solid\", size: \"md\" },\n});\n\nbutton({ size: \"sm\" });   // → \"inline-flex … bg-brand-600 text-white h-8 px-3 text-sm\"\nbutton({ size: \"xl\" });   // ✗ Type error: \"xl\" isn't a size\n```\n\nThe classes live in the config, where the scanner already reads them. See [docs/recipe.md](docs/recipe.md).\n\n## Editor support\n\nRainbow Index for VS Code gives you diagnostics, completions, hovers, color boxes, refactors and the Theme and Elements views from your own theme. The extension prefers the copy of Rainbow Index your project installs, so the editor and the build run the same engine. With no usable copy installed, it runs the one it bundles, which may not match your build. There's nothing for other editors yet. See [docs/editor.md](docs/editor.md). The source is at https://github.com/rainbowindex/code.\n\n## Lint rules\n\n3 opt-in rules for Oxlint and ESLint. `no-unknown-class` reports a class that compiles to nothing, with the typo suggestion as an editor fix. `no-conflicting-classes` reports a class that another class in the same string erases. Both read your compiled theme, so they can say a class is wrong rather than unusual. `prefer-ri` reports an import of `clsx`, `classnames` or `tailwind-merge`.\n\n```ts\n// vite.config.ts\nexport default defineConfig({\n\tlint: {\n\t\tjsPlugins: [{ name: \"rainbowindex\", specifier: \"rainbowindex/oxlint\" }],\n\t\trules: {\n\t\t\t\"rainbowindex/no-unknown-class\": \"error\",\n\t\t\t\"rainbowindex/no-conflicting-classes\": \"warn\",\n\t\t\t\"rainbowindex/prefer-ri\": \"error\",\n\t\t},\n\t},\n});\n```\n\nSee [docs/lint.md](docs/lint.md) for the ESLint flat-config form and the options.\n\n## Class syntax\n\n### Utilities\n\nThe same utility families as Tailwind (spacing, sizing, typography, color, layout, borders, effects, animations and SVG), but not the same named tokens. `text-lg` and `shadow-md` resolve only once a directive names them, or once you import the preset. See [What doesn't ship by default](#what-doesnt-ship-by-default). [docs/utilities.md](docs/utilities.md) lists every family and the differences from Tailwind.\n\n### Variants\n\nPrefix any utility with one or more variants, separated by `:`.\n\n```html\n<button class=\"bg-brand-500 hover:bg-brand-600 dark:bg-brand-400 sm:px-6\">…</button>\n```\n\n- **Pseudo-classes:** `hover`, `focus`, `focus-visible`, `active`, `visited`, `disabled`, `enabled`, `checked`, `empty`, `first`, `last`, `odd`, `even`, `only`\n- **Pseudo-elements:** `before`, `after`, `placeholder`, `file`, `marker`, `selection`, `first-line`, `first-letter`, `backdrop`\n- **Media:** `dark`, `print`, `portrait`, `landscape`, `motion-safe`, `motion-reduce`, `starting`\n- **Breakpoints:** each name from `@breakpoint`, and none ships\n- **Container queries:** the same names with an `@` prefix\n- **Attribute selectors:** `data-[state=open]`, `aria-[pressed=true]`\n- **Arbitrary:** `[selector]`, `[@media(...)]`\n\nThis list is a subset. The full tables are in [docs/class-syntax.md](docs/class-syntax.md).\n\n### Arbitrary values\n\n```html\n<div class=\"w-[37rem] bg-[#1a73e8] data-[state=open]:opacity-100\"></div>\n```\n\nCSS variable shorthand:\n\n```html\n<div class=\"bg-(--brand-color) text-(--brand-text)\"></div>\n```\n\n### Variant groups\n\nWhen several classes in `@apply` share a variant prefix, group them with `(…)` instead of repeating the prefix:\n\n```css\n.link {\n  /* These two lines are equivalent */\n  @apply hover:text-brand-500 hover:bg-brand-100 hover:underline;\n  @apply hover:(text-brand-500 bg-brand-100 underline);\n}\n```\n\nPrefixes chain (`sm:hover:(bg-theme-700 text-white)`) and groups nest (`sm:(hover:(a b) c)`). Only plain prefixes work: bracketed variants like `data-[state=open]:` can't prefix a group. Expansion input is capped at 500,000 characters, and what it adds at 100,000.\n\nA class list has no groups. The browser reads `class=\"hover:{underline p-4}\"` word by word and nothing rewrites it, so the build emits no rule for it and `[RI-1413]` names the classes to write: `hover:underline hover:p-4`.\n\n## Theming\n\nYou write your theme in your CSS input. The compiler recognizes these directives, and [docs/theming.md](docs/theming.md) has each one in full:\n\n| Directive | Purpose |\n| --- | --- |\n| `@color` | Color tokens and dark-mode options: generative (`chroma hue`), explicit (`oklch(...)`, `#rrggbb`), light and dark pairs and aliases. |\n| `@text` | Text size tokens (`size, line-height`). |\n| `@spacing` | The spacing base unit. |\n| `@font` | Font slots, from Google or your own files. Known families get a metrics-adjusted fallback (`metrics: none` opts out). Plain `@font-face` rules pass through. |\n| `@rounded` | Corner shape (`round`, `squircle`, `superellipse(N)`) and named radii. Unnamed radii are spacing multiples: `rounded-4`. |\n| `@breakpoint`, `@shadow`, `@weight`, `@ease`, `@blur`, `@z`, `@leading`, `@tracking`, `@opacity`, `@duration` | Key-value token scales. `key: initial;` removes a token. |\n| `@animate` | Named animations with keyframes. |\n| `@fluid` | Fluid type and spacing ranges. |\n| `@utility` | Custom utilities, static or functional (`name-*`). |\n| `@custom` | Custom variants. `@slot` marks the insertion point. |\n| `@apply`, `@a` | Utility composition inside a rule. |\n| `@source` | Scan globs. Supports `not \"...\"` and `inline(\"...\")`. |\n| `@preflight` | Base style control. |\n| `@cascade` | Cascade-layer placement of the output. Standard `@layer` passes through. |\n| `@register` | CSS `@property` registration. |\n\nStandard at-rules such as `@media` and `@import` are CSS and stay CSS. A named scale can also hold utilities: a `name { … }` block with no colon before it defines a utility in that scale's class family, so `@shadow { lifted-\\* { … } }` makes `shadow-lifted-*`. See [Utility blocks](docs/theming.md#utility-blocks).\n\n```css\n@import \"rainbowindex\";\n\n@color {\n\tbrand: 0.18 330;                   /* generative: chroma hue */\n\tbrand-soft: oklch(0.92 0.04 330);  /* explicit */\n\tsurface: oklch(0.98 0.01 260) / oklch(0.15 0.01 260);  /* light and dark pair */\n}\n\n@spacing { base: 0.5rem; }\n\n@text {\n\tdisplay: 4rem, 1.05;\n\tbody: 1rem, 1.5;\n}\n\n@font {\n\tsans {\n\t\tfamily: \"Inter\", ui-sans-serif, sans-serif;\n\t\tfrom: google;\n\t\tweight: 400 700;\n\t}\n\tdisplay {\n\t\tfamily: \"Satoshi\";\n\t\tweight: 300 900;\n\t\tface { src: url(\"/fonts/Satoshi.woff2\"); }\n\t\tface { src: url(\"/fonts/Satoshi-Italic.woff2\"); style: italic; }\n\t}\n}\n\n@source \"emails/**/*.html\";\n@source not \"src/**/legacy/*\";\n```\n\n## `ri()`: runtime class merger\n\n`ri()` merges class strings, and the right-most class wins a conflict. It replaces `clsx` for conditional composition and `tailwind-merge` for conflict resolution, and it reads your own theme to decide what each class sets.\n\n```ts\nimport { ri } from \"rainbowindex\";\n\nri(\"px-2 py-1\", isActive && \"bg-brand-500\", \"px-4\");\n// → \"py-1 bg-brand-500 px-4\"   (px-2 is dropped: px-4 wins)\n```\n\nIt takes strings, falsy values and arrays of them. The object form of `clsx` isn't supported. A shorthand claims its longhands, so `ri(\"px-2 py-1\", \"p-4\")` returns `\"p-4\"`. A longhand to the right doesn't drop a shorthand to its left: `ri(\"p-4\", \"px-2\")` returns `\"p-4 px-2\"`, and the cascade settles it.\n\n### `ri()` or `createRi()`\n\n| Situation | Use | What you have to do |\n| --- | --- | --- |\n| Vite: client, SSR and build | `ri()` | Nothing. Add the plugin from `rainbowindex/vite`. |\n| Webpack, Rspack, Rollup, esbuild, Farm | `ri()` | Nothing. Add the plugin for your bundler. |\n| A bundler with no plugin API, such as Next.js on Turbopack | `ri()` | Run `rainbowindex generate-snapshot`, then import the file once. |\n| Node.js with no bundler: a script, a server, a test | `ri()` or a bound merger | Publish a theme, or bind one. A compile doesn't publish. |\n| Many themes in one process: multi-tenant, per-request themes | `createRi(snapshot)` | Build one merger per theme. |\n\n`ri()` asks the published theme what properties a class sets. Each text size, weight, font slot and color name is project-defined, so with no theme published, `ri(\"text-lg text-white\")` reads `text-lg` as a color and returns only `text-white`. It warns `[RI-2004]` once per process when that happens, naming the class it had to guess about. Publishing a theme silences it.\n\nCompiling doesn't publish a theme. The Vite and bundler plugins publish one for you. Where no plugin can attach, a generated module does the same job:\n\n```sh\nrainbowindex generate-snapshot   # writes rainbowindex-snapshot.ts\n```\n\n```ts\n// app entry, before anything that calls ri()\nimport \"./rainbowindex-snapshot\";\n```\n\nIf 2 requests can merge classes against 2 different themes in the same process, bind each to its own frozen snapshot with `createRi(snapshot)`:\n\n```ts\nimport { createRi } from \"rainbowindex\";\nimport { createEditorSession } from \"rainbowindex/editor\";\n\n// At server startup, once per theme:\nconst ri = createRi(createEditorSession({ css }).snapshot());\n\n// In your request handler:\nfunction render(req, res) {\n\tconst html = `<div class=\"${ri(\"px-2 py-1\", req.dark && \"dark:bg-slate-900\")}\">…</div>`;\n\tres.send(html);\n}\n```\n\nSee [docs/class-merge.md](docs/class-merge.md).\n\n## Editor tooling API\n\n`rainbowindex/editor` lets you build an editor integration or a sandbox on the compiler. Strings go in and structures come out, with no `node:` imports in its module graph, so it runs in a browser as it does in Node.js. Feature-detect with `editorCapabilities` rather than versions, since an integration loads whichever version the workspace installed.\n\n```ts\nimport { createEditorSession } from \"rainbowindex/editor\";\n\nconst session = createEditorSession({ css: themeCss });\n\nsession.diagnostics;                     // positioned problems in the CSS input\nsession.inspector.validate(\"felx\");      // { ok: false, reason: \"unknown-utility\", offender: \"felx\", suggestion: \"flex\" }\nsession.inspector.explain(\"px-4\");       // parsed structure, declarations, selector and generated CSS\nsession.enumerate();                     // ~5,900 probe-verified completions, plus templates\nsession.analyzeMerge([\"px-2\", \"px-4\"]);  // which classes ri() drops, and what overrode them\nsession.swatch(\"brand\", 500);            // light and dark oklch and hex, for completions\nsession.extractCandidates(source, path); // class tokens with exact source spans\nsession.setCss(nextCss);                 // the theme changed: every cache invalidates together\n```\n\nSee [docs/editor-api.md](docs/editor-api.md) for the rest of the surface and what its tests hold.\n\n## Environment variables\n\n| Variable | Effect |\n| --- | --- |\n| `RI_DEBUG` | Any non-empty value turns on `[RI-DEBUG]` logs. |\n| `RI_OFFLINE` | `1` or `true` fetches nothing and uses cached font data. |\n| `RI_FETCH_FONTS` | `0` or `false` stops Google Fonts metadata requests. |\n| `RI_CACHE_DIR` | The font cache directory, as a relative path (default: `node_modules/.cache/rainbowindex`). |\n| `RI_FONT_CACHE_TTL` | The font cache lifetime in seconds (default: `604800`, 7 days). |\n| `RI_DOCS_ORIGIN` | The host of the documentation URLs the compiler prints. |\n\nSee [docs/environment-variables.md](docs/environment-variables.md).\n\n## Diagnostics\n\nDiagnostics carry `RI-NNNN` codes. Ranges:\n\n| Range | Subsystem |\n| --- | --- |\n| 00xx | Plugin bootstrap: an integration's options. Thrown. |\n| 10xx | Compilation and directives. |\n| 11xx | Color directives and resolver catch-alls. |\n| 12xx | Fonts. |\n| 13xx | Merge context registration. Dev only. |\n| 14xx | Source scanner. |\n| 15xx | Typography utilities. |\n| 16xx | Integrations: Vite, PostCSS and CLI wiring. |\n| 20xx | CSS functions, the `ri()` runtime and `compile()` validation. |\n\nWarnings are deduplicated per compile and capped at 200, with the last 20 slots held for errors. See [docs/diagnostics.md](docs/diagnostics.md) for each code's cause and fix.\n\n## Benchmarks\n\nMeasured against a generated 10,000-file codebase (12.75 MB of source, 13,507 distinct classes), with Rainbow Index loading its Tailwind preset so all 3 engines compile the same strings. The note under the table says when and where each column was measured.\n\n| Engine | Cold build | Rebuild (watched) | Rebuild (unchanged) | Rebuild (1 file) | Scan only | Output | Peak RSS |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| rainbowindex 0.7.0 | 856 ms | 138 ms | 601 ms | 601 ms | 554 ms | **932 KB** | 358 MB |\n| Tailwind CSS 4.3.3 | **325 ms** | 42 ms | **39 ms** | **82 ms** | **40 ms** | 1.01 MB | 357 MB |\n| UnoCSS 66.8.1 | 1.37 s | **31 ms** | 506 ms | 508 ms | 432 ms | 1.00 MB | 452 MB |\n\n**Rainbow Index produces the smallest stylesheet of the 3, and Tailwind beats it on every timing.** On a cold build the gap to Tailwind is about 2.6×, and on a watched rebuild, what you pay when you save a file, it's about 3.3×. Against UnoCSS, Rainbow Index wins cold build, output size and peak memory, and UnoCSS wins every rebuild column and the scan. Peak memory against Tailwind is a tie: 358 MB against 357 MB is noise, not a result.\n\n**Where these numbers come from.** **Output** doesn't depend on the machine, so that column is the current one, measured 2026-09-18: 954,219 bytes for rainbowindex, 1,054,402 for Tailwind, 1,051,111 for UnoCSS. Every **timing** and the **peak RSS** column comes from one run of `pnpm bench` on 2026-09-07, on an Apple M4 (10 cores) with Node.js 24.20.0. That run measured 982 KB (1,005,466 bytes) for rainbowindex, so the 5.1% drop came after it, and the same byte counts as today for Tailwind and UnoCSS. The run isn't kept in the repository: `pnpm bench` writes its own to `bench/results/`, on your machine. Treat the timings as the shape of the gap, not as what today's compiler does on your hardware. Timings only compare within one run, so a new run replaces the table whole.\n\n**Rebuild (watched)** is the column that describes a dev server. Each engine runs its own watch path over the tree on disk and is told which file changed. The other 2 rebuild columns hand each engine the whole file list on every iteration, which compares full-rebuild cost fairly and models a dev server badly. Rainbow Index's 138 ms is an upper bound: watch mode also drops a per-file `stat()` worth about 24 ms of it, which the harness can't reach through public API.\n\nOn a cold build, almost all of the gap is the scanner, 554 ms of an 856 ms build on that run, because Tailwind's is compiled Rust (`@tailwindcss/oxide`) and this one is JavaScript. On a watched rebuild it isn't: 1 file is scanned, and about 40% of the 138 ms is PostCSS re-parsing and re-assembling the generated stylesheet.\n\n### Tailwind class coverage\n\n```bash\npnpm bench:parity\n```\n\nThis asks Tailwind v4 for its own class list, the 23,289 names its IntelliSense uses, renders each one and reports which Rainbow Index doesn't implement.\n\n**100.00%.** All 23,289 render, and the sweep recomputes that on demand. The figure covers Tailwind's own list: spellings Tailwind keeps off it, such as `bg-gradient-to-r`, aren't covered, and some classes on it compile differently. See [differences from Tailwind](docs/utilities.md#differences-from-tailwind).\n\nThe harness, the method and where the comparison stops being fair are in [bench/README.md](bench/README.md). Reproduce with:\n\n```bash\npnpm bench --sizes=1k,10k\n```\n\n## Contributing\n\nSee [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the test layout, how to add a utility and how `RI-NNNN` codes are allocated. Security reports go through [SECURITY.md](SECURITY.md).\n\n[docs/stability.md](docs/stability.md) says what's a contract under semver, what warning a change gives you and which runtimes are supported.\n\n## License\n\nMIT. See [LICENSE](LICENSE). Rainbow Index began as a fork of Tailwind CSS v4 and carries work derived from `tailwind-merge` and `tw-animate-css`. Their notices are in [NOTICE.md](NOTICE.md).\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
 		24,
@@ -1994,6 +2220,7 @@
 		175,
 		176,
 		352,
-		420
+		420,
+		593
 	]
 }
