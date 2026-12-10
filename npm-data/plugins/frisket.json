@@ -1,9 +1,9 @@
 {
 	"_id": "frisket",
-	"_rev": "8-b62dfb1efadfbbb1f5843e603d7d17ca",
+	"_rev": "11-b951da952cae868b988adad897980785",
 	"name": "frisket",
 	"dist-tags": {
-		"latest": "0.4.0"
+		"latest": "0.5.2"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -549,12 +549,31 @@
 			}
 		},
 		"0.4.0": {
+			"name": "frisket",
+			"version": "0.4.0",
+			"keywords": [
+				"css",
+				"postcss-plugin",
+				"purge",
+				"tree-shaking",
+				"unused-css",
+				"utility-classes",
+				"vite-plugin"
+			],
+			"license": "Apache-2.0",
 			"_id": "frisket@0.4.0",
-			"bin": {
-				"frisket": "dist/cli.js"
-			},
+			"maintainers": [
+				{
+					"name": "gustavohrm",
+					"email": "gustavohrmotta@gmail.com"
+				}
+			],
+			"homepage": "https://codenhub.dev/packages/frisket/",
 			"bugs": {
 				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"bin": {
+				"frisket": "dist/cli.js"
 			},
 			"dist": {
 				"shasum": "3426164dfb5d40cad05052d80fa834846d8588e0",
@@ -567,8 +586,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEQCIEehnEillqlet83YGdmFdPo+R3TnJ1V9RKMUIsPKSsYpAiAdzjIQPv9CMytxn7gMJVD91gvBXhvG8c30PZmPC2XWQw=="
+						"sig": "MEQCIEehnEillqlet83YGdmFdPo+R3TnJ1V9RKMUIsPKSsYpAiAdzjIQPv9CMytxn7gMJVD91gvBXhvG8c30PZmPC2XWQw==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -580,9 +599,449 @@
 				"unpackedSize": 321422
 			},
 			"main": "./dist/index.js",
-			"name": "frisket",
 			"type": "module",
 			"_from": "file:/tmp/codenhub-publish-d4HDmb/frisket-0.4.0.tgz",
+			"types": "./dist/index.d.ts",
+			"module": "./dist/index.js",
+			"engines": {
+				"node": ">=24"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js",
+					"default": "./dist/index.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js",
+					"default": "./dist/vite.js"
+				},
+				"./postcss": {
+					"types": "./dist/postcss.d.ts",
+					"import": "./dist/postcss.js",
+					"default": "./dist/postcss.js"
+				}
+			},
+			"private": false,
+			"scripts": {
+				"test": "vitest run",
+				"build": "tsdown src/index.ts src/postcss.ts src/vite.ts --format esm --dts --clean --no-fixed-extension --deps.always-bundle @codenhub/file-scanner && pnpm build:cli",
+				"build:cli": "tsdown src/cli.ts --format esm --no-clean --no-fixed-extension --no-dts --deps.always-bundle @codenhub/file-scanner",
+				"typecheck": "tsc -b",
+				"status:npm": "npm view frisket version dist-tags time --json && npm dist-tag ls frisket && npm access get status frisket",
+				"test:watch": "vitest",
+				"status:pack": "npm pack --dry-run --ignore-scripts",
+				"test:coverage": "vitest run --coverage"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "bb3970be-5409-464d-914b-e5c8b6313d72"
+				}
+			},
+			"codenhub": {
+				"docs": {
+					"reference": {
+						"prose": true,
+						"entrypoints": [
+							".",
+							"./postcss",
+							"./vite"
+						]
+					}
+				},
+				"label": "frisket",
+				"status": "experimental",
+				"bundled": [
+					"@codenhub/file-scanner"
+				]
+			},
+			"_resolved": "/tmp/codenhub-publish-d4HDmb/frisket-0.4.0.tgz",
+			"_integrity": "sha512-PZJPiIPEpES3cgB8a6XyPYPiYAPgcnHQo+jApyBXLDpD5ADvvVV27Wg7TxOC+yps8iilbSkaO5k4TxInuZQVLw==",
+			"repository": {
+				"url": "git+https://github.com/codenhub/codenhub.git",
+				"type": "git",
+				"directory": "packages/frisket"
+			},
+			"_npmVersion": "11.20.0",
+			"description": "Finds the classes a project's files name and writes only the CSS they need, from the packages and stylesheets it is given, as a command or a Vite or PostCSS plugin.",
+			"directories": {},
+			"_nodeVersion": "26.13.1",
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"vite": "^8.4.0",
+				"tsdown": "^0.23.7",
+				"vitest": "^4.1.10",
+				"postcss": "^8.5.34",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"@vitest/coverage-v8": "^4.1.10",
+				"@codenhub/file-scanner": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": ">=5.0.0",
+				"postcss": ">=8.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"postcss": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/frisket_0.4.0_1796666295187_0.5919614627358819",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.5.0": {
+			"name": "frisket",
+			"version": "0.5.0",
+			"keywords": [
+				"css",
+				"postcss-plugin",
+				"purge",
+				"tree-shaking",
+				"unused-css",
+				"utility-classes",
+				"vite-plugin"
+			],
+			"license": "Apache-2.0",
+			"_id": "frisket@0.5.0",
+			"maintainers": [
+				{
+					"name": "gustavohrm",
+					"email": "gustavohrmotta@gmail.com"
+				}
+			],
+			"homepage": "https://codenhub.dev/packages/frisket/",
+			"bugs": {
+				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"bin": {
+				"frisket": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "0d25e0d3d68d66e40090e905d64ce8294f5f4298",
+				"tarball": "https://registry.npmjs.org/frisket/-/frisket-0.5.0.tgz",
+				"fileCount": 33,
+				"integrity": "sha512-JaIU8xHaD/2zAIDYasrHGxvEuEEjFs0h3IjLsY770xZTnE8qI8tInyr/fdhYHL9zlocakPFSfe8Pt1haz//fCQ==",
+				"signatures": [
+					{
+						"sig": "MEUCIQD8lkfHHWizbVP8+eisKxntx5vmm8+ucmmq4bBtF4iGDQIgdCmDVR27VTrXxGg+xXAZ2GhBKRi3Ck0BojNqmRZ0cdc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEUCIGIzsas8AOxQ0hES0Ow1TMUXV5z5HhNuDXLnbYX/U06WAiEA/FgSiXCCHbg+KqSjOhWN0342yP+nI1jnzBaCRIzMea0=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/frisket@0.5.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 379587
+			},
+			"main": "./dist/index.js",
+			"type": "module",
+			"_from": "file:/tmp/codenhub-publish-7EBXpx/frisket-0.5.0.tgz",
+			"types": "./dist/index.d.ts",
+			"module": "./dist/index.js",
+			"engines": {
+				"node": ">=24"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js",
+					"default": "./dist/index.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js",
+					"default": "./dist/vite.js"
+				},
+				"./postcss": {
+					"types": "./dist/postcss.d.ts",
+					"import": "./dist/postcss.js",
+					"default": "./dist/postcss.js"
+				}
+			},
+			"private": false,
+			"scripts": {
+				"test": "vitest run",
+				"build": "tsdown src/index.ts src/postcss.ts src/vite.ts --format esm --dts --clean --no-fixed-extension --deps.always-bundle @codenhub/file-scanner && pnpm build:cli",
+				"build:cli": "tsdown src/cli.ts --format esm --no-clean --no-fixed-extension --no-dts --deps.always-bundle @codenhub/file-scanner",
+				"typecheck": "tsc -b",
+				"status:npm": "npm view frisket version dist-tags time --json && npm dist-tag ls frisket && npm access get status frisket",
+				"test:watch": "vitest",
+				"status:pack": "npm pack --dry-run --ignore-scripts",
+				"test:coverage": "vitest run --coverage"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "bb3970be-5409-464d-914b-e5c8b6313d72"
+				}
+			},
+			"codenhub": {
+				"docs": {
+					"reference": {
+						"prose": true,
+						"entrypoints": [
+							".",
+							"./postcss",
+							"./vite"
+						]
+					}
+				},
+				"label": "frisket",
+				"status": "experimental",
+				"bundled": [
+					"@codenhub/file-scanner"
+				]
+			},
+			"_resolved": "/tmp/codenhub-publish-7EBXpx/frisket-0.5.0.tgz",
+			"_integrity": "sha512-JaIU8xHaD/2zAIDYasrHGxvEuEEjFs0h3IjLsY770xZTnE8qI8tInyr/fdhYHL9zlocakPFSfe8Pt1haz//fCQ==",
+			"repository": {
+				"url": "git+https://github.com/codenhub/codenhub.git",
+				"type": "git",
+				"directory": "packages/frisket"
+			},
+			"_npmVersion": "11.20.0",
+			"description": "Finds the classes a project's files name and writes only the CSS they need, from the packages and stylesheets it is given, as a command or a Vite or PostCSS plugin.",
+			"directories": {},
+			"_nodeVersion": "26.13.1",
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"vite": "^8.4.1",
+				"tsdown": "^0.23.8",
+				"vitest": "^4.1.10",
+				"postcss": "^8.5.34",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"@vitest/coverage-v8": "^4.1.10",
+				"@codenhub/file-scanner": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": ">=5.0.0",
+				"postcss": ">=8.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"postcss": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/frisket_0.5.0_1796825847347_0.009166302536182558",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.5.1": {
+			"name": "frisket",
+			"version": "0.5.1",
+			"keywords": [
+				"css",
+				"postcss-plugin",
+				"purge",
+				"tree-shaking",
+				"unused-css",
+				"utility-classes",
+				"vite-plugin"
+			],
+			"license": "Apache-2.0",
+			"_id": "frisket@0.5.1",
+			"maintainers": [
+				{
+					"name": "gustavohrm",
+					"email": "gustavohrmotta@gmail.com"
+				}
+			],
+			"homepage": "https://codenhub.dev/packages/frisket/",
+			"bugs": {
+				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"bin": {
+				"frisket": "dist/cli.js"
+			},
+			"dist": {
+				"shasum": "e4d6f73665535e15c97ac84f9648dbaf6e014806",
+				"tarball": "https://registry.npmjs.org/frisket/-/frisket-0.5.1.tgz",
+				"fileCount": 34,
+				"integrity": "sha512-pVAEbvbqTEjKMF+P1UJ5JpwNTBL2l2JNa3cpAabknQZeYRV4nMubNUsYtBooMpXgGejlXj65ZdZ8H8BD+Q0iOw==",
+				"signatures": [
+					{
+						"sig": "MEYCIQCPy6LsVX0fLSfmaLsu1ujegA0camHUttLnCCiLDA0LjQIhAIF4bdvt4DRH014TVanz0nWozi2YwI/CBCqGa5+m/1PC",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"sig": "MEQCIGmw3TKtw1dkxb1KN1EOIpADU0Hiu9T6GUfOxehMrYMpAiBeh1KDSJCl91YYQIpSxiO+DVunh+ftCxIhS5VKkAP9Ww==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/frisket@0.5.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 381608
+			},
+			"main": "./dist/index.js",
+			"type": "module",
+			"_from": "file:/tmp/codenhub-publish-ZTWDXI/frisket-0.5.1.tgz",
+			"types": "./dist/index.d.ts",
+			"module": "./dist/index.js",
+			"engines": {
+				"node": ">=24"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js",
+					"default": "./dist/index.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js",
+					"default": "./dist/vite.js"
+				},
+				"./postcss": {
+					"types": "./dist/postcss.d.ts",
+					"import": "./dist/postcss.js",
+					"default": "./dist/postcss.js"
+				}
+			},
+			"private": false,
+			"scripts": {
+				"test": "vitest run",
+				"build": "tsdown src/index.ts src/postcss.ts src/vite.ts --format esm --dts --clean --no-fixed-extension --deps.always-bundle @codenhub/file-scanner && pnpm build:cli",
+				"build:cli": "tsdown src/cli.ts --format esm --no-clean --no-fixed-extension --no-dts --deps.always-bundle @codenhub/file-scanner",
+				"typecheck": "tsc -b",
+				"status:npm": "npm view frisket version dist-tags time --json && npm dist-tag ls frisket && npm access get status frisket",
+				"test:watch": "vitest",
+				"status:pack": "npm pack --dry-run --ignore-scripts",
+				"test:coverage": "vitest run --coverage"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "bb3970be-5409-464d-914b-e5c8b6313d72"
+				}
+			},
+			"codenhub": {
+				"docs": {
+					"reference": {
+						"prose": true,
+						"entrypoints": [
+							".",
+							"./postcss",
+							"./vite"
+						]
+					}
+				},
+				"label": "frisket",
+				"status": "experimental",
+				"bundled": [
+					"@codenhub/file-scanner"
+				]
+			},
+			"_resolved": "/tmp/codenhub-publish-ZTWDXI/frisket-0.5.1.tgz",
+			"_integrity": "sha512-pVAEbvbqTEjKMF+P1UJ5JpwNTBL2l2JNa3cpAabknQZeYRV4nMubNUsYtBooMpXgGejlXj65ZdZ8H8BD+Q0iOw==",
+			"repository": {
+				"url": "git+https://github.com/codenhub/codenhub.git",
+				"type": "git",
+				"directory": "packages/frisket"
+			},
+			"_npmVersion": "11.20.0",
+			"description": "Finds the classes a project's files name and writes only the CSS they need, from the packages and stylesheets it is given, as a command or a Vite or PostCSS plugin.",
+			"directories": {},
+			"_nodeVersion": "26.13.1",
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"vite": "^8.4.1",
+				"tsdown": "^0.23.8",
+				"vitest": "^4.1.10",
+				"postcss": "^8.5.34",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"@vitest/coverage-v8": "^4.1.10",
+				"@codenhub/file-scanner": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": ">=5.0.0",
+				"postcss": ">=8.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"postcss": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/frisket_0.5.1_1796837259915_0.26092516548654665",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.5.2": {
+			"_id": "frisket@0.5.2",
+			"bin": {
+				"frisket": "dist/cli.js"
+			},
+			"bugs": {
+				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"dist": {
+				"shasum": "ef3402d677342d39a96296421118556509df6c85",
+				"tarball": "https://registry.npmjs.org/frisket/-/frisket-0.5.2.tgz",
+				"fileCount": 35,
+				"integrity": "sha512-aoHCWavxFgf3Xch2ZIC8W9Uz16glefakYeVJjLA1P29lkg7dThiK9m6yrDPbahBvUrG7BgPTPLXEOFVXuCroHg==",
+				"signatures": [
+					{
+						"sig": "MEQCIG9e3vdXb+TKzS4yY3E3YWGDosKNqJTqzKndBYlgRw5nAiBgMS3IGjZ/0H04avfZw99oE6TfRJ2cuGJPI+2Xbh0+4Q==",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEYCIQDIqHYaQYbuYS2mINRFShyUb2L2pd/1VU3xZjsy9W0b5AIhAMciQp7G8kp+1N3e0RtfCJt9ejBLXteen0JItE95PpGa"
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/frisket@0.5.2",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 383584
+			},
+			"main": "./dist/index.js",
+			"name": "frisket",
+			"type": "module",
+			"_from": "file:/tmp/codenhub-publish-0MIldL/frisket-0.5.2.tgz",
 			"types": "./dist/index.d.ts",
 			"module": "./dist/index.js",
 			"engines": {
@@ -617,7 +1076,7 @@
 				"status:pack": "npm pack --dry-run --ignore-scripts",
 				"test:coverage": "vitest run --coverage"
 			},
-			"version": "0.4.0",
+			"version": "0.5.2",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -653,8 +1112,8 @@
 				"utility-classes",
 				"vite-plugin"
 			],
-			"_resolved": "/tmp/codenhub-publish-d4HDmb/frisket-0.4.0.tgz",
-			"_integrity": "sha512-PZJPiIPEpES3cgB8a6XyPYPiYAPgcnHQo+jApyBXLDpD5ADvvVV27Wg7TxOC+yps8iilbSkaO5k4TxInuZQVLw==",
+			"_resolved": "/tmp/codenhub-publish-0MIldL/frisket-0.5.2.tgz",
+			"_integrity": "sha512-aoHCWavxFgf3Xch2ZIC8W9Uz16glefakYeVJjLA1P29lkg7dThiK9m6yrDPbahBvUrG7BgPTPLXEOFVXuCroHg==",
 			"repository": {
 				"url": "git+https://github.com/codenhub/codenhub.git",
 				"type": "git",
@@ -675,8 +1134,8 @@
 			},
 			"_hasShrinkwrap": false,
 			"devDependencies": {
-				"vite": "^8.4.0",
-				"tsdown": "^0.23.7",
+				"vite": "^8.4.1",
+				"tsdown": "^0.23.8",
 				"vitest": "^4.1.10",
 				"postcss": "^8.5.34",
 				"typescript": "^6.0.3",
@@ -698,19 +1157,22 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/frisket_0.4.0_1796666295187_0.5919614627358819"
+				"tmp": "tmp/frisket_0.5.2_1796847580356_0.7259713870325109"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-05T18:23:39.607Z",
-		"modified": "2026-12-07T17:58:15.658Z",
+		"modified": "2026-12-09T20:19:40.765Z",
 		"0.0.0-stage": "2026-12-05T18:23:39.607Z",
 		"0.0.0": "2026-12-05T18:25:47.112Z",
 		"0.1.0": "2026-12-05T19:43:28.641Z",
 		"0.2.0": "2026-12-06T20:25:04.668Z",
 		"0.3.0": "2026-12-07T02:38:53.127Z",
-		"0.4.0": "2026-12-07T17:58:15.283Z"
+		"0.4.0": "2026-12-07T17:58:15.283Z",
+		"0.5.0": "2026-12-09T14:17:27.463Z",
+		"0.5.1": "2026-12-09T17:27:40.067Z",
+		"0.5.2": "2026-12-09T20:19:40.446Z"
 	},
 	"bugs": {
 		"url": "https://github.com/codenhub/codenhub/issues"
@@ -738,11 +1200,12 @@
 			"email": "gustavohrmotta@gmail.com"
 		}
 	],
-	"readme": "# frisket\n\nWrites only the CSS a project uses. List the stylesheets and packages a project draws on as _sources_, and `frisket` reads the project's files, finds the classes they name, and writes just the rules those classes need: as a command (`frisket build`), a Vite plugin (`frisket/vite`), or a PostCSS plugin (`frisket/postcss`). It is the build behind `@codenhub/styles` and `@codenhub/icons` without Tailwind CSS, and it trims a project's own stylesheet the same way.\n\nIt is named after the frisket of a printing press, the sheet cut open only where the page should print: ink reaches only those parts, and only the CSS your classes use reaches your stylesheet.\n\n> [!WARNING] This package is experimental. The source interface and the helpers a package's source uses to write its rules may change in a minor release, and so may how the plugins deliver CSS: which imports they replace, where a source's own stylesheet goes, and which files they read.\n\n## Installation\n\n```sh\npnpm add -D frisket\nnpm install -D frisket\n```\n\nInstall it in the project that builds, beside the packages it lists as sources.\n\n## Usage\n\nList the sources in `frisket.config.mjs` at the project root, with the files that name the classes and the stylesheet to write. A project's own stylesheet is a source through `css(file)`:\n\n```js\n// frisket.config.mjs\nimport { css } from \"frisket\";\n\nexport default {\n  sources: [css(\"./src/widgets.css\")],\n  content: [\"templates/**/*.html\"],\n  output: \"static/app.css\",\n};\n```\n\nThen build, and link `static/app.css` from your layout once:\n\n```sh\nnpx frisket build\n```\n\n`static/app.css` holds the rules of `src/widgets.css` whose classes the templates name, and every rule that names no class. With a bundler, pass the same configuration to `frisket/vite` or `frisket/postcss` instead, which read every file in the project and replace the import of the stylesheet with its trimmed copy.\n\nThe command refuses to overwrite a file it did not write, and every route fails on a `content` entry that matches no file, rather than ship a stylesheet missing its classes.\n\n## Documentation\n\n- [Documentation overview](docs/index.md): what `frisket` does and the reading path.\n- [Configuration](docs/configuration.md): the config file, `sources`, `content`, and `css(file)`.\n- [Finding classes](docs/finding-classes.md): how words become classes, and which files each route reads.\n- [The command](docs/command.md): `frisket build`, its options, and its errors.\n- [Vite plugin](docs/vite.md) and [PostCSS plugin](docs/postcss.md): setup, import rules, and live update.\n- [Composing classes](docs/composing.md): `@compose`, for a class of your own built from your sources' classes.\n- [Writing a source](docs/writing-a-source.md): the `Source` interface and the helpers, for package authors.\n- [Troubleshooting](docs/troubleshooting.md): a missing rule, a rule that should be gone, and every error message.\n- [API reference](docs/reference/index.md): every export of `frisket`, `frisket/vite`, and `frisket/postcss`.\n\n## Requirements\n\n| Requirement | Details                                                                                                  |\n| ----------- | -------------------------------------------------------------------------------------------------------- |\n| Node.js     | 24 or newer, for the command and both plugins.                                                           |\n| Vite        | `vite` >= 5.0.0, an optional peer, only for `frisket/vite`.                                              |\n| PostCSS     | `postcss` >= 8.0.0, an optional peer, only for `frisket/postcss`, which goes before `postcss-import`.    |\n| Config file | An ES module: `frisket.config.mjs`, or `frisket.config.js` where `package.json` sets `\"type\": \"module\"`. |\n\n## Notes\n\n- Classes are found as words in the text of each file, never by running it. A class name built at runtime, such as `\"btn-\" + kind`, is never found; write the whole name somewhere the project's files hold it.\n- A stylesheet passed to `css(file)` is trimmed, never extended: it writes no variant the stylesheet does not already compile, and keeps a nested rule only with its parent.\n- `frisket` finds no sources on its own. Installing a package does nothing until the configuration lists its source.\n\n## License\n\nThis package is licensed under the [Apache-2.0](LICENSE) license.\n",
+	"readme": "# frisket\n\nWrites only the CSS a project uses. List the stylesheets and packages a project draws on as _sources_, and `frisket` reads the project's files, finds the classes they name, and writes just the rules those classes need: as a command (`frisket build`), a Vite plugin (`frisket/vite`), or a PostCSS plugin (`frisket/postcss`). It is the build behind `@codenhub/styles` and `@codenhub/icons` without Tailwind CSS, and it trims a project's own stylesheet the same way.\n\nIt is named after the frisket of a printing press, the sheet cut open only where the page should print: ink reaches only those parts, and only the CSS your classes use reaches your stylesheet.\n\n> [!WARNING] This package is experimental. The source interface and the helpers a package's source uses to write its rules may change in a minor release, and so may how the plugins deliver CSS: which imports they replace, where a source's own stylesheet goes, and which files they read.\n\n## Installation\n\n```sh\npnpm add -D frisket\nnpm install -D frisket\n```\n\nInstall it in the project that builds, beside the packages it lists as sources.\n\n## Usage\n\nList the sources in `frisket.config.mjs` at the project root, with the files that name the classes and the stylesheet to write. A project's own stylesheet is a source through `css(file)`:\n\n```js\n// frisket.config.mjs\nimport { css } from \"frisket\";\n\nexport default {\n  sources: [css(\"./src/widgets.css\")],\n  content: [\"templates/**/*.html\"],\n  output: \"static/app.css\",\n};\n```\n\nThen build, and link `static/app.css` from your layout once:\n\n```sh\nnpx frisket build\n```\n\n`static/app.css` holds the rules of `src/widgets.css` whose classes, elements, ids, and attributes the templates show. With a bundler, pass the same configuration to `frisket/vite` or `frisket/postcss` instead, which read every file in the project and replace the import of the stylesheet with its trimmed copy.\n\nThe command refuses to overwrite a file it did not write, and every route fails on a `content` entry that matches no file, rather than ship a stylesheet missing its classes.\n\n## Documentation\n\n- [Documentation overview](docs/index.md): what `frisket` does and the reading path.\n- [Configuration](docs/configuration.md): the config file, `sources`, `content`, `keep`, and `css(file)`.\n- [Finding classes](docs/finding-classes.md): how each file is read by its language, and which files each route reads.\n- [The command](docs/command.md): `frisket build`, its options, and its errors.\n- [Vite plugin](docs/vite.md) and [PostCSS plugin](docs/postcss.md): setup, import rules, and live update.\n- [Composing classes](docs/composing.md): `@compose`, for a class of your own built from your sources' classes.\n- [Writing a source](docs/writing-a-source.md): the `Source` interface and the helpers, for package authors.\n- [Troubleshooting](docs/troubleshooting.md): a missing rule, a rule that should be gone, and every error message.\n- [API reference](docs/reference/index.md): every export of `frisket`, `frisket/vite`, and `frisket/postcss`.\n\n## Requirements\n\n| Requirement | Details                                                                                                  |\n| ----------- | -------------------------------------------------------------------------------------------------------- |\n| Node.js     | 24 or newer, for the command and both plugins.                                                           |\n| Vite        | `vite` >= 5.0.0, an optional peer, only for `frisket/vite`.                                              |\n| PostCSS     | `postcss` >= 8.0.0, an optional peer, only for `frisket/postcss`, which goes before `postcss-import`.    |\n| Config file | An ES module: `frisket.config.mjs`, or `frisket.config.js` where `package.json` sets `\"type\": \"module\"`. |\n\n## Notes\n\n- Classes, elements, ids, and attributes are found by reading each file by its language, never by running it. A class name built at runtime, such as `\"btn-\" + kind`, is never found; write the whole name somewhere the project's files hold it.\n- A stylesheet passed to `css(file)` is trimmed, never extended: it writes no variant the stylesheet does not already compile, and judges a nested rule with its parent's selector, as the browser reads it.\n- `frisket` finds no sources on its own. Installing a package does nothing until the configuration lists its source.\n\n## License\n\nThis package is licensed under the [Apache-2.0](LICENSE) license.\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
 		493,
 		1116,
-		1116
+		1116,
+		5088
 	]
 }
