@@ -462,7 +462,6 @@
 	"readme": "[![npm version](https://img.shields.io/npm/v/postcss-pseudo-is?style=for-the-badge)][npm] [![npm downloads](https://img.shields.io/npm/dm/postcss-pseudo-is?style=for-the-badge)][npm]\n\n[npm]: https://www.npmjs.com/package/postcss-pseudo-is\n\n# PostCSS Pseudo Is\n\n[PostCSS] plugin to transform the :is() CSS pseudo-class into more compatible CSS selectors.\n\n[PostCSS]: https://github.com/postcss/postcss\n\n## Example\n##### Write less\n```css\n.button:is(:hover, :focus, :active) {\n  /* Input example */\n}\n```\n\n```css\n.button:hover,\n.button:focus,\n.button:active {\n  /* Output example */\n}\n```\n\n##### Simplify\n```css\n:is(section, article, aside, nav)\n:is(section, article, aside, nav) h1 {\n  /* Input example */\n}\n```\n\n```css\nsection section h1, section article h1, section aside h1, section nav h1,\narticle section h1, article article h1, article aside h1, article nav h1,\naside section h1, aside article h1, aside aside h1, aside nav h1,\nnav section h1, nav article h1, nav aside h1, nav nav h1 {\n  /* Output example */\n}\n```\n\nNested `:is()` works: `:is(a, :is(b, c))` becomes `a, b, c`.\n\n## Install\n```\nnpm i -D postcss postcss-pseudo-is\n```\nor\n```\nyarn add -D postcss postcss-pseudo-is\n```\n\nThe plugin needs Node.js 18 or later and PostCSS 8.\n\n## Do you need it?\n\nAll main browsers support `:is()` since 2021.\nIf you do not support older browsers, you can ship `:is()` as it is.\n\nIf you need a polyfill with correct specificity, use\n[`@csstools/postcss-is-pseudo-class`]. `postcss-preset-env` includes it.\n\n[`@csstools/postcss-is-pseudo-class`]: https://www.npmjs.com/package/@csstools/postcss-is-pseudo-class\n\n## :warning: Warning :warning:\n\nThis is **not** an implementation or a polyfill for the `:is()` pseudo-class but a very simple syntax-sugar.\nIt has a huge amount of [limitations](#limitations) thus please do not use any complex selector you may want to use.\n\n\n## Usage\n\nCheck you project for existed PostCSS config: `postcss.config.js`\nin the project root, `\"postcss\"` section in `package.json`\nor `postcss` in bundle config.\n\nIf you already use PostCSS, add the plugin to plugins list:\n\n```diff\nmodule.exports = {\n  plugins: [\n+   require('postcss-pseudo-is'),\n    require('autoprefixer')\n  ]\n}\n```\n\nIf you do not use PostCSS, add it according to [official docs]\nand set this plugin in settings.\n\n[official docs]: https://github.com/postcss/postcss#usage\n\nThe package includes TypeScript types, so it also works in `postcss.config.ts`.\n\n\n## Limitations\n - The specificity of the `:is()` pseudo-class is not replaced by the specificity of its most specific argument\n - Not avoiding selector list invalidation\n - Can't handle complex selectors\n - Leaves `:is()` inside other pseudo-classes, such as `:not(:is(a, b))`, as it is\n - And much more...\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
-		791966,
 		869935,
 		1309220,
 		1472595,
@@ -481,6 +480,7 @@
 		1108370,
 		1000729,
 		252522,
-		19879
+		19879,
+		19157
 	]
 }

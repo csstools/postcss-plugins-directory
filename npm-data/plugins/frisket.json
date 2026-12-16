@@ -1,9 +1,9 @@
 {
 	"_id": "frisket",
-	"_rev": "12-9154824e669c0b8264f5457d4542b1f7",
+	"_rev": "13-234932a16b5df6c0f7eaf03978264da1",
 	"name": "frisket",
 	"dist-tags": {
-		"latest": "0.6.0"
+		"latest": "0.7.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -1161,12 +1161,31 @@
 			}
 		},
 		"0.6.0": {
+			"name": "frisket",
+			"version": "0.6.0",
+			"keywords": [
+				"css",
+				"postcss-plugin",
+				"purge",
+				"tree-shaking",
+				"unused-css",
+				"utility-classes",
+				"vite-plugin"
+			],
+			"license": "Apache-2.0",
 			"_id": "frisket@0.6.0",
-			"bin": {
-				"frisket": "dist/cli.js"
-			},
+			"maintainers": [
+				{
+					"name": "gustavohrm",
+					"email": "gustavohrmotta@gmail.com"
+				}
+			],
+			"homepage": "https://codenhub.dev/packages/frisket/",
 			"bugs": {
 				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"bin": {
+				"frisket": "dist/cli.js"
 			},
 			"dist": {
 				"shasum": "0a66fb8aae5865f75e7e54c92252e58140c2ad24",
@@ -1179,8 +1198,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIHYUjUC2OqaML8kkrero4Xy8Fxcr1ZdP/czHa/dhp0EvAiEAtArjRRYQkUX/W9umFRvR/EoE3eLGEDSBMGDzaqbZGeo="
+						"sig": "MEUCIHYUjUC2OqaML8kkrero4Xy8Fxcr1ZdP/czHa/dhp0EvAiEAtArjRRYQkUX/W9umFRvR/EoE3eLGEDSBMGDzaqbZGeo=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1192,9 +1211,174 @@
 				"unpackedSize": 906299
 			},
 			"main": "./dist/index.js",
-			"name": "frisket",
 			"type": "module",
 			"_from": "file:/tmp/codenhub-publish-vxYHi8/frisket-0.6.0.tgz",
+			"types": "./dist/index.d.ts",
+			"module": "./dist/index.js",
+			"engines": {
+				"node": ">=24"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js",
+					"default": "./dist/index.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js",
+					"default": "./dist/vite.js"
+				},
+				"./source": {
+					"types": "./dist/source/index.d.ts",
+					"import": "./dist/source/index.js",
+					"default": "./dist/source/index.js"
+				},
+				"./browser": {
+					"types": "./dist/browser.d.ts",
+					"import": "./dist/browser.js",
+					"default": "./dist/browser.js"
+				},
+				"./postcss": {
+					"types": "./dist/postcss.d.ts",
+					"import": "./dist/postcss.js",
+					"default": "./dist/postcss.js"
+				}
+			},
+			"private": false,
+			"scripts": {
+				"test": "vitest run",
+				"build": "tsdown src/index.ts src/source/index.ts src/postcss.ts src/vite.ts src/browser.ts src/cli.ts --format esm --dts --clean --no-fixed-extension --deps.always-bundle @codenhub/file-scanner",
+				"typecheck": "tsc -b",
+				"status:npm": "npm view frisket version dist-tags time --json && npm dist-tag ls frisket && npm access get status frisket",
+				"test:watch": "vitest",
+				"status:pack": "npm pack --dry-run --ignore-scripts",
+				"test:coverage": "vitest run --coverage"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "bb3970be-5409-464d-914b-e5c8b6313d72"
+				}
+			},
+			"codenhub": {
+				"docs": {
+					"reference": {
+						"prose": true,
+						"entrypoints": [
+							".",
+							"./source",
+							"./postcss",
+							"./vite",
+							"./browser"
+						]
+					}
+				},
+				"label": "frisket",
+				"status": "experimental",
+				"bundled": [
+					"@codenhub/file-scanner"
+				]
+			},
+			"_resolved": "/tmp/codenhub-publish-vxYHi8/frisket-0.6.0.tgz",
+			"_integrity": "sha512-kX5U+tO4rXtkdkrIMb/4mg+SUAOJSM0FVe9TUFElOBG5GiOf/HJYtt1Pq4W4bvNcHUBW0qWsftVaO/RT8dmWzA==",
+			"repository": {
+				"url": "git+https://github.com/codenhub/codenhub.git",
+				"type": "git",
+				"directory": "packages/frisket"
+			},
+			"_npmVersion": "11.20.0",
+			"description": "A CSS trimmer that does not break your pages: drops the rules no file uses from any stylesheet, judging escaped, nested, and never-matching selectors, as a command or a Vite or PostCSS plugin.",
+			"directories": {},
+			"_nodeVersion": "26.13.1",
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"sass": "^1.108.2",
+				"vite": "^8.4.1",
+				"bulma": "1.0.4",
+				"tsdown": "^0.23.8",
+				"vitest": "^4.1.10",
+				"postcss": "^8.5.34",
+				"purgecss": "9.1.0",
+				"bootstrap": "5.3.9",
+				"css-select": "^7.0.0",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.11",
+				"htmlparser2": "^12.0.0",
+				"tailwindcss": "^4.3.5",
+				"lightningcss": "1.33.0",
+				"@vitest/coverage-v8": "^4.1.10",
+				"@codenhub/file-scanner": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": ">=5.0.0",
+				"postcss": ">=8.1.0",
+				"css-select": "^7.0.0",
+				"htmlparser2": "^12.0.0",
+				"lightningcss": ">=1.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"postcss": {
+					"optional": true
+				},
+				"css-select": {
+					"optional": true
+				},
+				"htmlparser2": {
+					"optional": true
+				},
+				"lightningcss": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/frisket_0.6.0_1797345693389_0.27312006836475333",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.7.0": {
+			"_id": "frisket@0.7.0",
+			"bin": {
+				"frisket": "dist/cli.js"
+			},
+			"bugs": {
+				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"dist": {
+				"shasum": "7ccc28605ee94a7f9c72d068e5ce11cc9f190bab",
+				"tarball": "https://registry.npmjs.org/frisket/-/frisket-0.7.0.tgz",
+				"fileCount": 68,
+				"integrity": "sha512-j6CUsfLoSy/azQS4RK4pvSEHvIFfKmOQLkH2Z3uVzFW9Ae4rrRwmo/xo8BcVJE7AXVIqmYl7/SQimR2g/8TaHQ==",
+				"signatures": [
+					{
+						"sig": "MEUCIDuBzue/+QHKLwiyO8i3AdlszSPbPCNEh09JymGykVS8AiEA6jYfwxxt/WAA+bbCa8/IoNptUslmfmIYf1VIy9tcIlU=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQDed0oeAq6y8WWrQ1kV95OC+hh2vHYooJtjYTLfZciTyQIgKsaYvLIpofuNNFLD9tMSz74b4C3ryJPggsH00J67JSM="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/frisket@0.7.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 915327
+			},
+			"main": "./dist/index.js",
+			"name": "frisket",
+			"type": "module",
+			"_from": "file:/tmp/codenhub-publish-YU2lBb/frisket-0.7.0.tgz",
 			"types": "./dist/index.d.ts",
 			"module": "./dist/index.js",
 			"engines": {
@@ -1238,7 +1422,7 @@
 				"status:pack": "npm pack --dry-run --ignore-scripts",
 				"test:coverage": "vitest run --coverage"
 			},
-			"version": "0.6.0",
+			"version": "0.7.0",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -1276,8 +1460,8 @@
 				"utility-classes",
 				"vite-plugin"
 			],
-			"_resolved": "/tmp/codenhub-publish-vxYHi8/frisket-0.6.0.tgz",
-			"_integrity": "sha512-kX5U+tO4rXtkdkrIMb/4mg+SUAOJSM0FVe9TUFElOBG5GiOf/HJYtt1Pq4W4bvNcHUBW0qWsftVaO/RT8dmWzA==",
+			"_resolved": "/tmp/codenhub-publish-YU2lBb/frisket-0.7.0.tgz",
+			"_integrity": "sha512-j6CUsfLoSy/azQS4RK4pvSEHvIFfKmOQLkH2Z3uVzFW9Ae4rrRwmo/xo8BcVJE7AXVIqmYl7/SQimR2g/8TaHQ==",
 			"repository": {
 				"url": "git+https://github.com/codenhub/codenhub.git",
 				"type": "git",
@@ -1341,13 +1525,13 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/frisket_0.6.0_1797345693389_0.27312006836475333"
+				"tmp": "tmp/frisket_0.7.0_1797375229772_0.6467118286806643"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-05T18:23:39.607Z",
-		"modified": "2026-12-15T14:41:33.856Z",
+		"modified": "2026-12-15T22:53:50.228Z",
 		"0.0.0-stage": "2026-12-05T18:23:39.607Z",
 		"0.0.0": "2026-12-05T18:25:47.112Z",
 		"0.1.0": "2026-12-05T19:43:28.641Z",
@@ -1357,7 +1541,8 @@
 		"0.5.0": "2026-12-09T14:17:27.463Z",
 		"0.5.1": "2026-12-09T17:27:40.067Z",
 		"0.5.2": "2026-12-09T20:19:40.446Z",
-		"0.6.0": "2026-12-15T14:41:33.547Z"
+		"0.6.0": "2026-12-15T14:41:33.547Z",
+		"0.7.0": "2026-12-15T22:53:49.889Z"
 	},
 	"bugs": {
 		"url": "https://github.com/codenhub/codenhub/issues"
@@ -1392,6 +1577,7 @@
 		1116,
 		1116,
 		5088,
-		9563
+		9563,
+		11070
 	]
 }
