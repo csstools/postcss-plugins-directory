@@ -481,7 +481,6 @@
 	"readme": "# PostCSS URL rebase plugin\n\n[PostCSS] plugin for rebasing URLs to a given root URL.\n\n[PostCSS]: https://github.com/postcss/postcss\n\n```css\n.foo {\n  /* Input example */\n  background: url(\"images/test.jpg\");\n  mask: url(\"/images/layout/shape.svg\");\n}\n```\n\n```css\n.foo {\n  /* Output example */\n  background: url(\"https://example.com/images/test.jpg\");\n  mask: url(\"/images/layout/shape.svg\");\n}\n```\n\n## Usage\n\n**Step 1:** Install plugin:\n\n```sh\nnpm install --save-dev postcss postcss-urlrebase\n```\n\n**Step 2:** Check you project for existed PostCSS config: `postcss.config.js`\nin the project root, `\"postcss\"` section in `package.json`\nor `postcss` in bundle config.\n\nIf you do not use PostCSS, add it according to [official docs]\nand set this plugin in settings.\n\n**Step 3:** Add the plugin to plugins list:\n\n```diff\nmodule.exports = {\n  plugins: [\n+   require('postcss-urlrebase')({ rootUrl: \"https://example.com/wp/wp-themes/example/\" },\n    require('autoprefixer')\n  ]\n}\n```\n\n### Plugin options\n\n#### `rootUrl` (_required_)\nThe root URL to which the existing URLs should be based to.\n\n#### `skipHostRelativeUrls` (optional (default: `true`))\nShould already host-relative URLs (as `/images/test.jpg` (URL starts with `/`)) be skipped?\n\nFragment-only and empty `url()` values are left unchanged.\n\n## Releasing (maintainers)\n\nReleases are published to npm by GitHub Actions (`.github/workflows/release.yml`)\nvia npm trusted publishing, with provenance. No npm token is stored in the repository.\n\n1. Update `CHANGELOG.md` and bump the version: `npm version patch|minor|major` (creates the `vX.Y.Z` tag).\n2. Push the commit and the tag: `git push --follow-tags`.\n3. Create a GitHub release for the tag (`gh release create vX.Y.Z --notes-from-tag` or via the web UI).\n\nThe workflow runs the tests, checks that the tag matches `package.json` and publishes.\nA manual run (`workflow_dispatch`) does a dry run by default.\n\n[official docs]: https://github.com/postcss/postcss#usage\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
-		422458,
 		412364,
 		448784,
 		470232,
@@ -500,6 +499,7 @@
 		881587,
 		844047,
 		794661,
-		809857
+		809857,
+		812136
 	]
 }
