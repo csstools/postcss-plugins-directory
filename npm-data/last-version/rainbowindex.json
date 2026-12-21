@@ -1,5 +1,5 @@
 {
-	"_id": "rainbowindex@1.1.0",
+	"_id": "rainbowindex@1.1.1",
 	"bin": {
 		"rainbowindex": "dist/cli.mjs"
 	},
@@ -7,27 +7,27 @@
 		"url": "https://github.com/rainbowindex/rainbowindex/issues"
 	},
 	"dist": {
-		"shasum": "dc652f45240fd613ab3ab1ac01d2845747689030",
-		"tarball": "https://registry.npmjs.org/rainbowindex/-/rainbowindex-1.1.0.tgz",
-		"fileCount": 75,
-		"integrity": "sha512-Eg363ssNWiezvE68sO5VWLdqJ+iFaJYJOBXFTN/tDmu1oOTvb7f9pHGUzd357mkQrF047WMmdmsbJH4zpyZr2w==",
+		"shasum": "2f2a7d0392781ebb87f10acf9208031c94fefde3",
+		"tarball": "https://registry.npmjs.org/rainbowindex/-/rainbowindex-1.1.1.tgz",
+		"fileCount": 74,
+		"integrity": "sha512-jTvj1hId0sDdesOuwwUaTD2gkSNJ6wZZhgsZF0J6hSR38da/mt9aGmq0SVC7QIJ17TIJPS0/wGBXdpm6IhYtCg==",
 		"signatures": [
 			{
-				"sig": "MEUCIQCsLjHu+UkVjaICukOezrvPB4Oqn972W+fpxH0zAONUiAIgNXC8Q5U87yPBqI0CCpWoO8iPaXISqpW4qrfVIvkoUHQ=",
+				"sig": "MEYCIQCyKXh8ryPWR+FSS9BQdOhBayM/+xWvAUmgKic6IuTgAwIhAI51fuB1KoVnM2xtpXd7paDOlYm4ZjhkuYXmheaaDgj5",
 				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 			},
 			{
 				"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-				"sig": "MEQCIAVCY123cEJ8Zyks2HyMH2WwfQK1uez3tBxANWeWJkw4AiAL8ozfn+gg+25IvqpQiWLy2cps4neFGSu3ZUmlvm45hA=="
+				"sig": "MEQCIBhHrJRQ+UvyurJd6PPnBjUtb91WWrr089B8T3VGJr+rAiArUhNK6YuvXJVOV/2H9DthjvuQtecxFNUSjV33iUPavw=="
 			}
 		],
 		"attestations": {
-			"url": "https://registry.npmjs.org/-/npm/v1/attestations/rainbowindex@1.1.0",
+			"url": "https://registry.npmjs.org/-/npm/v1/attestations/rainbowindex@1.1.1",
 			"provenance": {
 				"predicateType": "https://slsa.dev/provenance/v1"
 			}
 		},
-		"unpackedSize": 1327333
+		"unpackedSize": 1334556
 	},
 	"main": "./dist/index.mjs",
 	"name": "rainbowindex",
@@ -125,10 +125,11 @@
 		"test:coverage": "vitest run --coverage --project unit",
 		"examples:build": "pnpm --filter \"@rainbowindex-example/*\" run build && pnpm --filter \"@rainbowindex-example/*\" --if-present run typecheck && node examples/verify.mjs",
 		"prepublishOnly": "pnpm check",
-		"test:artifacts": "pnpm build && vitest run --project artifacts",
+		"test:artifacts": "pnpm build && pnpm test:artifacts:run",
+		"test:artifacts:run": "vitest run --project artifacts",
 		"test:golden:update": "vitest run __tests__/golden -u"
 	},
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"_npmUser": {
 		"name": "GitHub Actions",
 		"email": "npm-oidc-no-reply@github.com",
@@ -161,12 +162,12 @@
 		"cli"
 	],
 	"_resolved": "/home/runner/work/_temp/tarball/rainbowindex.tgz",
-	"_integrity": "sha512-Eg363ssNWiezvE68sO5VWLdqJ+iFaJYJOBXFTN/tDmu1oOTvb7f9pHGUzd357mkQrF047WMmdmsbJH4zpyZr2w==",
+	"_integrity": "sha512-jTvj1hId0sDdesOuwwUaTD2gkSNJ6wZZhgsZF0J6hSR38da/mt9aGmq0SVC7QIJ17TIJPS0/wGBXdpm6IhYtCg==",
 	"repository": {
 		"url": "git+https://github.com/rainbowindex/rainbowindex.git",
 		"type": "git"
 	},
-	"_npmVersion": "11.19.1",
+	"_npmVersion": "11.21.3",
 	"description": "CSS-first system for building and maintaining consistent user interfaces",
 	"directories": {},
 	"maintainers": [
@@ -178,7 +179,7 @@
 	"sideEffects": [
 		"**/*.css"
 	],
-	"_nodeVersion": "24.22.3",
+	"_nodeVersion": "24.24.0",
 	"dependencies": {
 		"chokidar": "^5.0.0",
 		"unplugin": "^3.3.0",
@@ -220,7 +221,7 @@
 	},
 	"_npmOperationalInternal": {
 		"host": "s3://npm-registry-packages-npm-production",
-		"tmp": "tmp/rainbowindex_1.1.0_1796762399825_0.917590222331938"
+		"tmp": "tmp/rainbowindex_1.1.1_1797818459651_0.17611191550432093"
 	},
-	"_time": "2026-12-08T20:39:59.957Z"
+	"_time": "2026-12-21T02:00:59.769Z"
 }
