@@ -1,9 +1,9 @@
 {
 	"_id": "@kerfcss/kerf",
-	"_rev": "24-c428d5d9bd20daf7e148f2c1a99b7cce",
+	"_rev": "25-14e3378021f1f97419e4c495c346cf48",
 	"name": "@kerfcss/kerf",
 	"dist-tags": {
-		"latest": "0.17.1"
+		"latest": "0.18.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -3163,12 +3163,48 @@
 			}
 		},
 		"0.17.1": {
-			"_id": "@kerfcss/kerf@0.17.1",
-			"bin": {
-				"kerf": "dist/cli/index.js"
+			"name": "@kerfcss/kerf",
+			"version": "0.17.1",
+			"keywords": [
+				"css",
+				"css-framework",
+				"design-system",
+				"design-tokens",
+				"accessibility",
+				"a11y",
+				"wcag",
+				"contrast",
+				"linter",
+				"vite-plugin",
+				"language-server",
+				"nextjs",
+				"postcss-plugin",
+				"utility-css",
+				"tailwind-alternative",
+				"dark-mode",
+				"astro",
+				"wordpress",
+				"build-tool",
+				"a11y-linter",
+				"wcag-contrast"
+			],
+			"author": {
+				"name": "SourceCode"
 			},
+			"license": "MIT",
+			"_id": "@kerfcss/kerf@0.17.1",
+			"maintainers": [
+				{
+					"name": "sourcecodespain",
+					"email": "hello@sourcecode.es"
+				}
+			],
+			"homepage": "https://kerfcss.dev",
 			"bugs": {
 				"url": "https://github.com/SourceCodeSpain/kerf/issues"
+			},
+			"bin": {
+				"kerf": "dist/cli/index.js"
 			},
 			"dist": {
 				"shasum": "219d16f64c23ae587aa7a1a18f91607259bbd1db",
@@ -3181,8 +3217,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQDzeyo4GyenSdLjG6ZZIp38odTwCJ1yk3iUF67Bn7vSDgIhAOYSsMO/3yJO4Zu85QBYYnA3U69q/mhRjfD9R2RJNMXE"
+						"sig": "MEYCIQDzeyo4GyenSdLjG6ZZIp38odTwCJ1yk3iUF67Bn7vSDgIhAOYSsMO/3yJO4Zu85QBYYnA3U69q/mhRjfD9R2RJNMXE",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -3192,6 +3228,144 @@
 					}
 				},
 				"unpackedSize": 3410484
+			},
+			"type": "module",
+			"engines": {
+				"node": ">=20"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js"
+				},
+				"./jsx": {
+					"types": "./jsx.d.ts"
+				},
+				"./next": {
+					"import": {
+						"types": "./dist/next.d.ts",
+						"default": "./dist/next.js"
+					},
+					"require": {
+						"types": "./dist/next.d.cts",
+						"default": "./dist/next.cjs"
+					}
+				},
+				"./tabs": {
+					"types": "./dist/tabs.d.ts",
+					"import": "./dist/tabs.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js"
+				},
+				"./astro": {
+					"types": "./dist/astro.d.ts",
+					"import": "./dist/astro.js"
+				},
+				"./loader": {
+					"import": "./dist/loader.js",
+					"require": "./dist/loader.cjs"
+				},
+				"./postcss": {
+					"import": {
+						"types": "./dist/postcss.d.ts",
+						"default": "./dist/postcss.js"
+					},
+					"require": {
+						"types": "./dist/postcss.d.cts",
+						"default": "./dist/postcss.cjs"
+					}
+				}
+			},
+			"gitHead": "1cb3de8f38111f6d9a08e5e4e1dcdc8b134dc899",
+			"scripts": {
+				"dev": "tsup --watch",
+				"test": "vitest run",
+				"build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsup && node scripts/copy-axe.mjs",
+				"typecheck": "tsc --noEmit",
+				"test:watch": "vitest",
+				"prepublishOnly": "npm run typecheck && npm test && npm run build"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "d10f8e08-d7fe-4038-bd47-d3339dc39c5b"
+				}
+			},
+			"repository": {
+				"url": "git+https://github.com/SourceCodeSpain/kerf.git",
+				"type": "git"
+			},
+			"_npmVersion": "11.21.3",
+			"description": "A CSS framework that enforces your design system and accessibility at build time.",
+			"directories": {},
+			"_nodeVersion": "24.24.0",
+			"dependencies": {
+				"parse5": "^8.1.1"
+			},
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"tsup": "^9.0.0",
+				"vite": "^8.4.3",
+				"vitest": "^5.1.2",
+				"postcss": "^8.5.35",
+				"axe-core": "4.14.1",
+				"typescript": "^5",
+				"@types/node": "^24.19.5"
+			},
+			"peerDependencies": {
+				"vite": ">=6",
+				"@types/react": "*"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"@types/react": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/kerf_0.17.1_1797736863729_0.08533193154486474",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.18.0": {
+			"_id": "@kerfcss/kerf@0.18.0",
+			"bin": {
+				"kerf": "dist/cli/index.js"
+			},
+			"bugs": {
+				"url": "https://github.com/SourceCodeSpain/kerf/issues"
+			},
+			"dist": {
+				"shasum": "9d83357801688150811ac3df470abda876c5c9e5",
+				"tarball": "https://registry.npmjs.org/@kerfcss/kerf/-/kerf-0.18.0.tgz",
+				"fileCount": 37,
+				"integrity": "sha512-0iQ3Aacg1knTY6wjYZLZ8p+MTbtSeu21o4WCsfuzhLPaFmBxCIRJ0ZT1VpkakQt0bkl5yMsqc6VtJcH8AqbuSA==",
+				"signatures": [
+					{
+						"sig": "MEYCIQDnOkpQYD6HYszN8RGo83DeUaueLVFelQdG6ExeaWo3mwIhALgmZhBdoHr8sz0yJGIb52Niix8FvUOdZlHKik2rQ3Ly",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIQD1tRjTemjGYrIN8+eieMv+KnCc6gh+J5Uvjmy/6v9r+wIgDT66QDZGWD+zx+L3CFogIi/Rou29J2TUq0BKBg2OkWU="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/@kerfcss%2fkerf@0.18.0",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 3417754
 			},
 			"name": "@kerfcss/kerf",
 			"type": "module",
@@ -3246,7 +3420,7 @@
 					}
 				}
 			},
-			"gitHead": "1cb3de8f38111f6d9a08e5e4e1dcdc8b134dc899",
+			"gitHead": "d868148792fcfa8e2774907320b087ace53b7c70",
 			"license": "MIT",
 			"scripts": {
 				"dev": "tsup --watch",
@@ -3256,7 +3430,7 @@
 				"test:watch": "vitest",
 				"prepublishOnly": "npm run typecheck && npm test && npm run build"
 			},
-			"version": "0.17.1",
+			"version": "0.18.0",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -3333,13 +3507,13 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/kerf_0.17.1_1797736863729_0.08533193154486474"
+				"tmp": "tmp/kerf_0.18.0_1797909664334_0.4679974450804466"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-04T02:05:39.910Z",
-		"modified": "2026-12-20T03:21:04.223Z",
+		"modified": "2026-12-22T03:21:04.806Z",
 		"0.0.0-stage": "2026-12-04T02:05:39.910Z",
 		"0.1.0": "2026-12-04T02:07:46.881Z",
 		"0.1.3": "2026-12-04T03:06:52.651Z",
@@ -3363,7 +3537,8 @@
 		"0.15.0": "2026-12-15T03:22:37.688Z",
 		"0.16.0": "2026-12-18T03:21:12.550Z",
 		"0.17.0": "2026-12-19T03:21:14.431Z",
-		"0.17.1": "2026-12-20T03:21:03.846Z"
+		"0.17.1": "2026-12-20T03:21:03.846Z",
+		"0.18.0": "2026-12-22T03:21:04.438Z"
 	},
 	"bugs": {
 		"url": "https://github.com/SourceCodeSpain/kerf/issues"
@@ -3419,6 +3594,7 @@
 		3861,
 		4092,
 		4126,
-		4363
+		4363,
+		4770
 	]
 }

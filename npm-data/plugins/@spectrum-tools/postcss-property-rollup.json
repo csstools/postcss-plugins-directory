@@ -207,7 +207,6 @@
 	"readme": "# postcss-property-rollup\n\n> Combines multiple blocks of custom properties\n\n## Installation\n\n```sh\nnpm install postcss-property-rollup\n```\n\n## Usage\n\nOn the command line:\n\n```sh\npostcss -u postcss-property-rollup -o dist/index.css src/index.css\n```\n\nor in the PostCSS configuration:\n\n```js\nmodule.exports = {\n\tplugins: {\n\t\t\"postcss-property-rollup\": {},\n\t},\n};\n```\n\nThis plugin turns this:\n\n```css\n.lorem {\n\t--spectrum-actionbutton-background-color: blue;\n\t--spectrum-actionbutton-border-color: transparent;\n}\n\n.ipsum {\n\t--spectrum-actionbutton-background-color: purple;\n}\n```\n\nInto this:\n\n```css\n.ipsum {\n\t--spectrum-actionbutton-border-color: transparent;\n\t--spectrum-actionbutton-background-color: purple;\n}\n```\n\nThe resulting selector comes from the last rule unless a `newSelector` option is provided, and all duplicate properties in the subsequent rules override the previous declarations.\n\n## Options\n\n### `newSelector`\n\nType: `string`<br>\nDefault: `null`\n\nThe selector to use for the combined rule. If not provided, the last selector in the list will be used.\n\n### `ignore`\n\nType: `string[]`<br>\nDefault: `[]`\n\nAn array of selectors to ignore when combining rules.\n\n### `keyword`\n\nType: `string`<br>\nDefault: `combine`\n\nThe `@` prefixed comment keyword to search for when determining what code to roll-up into the new selector.\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
-		3,
 		4,
 		8,
 		9,
@@ -226,6 +225,7 @@
 		11,
 		13,
 		13,
-		15
+		15,
+		64
 	]
 }
