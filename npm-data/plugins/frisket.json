@@ -1,9 +1,9 @@
 {
 	"_id": "frisket",
-	"_rev": "14-6526931de77e9c6bc36b225979edc792",
+	"_rev": "15-82f2957ca6ab93d16d7cfe123f38118f",
 	"name": "frisket",
 	"dist-tags": {
-		"latest": "0.8.0"
+		"latest": "0.8.1"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -1529,12 +1529,33 @@
 			}
 		},
 		"0.8.0": {
+			"name": "frisket",
+			"version": "0.8.0",
+			"keywords": [
+				"css",
+				"postcss-plugin",
+				"purge",
+				"purgecss",
+				"remove-unused-css",
+				"tree-shaking",
+				"unused-css",
+				"utility-classes",
+				"vite-plugin"
+			],
+			"license": "Apache-2.0",
 			"_id": "frisket@0.8.0",
-			"bin": {
-				"frisket": "dist/cli.js"
-			},
+			"maintainers": [
+				{
+					"name": "gustavohrm",
+					"email": "gustavohrmotta@gmail.com"
+				}
+			],
+			"homepage": "https://codenhub.dev/packages/frisket/",
 			"bugs": {
 				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"bin": {
+				"frisket": "dist/cli.js"
 			},
 			"dist": {
 				"shasum": "eb70d164be4179a4e62fab47e140ad99d1140bab",
@@ -1547,8 +1568,8 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEYCIQCwZJqrNAqwgZKNRRkdlha+LZCJZ+iKb7iPuyA/PzvCqQIhAJUWKC/yMPnAONN8bcq9zKb1664q3MW3PQzYH2npt5SF"
+						"sig": "MEYCIQCwZJqrNAqwgZKNRRkdlha+LZCJZ+iKb7iPuyA/PzvCqQIhAJUWKC/yMPnAONN8bcq9zKb1664q3MW3PQzYH2npt5SF",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"attestations": {
@@ -1560,9 +1581,174 @@
 				"unpackedSize": 1539709
 			},
 			"main": "./dist/index.js",
-			"name": "frisket",
 			"type": "module",
 			"_from": "file:/tmp/codenhub-publish-8UEXM3/frisket-0.8.0.tgz",
+			"types": "./dist/index.d.ts",
+			"module": "./dist/index.js",
+			"engines": {
+				"node": ">=24"
+			},
+			"exports": {
+				".": {
+					"types": "./dist/index.d.ts",
+					"import": "./dist/index.js",
+					"default": "./dist/index.js"
+				},
+				"./vite": {
+					"types": "./dist/vite.d.ts",
+					"import": "./dist/vite.js",
+					"default": "./dist/vite.js"
+				},
+				"./preset": {
+					"types": "./dist/preset/index.d.ts",
+					"import": "./dist/preset/index.js",
+					"default": "./dist/preset/index.js"
+				},
+				"./browser": {
+					"types": "./dist/browser.d.ts",
+					"import": "./dist/browser.js",
+					"default": "./dist/browser.js"
+				},
+				"./postcss": {
+					"types": "./dist/postcss.d.ts",
+					"import": "./dist/postcss.js",
+					"default": "./dist/postcss.js"
+				}
+			},
+			"private": false,
+			"scripts": {
+				"test": "vitest run",
+				"build": "tsdown src/index.ts src/preset/index.ts src/postcss.ts src/vite.ts src/browser.ts src/cli.ts --format esm --dts --clean --no-fixed-extension --deps.always-bundle @codenhub/file-scanner",
+				"typecheck": "tsc -b",
+				"status:npm": "npm view frisket version dist-tags time --json && npm dist-tag ls frisket && npm access get status frisket",
+				"test:watch": "vitest",
+				"status:pack": "npm pack --dry-run --ignore-scripts",
+				"test:coverage": "vitest run --coverage"
+			},
+			"_npmUser": {
+				"name": "GitHub Actions",
+				"email": "npm-oidc-no-reply@github.com",
+				"trustedPublisher": {
+					"id": "github",
+					"oidcConfigId": "bb3970be-5409-464d-914b-e5c8b6313d72"
+				}
+			},
+			"codenhub": {
+				"docs": {
+					"reference": {
+						"prose": true,
+						"entrypoints": [
+							".",
+							"./preset",
+							"./postcss",
+							"./vite",
+							"./browser"
+						]
+					}
+				},
+				"label": "frisket",
+				"status": "experimental",
+				"bundled": [
+					"@codenhub/file-scanner"
+				]
+			},
+			"_resolved": "/tmp/codenhub-publish-8UEXM3/frisket-0.8.0.tgz",
+			"_integrity": "sha512-qn1duN+S3V3GulyLw2vN+bMaaDMSYpUBTGTMe/td6I4gN5k5qOQHkJ6uMbCh5A5ZuqmbpSpzZfu5bw2NeKk6HA==",
+			"repository": {
+				"url": "git+https://github.com/codenhub/codenhub.git",
+				"type": "git",
+				"directory": "packages/frisket"
+			},
+			"_npmVersion": "11.20.0",
+			"description": "A CSS trimmer that does not break your pages: drops the rules no file uses, as a command or a Vite or PostCSS plugin.",
+			"directories": {},
+			"_nodeVersion": "26.13.1",
+			"publishConfig": {
+				"access": "public"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"sass": "^1.109.0",
+				"vite": "^8.4.2",
+				"bulma": "1.0.4",
+				"tsdown": "^0.23.10",
+				"vitest": "^4.1.10",
+				"postcss": "^8.5.35",
+				"purgecss": "9.1.0",
+				"bootstrap": "5.3.9",
+				"css-select": "^7.0.0",
+				"typescript": "^6.0.3",
+				"@types/node": "^26.6.12",
+				"htmlparser2": "^12.0.0",
+				"tailwindcss": "^4.3.5",
+				"lightningcss": "1.33.0",
+				"@vitest/coverage-v8": "^4.1.10",
+				"@codenhub/file-scanner": "0.0.0"
+			},
+			"peerDependencies": {
+				"vite": ">=5.0.0",
+				"postcss": ">=8.1.0",
+				"css-select": "^7.0.0",
+				"htmlparser2": "^12.0.0",
+				"lightningcss": ">=1.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				},
+				"postcss": {
+					"optional": true
+				},
+				"css-select": {
+					"optional": true
+				},
+				"htmlparser2": {
+					"optional": true
+				},
+				"lightningcss": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/frisket_0.8.0_1797956298386_0.6032065468546204",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"0.8.1": {
+			"_id": "frisket@0.8.1",
+			"bin": {
+				"frisket": "dist/cli.js"
+			},
+			"bugs": {
+				"url": "https://github.com/codenhub/codenhub/issues"
+			},
+			"dist": {
+				"shasum": "e3368208d9bd73d22466800d192980f26dfc1c0f",
+				"tarball": "https://registry.npmjs.org/frisket/-/frisket-0.8.1.tgz",
+				"fileCount": 79,
+				"integrity": "sha512-Zo2AvTTON25ebdMgZrTnDkPDpFfWMIoYZLdj1Gs3xUzwcRQ5VRBBCr33JCrD/RCoueQScB4L4UFfZ0LgCkhS9A==",
+				"signatures": [
+					{
+						"sig": "MEUCIQC2IGEFtDS7CEJxfmMtL6HITVpWI4jFa8m90iPAysDWkgIgennEW3PfIkzOxX8bekVPop9/KrcfYBI9VL0Gtj8mV0k=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIGESSdSC+fxYvUvrUln1CZMKU8oI6T14Mui94+9XBp7eAiEAykKf19bzy1c9Yqh/SBoAummry4iCmsdW8jScxMn1x58="
+					}
+				],
+				"attestations": {
+					"url": "https://registry.npmjs.org/-/npm/v1/attestations/frisket@0.8.1",
+					"provenance": {
+						"predicateType": "https://slsa.dev/provenance/v1"
+					}
+				},
+				"unpackedSize": 1649387
+			},
+			"main": "./dist/index.js",
+			"name": "frisket",
+			"type": "module",
+			"_from": "file:/tmp/codenhub-publish-GtDouG/frisket-0.8.1.tgz",
 			"types": "./dist/index.d.ts",
 			"module": "./dist/index.js",
 			"engines": {
@@ -1606,7 +1792,7 @@
 				"status:pack": "npm pack --dry-run --ignore-scripts",
 				"test:coverage": "vitest run --coverage"
 			},
-			"version": "0.8.0",
+			"version": "0.8.1",
 			"_npmUser": {
 				"name": "GitHub Actions",
 				"email": "npm-oidc-no-reply@github.com",
@@ -1646,8 +1832,8 @@
 				"utility-classes",
 				"vite-plugin"
 			],
-			"_resolved": "/tmp/codenhub-publish-8UEXM3/frisket-0.8.0.tgz",
-			"_integrity": "sha512-qn1duN+S3V3GulyLw2vN+bMaaDMSYpUBTGTMe/td6I4gN5k5qOQHkJ6uMbCh5A5ZuqmbpSpzZfu5bw2NeKk6HA==",
+			"_resolved": "/tmp/codenhub-publish-GtDouG/frisket-0.8.1.tgz",
+			"_integrity": "sha512-Zo2AvTTON25ebdMgZrTnDkPDpFfWMIoYZLdj1Gs3xUzwcRQ5VRBBCr33JCrD/RCoueQScB4L4UFfZ0LgCkhS9A==",
 			"repository": {
 				"url": "git+https://github.com/codenhub/codenhub.git",
 				"type": "git",
@@ -1711,13 +1897,13 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/frisket_0.8.0_1797956298386_0.6032065468546204"
+				"tmp": "tmp/frisket_0.8.1_1798153912309_0.38869763781071487"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-05T18:23:39.607Z",
-		"modified": "2026-12-22T16:18:18.827Z",
+		"modified": "2026-12-24T23:11:52.754Z",
 		"0.0.0-stage": "2026-12-05T18:23:39.607Z",
 		"0.0.0": "2026-12-05T18:25:47.112Z",
 		"0.1.0": "2026-12-05T19:43:28.641Z",
@@ -1729,7 +1915,8 @@
 		"0.5.2": "2026-12-09T20:19:40.446Z",
 		"0.6.0": "2026-12-15T14:41:33.547Z",
 		"0.7.0": "2026-12-15T22:53:49.889Z",
-		"0.8.0": "2026-12-22T16:18:18.500Z"
+		"0.8.0": "2026-12-22T16:18:18.500Z",
+		"0.8.1": "2026-12-24T23:11:52.412Z"
 	},
 	"bugs": {
 		"url": "https://github.com/codenhub/codenhub/issues"
@@ -1759,7 +1946,7 @@
 			"email": "gustavohrmotta@gmail.com"
 		}
 	],
-	"readme": "<!-- source: c57ae23127e91c3233edf8133c83db8cd21d4c46 -->\n\n# frisket\n\nUm redutor de CSS para um site que entrega uma folha de estilos que ele não escreveu, como a do Bootstrap ou a do Bulma, ou cuja própria folha de estilos cresceu demais. Ele lê os arquivos do seu projeto do jeito que cada linguagem os escreve e descarta cada regra que precise de uma classe, um elemento, um id ou um atributo que nenhum deles usa, mantendo qualquer regra da qual não tenha certeza.\n\nEm onze projetos pequenos, cada um escrito do jeito que uma stack escreve classes, o `frisket` não perde nenhum dos 297 seletores de que as páginas deles precisam, enquanto o PurgeCSS perde 29: as classes de transição do Vue, as do React Transition Group, o `<tbody>` que um navegador adiciona a uma tabela e as regras de elemento escritas para o que `<Link>` e outros componentes renderizam. Ele roda como comando (`frisket build`), que também pode empacotar os imports e os recursos de uma folha de estilos, como plugin de Vite (`frisket/vite`), como plugin de PostCSS (`frisket/postcss`) e a partir de código (`build()` e `frisket/browser`). Um pacote pode dar a ele um _preset_, a partir do qual ele gera só as classes que um projeto nomeia. O `frisket why` explica cada regra que ele manteve ou descartou, e o `frisket check` testa uma redução contra as páginas que o seu site gerou.\n\nO nome vem da frasqueta (_frisket_, em inglês) de uma prensa tipográfica, a folha recortada só onde a página deve ser impressa: a tinta chega só a essas partes, e só o CSS que as suas classes usam chega à sua folha de estilos. Mesma ideia, com bem mais parsing.\n\n> [!WARNING]\n>\n> O `frisket` é experimental: está abaixo da 1.0, e os únicos projetos em produção com ele são os sites deste repositório. Uma versão minor ainda pode mudar as opções e os valores padrão dele, as mensagens que ele imprime e o CSS que ele escreve, e o `frisket/preset`, sobre o qual os presets são construídos, continua experimental também depois da 1.0.\n\n## Instalação\n\n```sh\npnpm add -D frisket lightningcss\nnpm install -D frisket lightningcss\n```\n\nInstale-o no projeto que faz o build, ao lado dos pacotes cujos presets ele lista. O `lightningcss` é opcional: o comando minifica com ele a folha de estilos que escreve, enquanto o plugin de Vite deixa a minificação para o Vite, e o plugin de PostCSS para o que rodar depois dele, como o `cssnano` ou um bundler.\n\n## Uso\n\nNomeie uma folha de estilos e onde escrever a cópia reduzida. Para a página de uma loja com uma barra de navegação, um menu suspenso e um card, usando o Bootstrap 5.3.9:\n\n```sh\nnpx frisket build node_modules/bootstrap/dist/css/bootstrap.css -o static/app.css\n```\n\n```text\n/home/me/shop/static/app.css 10095 bytes\nnode_modules/bootstrap/dist/css/bootstrap.css: kept 12245 of 280620 bytes, 95% trimmed\n```\n\nEle lê todos os arquivos do projeto, menos as folhas de estilos, os arquivos binários, a própria saída, o que o `.gitignore` exclui e o `node_modules`. `static/app.css` guarda as regras cujas classes, elementos, ids e atributos esses arquivos mostram; vincule-o a partir do seu layout no lugar do original. O script do Bootstrap adiciona `.show` a um menu suspenso aberto, que nenhum arquivo nomeia, então nomeie-a no `keep`. Para rodá-lo sem opções, liste-as em `frisket.config.mjs` na raiz do projeto e depois rode `npx frisket build`:\n\n```js\n// frisket.config.mjs\nexport default {\n  stylesheets: [\"./node_modules/bootstrap/dist/css/bootstrap.css\"],\n  output: \"static/app.css\",\n  keep: [\".show\"],\n};\n```\n\n[Frameworks CSS](docs/frameworks/index.md) lista cada classe que os scripts do Bootstrap e do Bulma adicionam. Com um bundler, passe a mesma configuração ao `frisket/vite` ou ao `frisket/postcss`, que substituem o import da folha de estilos pela cópia reduzida dela.\n\nO comando se recusa a sobrescrever um arquivo que ele não escreveu, e todas as rotas falham numa entrada de `content` que não corresponde a nenhum arquivo, em vez de entregar uma folha de estilos sem as classes dela.\n\n## Documentação\n\nA documentação deste pacote está em inglês.\n\n- [Visão geral da documentação](docs/index.md): o que o `frisket` faz, as evidências e a ordem de leitura.\n- [Primeiros passos](docs/getting-started.md): uma loja, reduzida com o comando, com o Vite e com o PostCSS.\n- [Como o frisket decide](docs/finding-classes.md): o que ele lê em cada linguagem, quando uma regra fica, `keep` e `dropUnreferenced`.\n- [Configuração](docs/configuration.md): cada chave, o valor padrão dela e as rotas que a leem.\n- [O comando](docs/command.md): `frisket build`, as opções e os erros dele.\n- [Why e check](docs/why-and-check.md): por que uma regra ficou ou saiu, e uma redução testada contra as páginas geradas.\n- [Plugin de Vite](docs/vite.md) e [plugin de PostCSS](docs/postcss.md): configuração, regras de import e atualização ao vivo.\n- [`build()` e `frisket/browser`](docs/api.md): o mesmo build a partir de um script ou numa página web.\n- [Ferramentas de build](docs/build-tools/index.md): a configuração para Astro, SvelteKit, Nuxt, React Router, Qwik City, Next.js, webpack, Rspack, Rsbuild, Parcel, Angular, `postcss-cli`, Django e Eleventy.\n- [Frameworks CSS](docs/frameworks/index.md): a lista de `keep` para o Bootstrap e o Bulma, cujos scripts adicionam classes que nenhum template nomeia.\n- [Comparado ao PurgeCSS](docs/comparison.md): o que cada um mantém e descarta nas mesmas folhas de estilos, quanto tempo cada um leva e onde o PurgeCSS é a melhor escolha.\n- [Compondo classes](docs/composing.md): `@compose`, para uma classe sua construída a partir das classes que os seus presets e as suas folhas de estilos escrevem.\n- [Escrevendo um preset](docs/writing-a-preset.md): o tipo `Preset` e os helpers, para autores de pacotes.\n- [Solução de problemas](docs/troubleshooting.md): uma regra que falta, uma regra que deveria ter saído e cada mensagem de erro.\n- [Atualizando a partir da 0.7](docs/upgrading.md): cada mudança que pode quebrar um projeto da 0.7.\n- [Referência da API](docs/reference/index.md): cada export de `frisket`, `frisket/preset`, `frisket/vite`, `frisket/postcss` e `frisket/browser`.\n- [Changelog](docs/changelog/index.md): o que mudou em cada versão.\n\n## Requisitos\n\n| Requisito               | Detalhes                                                                                                                                              |\n| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Node.js                 | 24 ou mais recente, para o comando e os dois plugins.                                                                                                 |\n| Check                   | `htmlparser2` ^12.0.0 e `css-select` ^7.0.0, peers opcionais só para o `frisket check`.                                                               |\n| Vite                    | `vite` >= 5.0.0, um peer opcional, só para o `frisket/vite`.                                                                                          |\n| PostCSS                 | `postcss` >= 8.1.0, um peer opcional, só para o `frisket/postcss`, que vem antes do `postcss-import`.                                                 |\n| Minificador             | `lightningcss` >= 1.0.0, um peer opcional, só para o comando minificar a saída dele.                                                                  |\n| Arquivo de configuração | Um módulo ES: `frisket.config.mjs`, `frisket.config.js` onde o `package.json` define `\"type\": \"module\"`, `frisket.config.ts` ou `frisket.config.mts`. |\n\n## Observações\n\n- Classes, elementos, ids e atributos são encontrados lendo cada arquivo pela linguagem dele, nunca executando-o. Um nome de classe montado em tempo de execução, como `\"btn-\" + kind`, nunca é encontrado; escreva o nome inteiro em algum lugar que os arquivos do projeto guardem, ou nomeie-o no `keep`. O build avisa quando um código assim fez uma folha de estilos perder regras, e dá a entrada de `keep`.\n- Uma folha de estilos de `stylesheets` é reduzida, nunca ampliada: ela não escreve nenhuma variante que a folha de estilos já não compile, e avalia uma regra aninhada com o seletor da regra-mãe, como o navegador a lê.\n- O `frisket` não encontra presets sozinho. Instalar um pacote não faz nada até a configuração listar o preset dele em `presets`.\n\n## Licença\n\nEste pacote é licenciado sob a licença [Apache-2.0](LICENSE).\n",
+	"readme": "<!-- source: 11bd8e07e0cb440e8aea40b8045b7ae52c549052 -->\n\n# frisket\n\nUm redutor de CSS para um site que entrega uma folha de estilos que ele não escreveu, como a do Bootstrap ou a do Bulma, ou cuja própria folha de estilos cresceu demais. Ele lê os arquivos do seu projeto do jeito que cada linguagem os escreve e descarta cada regra que precise de uma classe, um elemento, um id ou um atributo que nenhum deles usa, mantendo qualquer regra da qual não tenha certeza.\n\nEm [vinte e cinco projetos pequenos](docs/comparison.md#what-each-breaks), cada um escrito do jeito que uma stack escreve classes, o `frisket` 0.8.1 mantém todos os 399 seletores de que as páginas precisam. O PurgeCSS 9.1.0 perde 86, entre eles as classes de transição do Vue e do Nuxt, as do React Transition Group, a classe que um router põe no link atual e a que um framework põe nos erros de um formulário, o `<tbody>` que um navegador adiciona a uma tabela, a marcação que um script ou um renderizador de Markdown constrói e as regras de elemento escritas para o que `<Link>`, o `{{ form }}` do Django e outros componentes e templates renderizam. Ele roda como comando (`frisket build`), que também pode empacotar os imports e os recursos de uma folha de estilos, como plugin de Vite (`frisket/vite`), como plugin de PostCSS (`frisket/postcss`) e a partir de código (`build()` e `frisket/browser`). Um pacote pode dar a ele um _preset_, a partir do qual ele gera só as classes que um projeto nomeia. O `frisket why` explica cada regra que ele manteve ou descartou, e o `frisket check` testa uma redução contra as páginas que o seu site gerou.\n\nO nome vem da frasqueta (_frisket_, em inglês) de uma prensa tipográfica, a folha recortada só onde a página deve ser impressa: a tinta chega só a essas partes, e só o CSS que as suas classes usam chega à sua folha de estilos. Mesma ideia, com bem mais parsing.\n\n> [!WARNING]\n>\n> O `frisket` é experimental: está abaixo da 1.0, e os únicos projetos em produção com ele são os sites deste repositório. Uma versão minor ainda pode mudar as opções e os valores padrão dele, as mensagens que ele imprime e o CSS que ele escreve, e o `frisket/preset`, sobre o qual os presets são construídos, continua experimental também depois da 1.0.\n\n## Instalação\n\n```sh\npnpm add -D frisket lightningcss\nnpm install -D frisket lightningcss\n```\n\nInstale-o no projeto que faz o build, ao lado dos pacotes cujos presets ele lista. O `lightningcss` é opcional: o comando minifica com ele a folha de estilos que escreve, enquanto o plugin de Vite deixa a minificação para o Vite, e o plugin de PostCSS para o que rodar depois dele, como o `cssnano` ou um bundler.\n\n## Uso\n\nNomeie uma folha de estilos e onde escrever a cópia reduzida. Para a página de uma loja com uma barra de navegação, um menu suspenso e um card, usando o Bootstrap 5.3.9:\n\n```sh\nnpx frisket build node_modules/bootstrap/dist/css/bootstrap.css -o static/app.css\n```\n\n```text\n/home/me/shop/static/app.css 10095 bytes\nnode_modules/bootstrap/dist/css/bootstrap.css: kept 12245 of 280620 bytes, 95% trimmed\n```\n\nEle lê todos os arquivos do projeto, menos as folhas de estilos, os arquivos binários, a própria saída, o que o `.gitignore` exclui e o `node_modules`. `static/app.css` guarda as regras cujas classes, elementos, ids e atributos esses arquivos mostram; vincule-o a partir do seu layout no lugar do original. O script do Bootstrap adiciona `.show` a um menu suspenso aberto, que nenhum arquivo nomeia, então nomeie-a no `keep`. Para rodá-lo sem opções, liste-as em `frisket.config.mjs` na raiz do projeto e depois rode `npx frisket build`:\n\n```js\n// frisket.config.mjs\nexport default {\n  stylesheets: [\"./node_modules/bootstrap/dist/css/bootstrap.css\"],\n  output: \"static/app.css\",\n  keep: [\".show\"],\n};\n```\n\n[Frameworks CSS](docs/frameworks/index.md) lista cada classe que os scripts do Bootstrap e do Bulma adicionam. Com um bundler, passe a mesma configuração ao `frisket/vite` ou ao `frisket/postcss`, que substituem o import da folha de estilos pela cópia reduzida dela.\n\nO comando se recusa a sobrescrever um arquivo que ele não escreveu, e todas as rotas falham numa entrada de `content` que não corresponde a nenhum arquivo, em vez de entregar uma folha de estilos sem as classes dela.\n\n## Documentação\n\nA documentação deste pacote está em inglês.\n\n- [Visão geral da documentação](docs/index.md): o que o `frisket` faz, as evidências e a ordem de leitura.\n- [Primeiros passos](docs/getting-started.md): uma loja, reduzida com o comando, com o Vite e com o PostCSS.\n- [Como o frisket decide](docs/finding-classes.md): o que ele lê em cada linguagem, quando uma regra fica, `keep` e `dropUnreferenced`.\n- [Configuração](docs/configuration.md): cada chave, o valor padrão dela e as rotas que a leem.\n- [O comando](docs/command.md): `frisket build`, as opções e os erros dele.\n- [Why e check](docs/why-and-check.md): por que uma regra ficou ou saiu, e uma redução testada contra as páginas geradas.\n- [Plugin de Vite](docs/vite.md) e [plugin de PostCSS](docs/postcss.md): configuração, regras de import e atualização ao vivo.\n- [`build()` e `frisket/browser`](docs/api.md): o mesmo build a partir de um script ou numa página web.\n- [Ferramentas de build](docs/build-tools/index.md): a configuração para Astro, SvelteKit, Nuxt, React Router, Qwik City, Next.js, webpack, Rspack, Rsbuild, Parcel, Angular, `postcss-cli`, Django, Eleventy e WordPress.\n- [Frameworks CSS](docs/frameworks/index.md): a lista de `keep` para o Bootstrap e o Bulma, cujos scripts adicionam classes que nenhum template nomeia.\n- [Comparado ao PurgeCSS](docs/comparison.md): o que cada um mantém e descarta nas mesmas folhas de estilos, quanto tempo cada um leva e onde o PurgeCSS é a melhor escolha.\n- [Migrando do PurgeCSS](docs/moving-from-purgecss.md): o que cada opção do PurgeCSS vira e o que não tem equivalente.\n- [Compondo classes](docs/composing.md): `@compose`, para uma classe sua construída a partir das classes que os seus presets e as suas folhas de estilos escrevem.\n- [Escrevendo um preset](docs/writing-a-preset.md): o tipo `Preset` e os helpers, para autores de pacotes.\n- [Solução de problemas](docs/troubleshooting.md): uma regra que falta, uma regra que deveria ter saído e cada mensagem de erro.\n- [Atualizando a partir da 0.7](docs/upgrading.md): cada mudança que pode quebrar um projeto da 0.7.\n- [Referência da API](docs/reference/index.md): cada export de `frisket`, `frisket/preset`, `frisket/vite`, `frisket/postcss` e `frisket/browser`.\n- [Changelog](docs/changelog/index.md): o que mudou em cada versão.\n\n## Requisitos\n\n| Requisito               | Detalhes                                                                                                                                              |\n| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |\n| Node.js                 | 24 ou mais recente, para o comando e os dois plugins.                                                                                                 |\n| Check                   | `htmlparser2` ^12.0.0 e `css-select` ^7.0.0, peers opcionais só para o `frisket check`.                                                               |\n| Vite                    | `vite` >= 5.0.0, um peer opcional, só para o `frisket/vite`.                                                                                          |\n| PostCSS                 | `postcss` >= 8.1.0, um peer opcional, só para o `frisket/postcss`, que vem antes do `postcss-import`.                                                 |\n| Minificador             | `lightningcss` >= 1.0.0, um peer opcional, só para o comando minificar a saída dele.                                                                  |\n| Arquivo de configuração | Um módulo ES: `frisket.config.mjs`, `frisket.config.js` onde o `package.json` define `\"type\": \"module\"`, `frisket.config.ts` ou `frisket.config.mts`. |\n\n## Observações\n\n- Classes, elementos, ids e atributos são encontrados lendo cada arquivo pela linguagem dele, nunca executando-o. Um nome de classe montado em tempo de execução, como `\"btn-\" + kind`, nunca é encontrado; escreva o nome inteiro em algum lugar que os arquivos do projeto guardem, ou nomeie-o no `keep`. O build avisa quando um código assim fez uma folha de estilos perder regras, e dá a entrada de `keep`.\n- Uma folha de estilos de `stylesheets` é reduzida, nunca ampliada: ela não escreve nenhuma variante que a folha de estilos já não compile, e avalia uma regra aninhada com o seletor da regra-mãe, como o navegador a lê.\n- O `frisket` não encontra presets sozinho. Instalar um pacote não faz nada até a configuração listar o preset dele em `presets`.\n\n## Licença\n\nEste pacote é licenciado sob a licença [Apache-2.0](LICENSE).\n",
 	"readmeFilename": "README.pt-BR.md",
 	"_downloads": [
 		493,
@@ -1768,6 +1955,7 @@
 		5088,
 		9563,
 		11070,
-		14070
+		14070,
+		14800
 	]
 }
