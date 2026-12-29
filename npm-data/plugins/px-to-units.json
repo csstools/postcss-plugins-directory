@@ -1,9 +1,9 @@
 {
 	"_id": "px-to-units",
-	"_rev": "5-6b94cf4875a596b36c3a022c6a5d8920",
+	"_rev": "6-ecb9c753b00926be64e3040054877768",
 	"name": "px-to-units",
 	"dist-tags": {
-		"latest": "3.2.0"
+		"latest": "3.3.0"
 	},
 	"versions": {
 		"0.0.0-stage": {
@@ -373,13 +373,37 @@
 			}
 		},
 		"3.2.0": {
+			"name": "px-to-units",
+			"version": "3.2.0",
+			"keywords": [
+				"css",
+				"px",
+				"vw",
+				"vh",
+				"rem",
+				"cli",
+				"vite-plugin",
+				"postcss-plugin",
+				"postcss"
+			],
+			"author": {
+				"name": "GuoWeiLiu"
+			},
+			"license": "ISC",
 			"_id": "px-to-units@3.2.0",
+			"maintainers": [
+				{
+					"name": "liuguowei40",
+					"email": "liuguowei14@gmail.com"
+				}
+			],
+			"homepage": "https://liuguowei4.github.io/px-to-units/",
+			"bugs": {
+				"url": "https://github.com/liuguowei4/px-to-units/issues"
+			},
 			"bin": {
 				"px-to-units": "bin/cli.js",
 				"px-convert-vw": "bin/cli.js"
-			},
-			"bugs": {
-				"url": "https://github.com/liuguowei4/px-to-units/issues"
 			},
 			"dist": {
 				"shasum": "2dc93120c61a6f2d164319f7252df194a251984b",
@@ -392,15 +416,125 @@
 						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					},
 					{
-						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
-						"sig": "MEUCIGQftr1L3YjgZiE0Q5F4IpcbJ6xFWBUYlAK5ifnsYrYcAiEAxt2/MMZIoakAPVLdx6NtfSRvcn1Dev7MUHPjrw87hcs="
+						"sig": "MEUCIGQftr1L3YjgZiE0Q5F4IpcbJ6xFWBUYlAK5ifnsYrYcAiEAxt2/MMZIoakAPVLdx6NtfSRvcn1Dev7MUHPjrw87hcs=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
 					}
 				],
 				"unpackedSize": 51888
 			},
 			"main": "index.js",
-			"name": "px-to-units",
 			"_from": "file:px-to-units-3.2.0.tgz",
+			"types": "./index.d.ts",
+			"config": {
+				"path": "example.css",
+				"divisor": 1920,
+				"replace": "vw"
+			},
+			"engines": {
+				"node": "^20.19.0 || >=22.12.0"
+			},
+			"exports": {
+				".": {
+					"types": "./index.d.ts",
+					"default": "./index.js"
+				},
+				"./*": "./*.js",
+				"./*.js": "./*.js",
+				"./vite": {
+					"types": "./vite.d.ts",
+					"default": "./vite.js"
+				},
+				"./postcss": {
+					"types": "./postcss.d.ts",
+					"default": "./postcss.js"
+				},
+				"./example.css": "./example.css",
+				"./package.json": "./package.json"
+			},
+			"scripts": {
+				"dev": "node index.js",
+				"test": "node --test",
+				"benchmark": "node scripts/benchmark.mjs",
+				"build:web": "node scripts/build-web.mjs",
+				"typecheck": "tsc --noEmit --strict --target ES2022 --module NodeNext check/types/api.cts check/types/api.mts",
+				"pack:vscode": "npm --prefix vscode run package",
+				"build:vscode": "npm --prefix vscode run build"
+			},
+			"_npmUser": {
+				"name": "liuguowei40",
+				"email": "liuguowei14@gmail.com"
+			},
+			"_resolved": "D:\\CodeProjects\\px-convert-vw\\px-to-units-3.2.0.tgz",
+			"_integrity": "sha512-6yLC5HuEphnyq86PsAuSXswuHXVp7OqjLfbwGgvyaYtvY34+q7P9Y6g4N2trN2UkMqGKrP8Flnkr2ztBvsqGKw==",
+			"repository": {
+				"url": "git+https://github.com/liuguowei4/px-to-units.git",
+				"type": "git"
+			},
+			"_npmVersion": "10.9.2",
+			"description": "将 CSS 中的 px 转为 vw、vh、rem 等单位，支持转换预览、批量转换、Node.js API、PostCSS 和 Vite 插件",
+			"directories": {},
+			"_nodeVersion": "22.14.0",
+			"dependencies": {
+				"postcss": "^8.5.35",
+				"@csstools/css-tokenizer": "^4.0.3"
+			},
+			"_hasShrinkwrap": false,
+			"devDependencies": {
+				"vite": "^8.4.4",
+				"esbuild": "^0.28.2",
+				"typescript": "^5.9.3",
+				"@types/node": "^22.20.8",
+				"@codemirror/view": "^6.44.3",
+				"@lezer/highlight": "^1.2.5",
+				"@codemirror/state": "^6.7.6",
+				"@codemirror/commands": "^6.11.2",
+				"@codemirror/lang-css": "^6.3.1",
+				"@codemirror/language": "^6.13.1",
+				"@fontsource-variable/space-grotesk": "^5.3.1",
+				"@fontsource-variable/jetbrains-mono": "^5.3.1"
+			},
+			"peerDependencies": {
+				"vite": "^7.0.0 || ^8.0.0"
+			},
+			"peerDependenciesMeta": {
+				"vite": {
+					"optional": true
+				}
+			},
+			"_npmOperationalInternal": {
+				"tmp": "tmp/px-to-units_3.2.0_1798271754965_0.2701490122004173",
+				"host": "s3://npm-registry-packages-npm-production"
+			}
+		},
+		"3.3.0": {
+			"_id": "px-to-units@3.3.0",
+			"bin": {
+				"px-to-units": "bin/cli.js",
+				"px-convert-vw": "bin/cli.js"
+			},
+			"bugs": {
+				"url": "https://github.com/liuguowei4/px-to-units/issues"
+			},
+			"dist": {
+				"shasum": "eb10a42bdc825d00f2f76d36e563c533dd26a9a1",
+				"tarball": "https://registry.npmjs.org/px-to-units/-/px-to-units-3.3.0.tgz",
+				"fileCount": 17,
+				"integrity": "sha512-9IgjNl8kndQ4ArKllvAco25UCWHIykgSAX9c+HUbnmB/dLIJEfqGRPHsjAU6lNBh5orfoMVgWKiveMwa+Topcg==",
+				"signatures": [
+					{
+						"sig": "MEUCIB4jwa41n5Qm5AV67Hk7qoX8xveaELwLnqSeVrAZO9dcAiEApw+jISOh2auVNi3GPhOAbTyaFI4dyVax4NuewTwSkhc=",
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+					},
+					{
+						"keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+						"sig": "MEUCIGibGjuRv/VRDM/u1SQuFgT3znzuaqfNm/4AeHC5/QxxAiEA6s6nFVz2wXdhkSbduFRYAvhdtoNtrLv6VAuga3ZCNiY="
+					}
+				],
+				"unpackedSize": 71990
+			},
+			"main": "index.js",
+			"name": "px-to-units",
+			"_from": "file:px-to-units-3.3.0.tgz",
 			"types": "./index.d.ts",
 			"author": {
 				"name": "GuoWeiLiu"
@@ -441,7 +575,7 @@
 				"pack:vscode": "npm --prefix vscode run package",
 				"build:vscode": "npm --prefix vscode run build"
 			},
-			"version": "3.2.0",
+			"version": "3.3.0",
 			"_npmUser": {
 				"name": "liuguowei40",
 				"email": "liuguowei14@gmail.com"
@@ -458,14 +592,14 @@
 				"postcss-plugin",
 				"postcss"
 			],
-			"_resolved": "D:\\CodeProjects\\px-convert-vw\\px-to-units-3.2.0.tgz",
-			"_integrity": "sha512-6yLC5HuEphnyq86PsAuSXswuHXVp7OqjLfbwGgvyaYtvY34+q7P9Y6g4N2trN2UkMqGKrP8Flnkr2ztBvsqGKw==",
+			"_resolved": "D:\\CodeProjects\\px-convert-vw\\px-to-units-3.3.0.tgz",
+			"_integrity": "sha512-9IgjNl8kndQ4ArKllvAco25UCWHIykgSAX9c+HUbnmB/dLIJEfqGRPHsjAU6lNBh5orfoMVgWKiveMwa+Topcg==",
 			"repository": {
 				"url": "git+https://github.com/liuguowei4/px-to-units.git",
 				"type": "git"
 			},
 			"_npmVersion": "10.9.2",
-			"description": "将 CSS 中的 px 转为 vw、vh、rem 等单位，支持转换预览、批量转换、Node.js API、PostCSS 和 Vite 插件",
+			"description": "将 CSS 中的 px 转为 vw、vh、rem 等单位，支持忽略规则、转换预览、批量转换、文件监听及 PostCSS 和 Vite 插件",
 			"directories": {},
 			"maintainers": [
 				{
@@ -476,6 +610,7 @@
 			"_nodeVersion": "22.14.0",
 			"dependencies": {
 				"postcss": "^8.5.35",
+				"picomatch": "^4.0.7",
 				"@csstools/css-tokenizer": "^4.0.3"
 			},
 			"_hasShrinkwrap": false,
@@ -503,18 +638,19 @@
 			},
 			"_npmOperationalInternal": {
 				"host": "s3://npm-registry-packages-npm-production",
-				"tmp": "tmp/px-to-units_3.2.0_1798271754965_0.2701490122004173"
+				"tmp": "tmp/px-to-units_3.3.0_1798516764774_0.6153935943420945"
 			}
 		}
 	},
 	"time": {
 		"created": "2026-12-18T19:33:47.246Z",
-		"modified": "2026-12-26T07:55:55.196Z",
+		"modified": "2026-12-29T03:59:25.040Z",
 		"0.0.0-stage": "2026-12-18T19:33:47.246Z",
 		"2.0.0": "2026-12-18T19:35:23.245Z",
 		"3.0.0": "2026-12-21T09:27:52.188Z",
 		"3.1.0": "2026-12-24T01:45:57.486Z",
-		"3.2.0": "2026-12-26T07:55:55.046Z"
+		"3.2.0": "2026-12-26T07:55:55.046Z",
+		"3.3.0": "2026-12-29T03:59:24.878Z"
 	},
 	"bugs": {
 		"url": "https://github.com/liuguowei4/px-to-units/issues"
@@ -539,16 +675,17 @@
 		"url": "git+https://github.com/liuguowei4/px-to-units.git",
 		"type": "git"
 	},
-	"description": "将 CSS 中的 px 转为 vw、vh、rem 等单位，支持转换预览、批量转换、Node.js API、PostCSS 和 Vite 插件",
+	"description": "将 CSS 中的 px 转为 vw、vh、rem 等单位，支持忽略规则、转换预览、批量转换、文件监听及 PostCSS 和 Vite 插件",
 	"maintainers": [
 		{
 			"name": "liuguowei40",
 			"email": "liuguowei14@gmail.com"
 		}
 	],
-	"readme": "# px-to-units\n\n将 CSS 中的 `px` 转成 `vw`、`vh`、`rem` 等单位。可在线试算、在 [VS Code](#vs-code-扩展) 中直接编辑、用[命令行预览](#转换预览)和批量转换文件，也可接入 [PostCSS](#postcss-插件) 或 [Vite](#vite-插件) 自动转换。\n\n**[打开在线转换器](https://liuguowei4.github.io/px-to-units/)** · 无需安装，可输入单个尺寸、粘贴 CSS 或拖入一个 CSS 文件，实时查看、复制和下载结果。代码仅在浏览器本地处理。\n\n网页版复用命令行的换算规则，提供六种常用目标单位。默认保留绝对值不超过 `1px` 的细线，关闭「保留细线」后也会尝试转换这些尺寸。需要批量处理目录时请使用下方命令行工具。\n\n## 快速开始\n\n推荐 Node.js 22.12 或更高版本。使用 Node.js 20 时，至少需要 20.19。\n\n在项目中安装 [npm 包 `px-to-units`](https://www.npmjs.com/package/px-to-units) 并查看命令行帮助。\n\n```sh\nnpm install -D px-to-units\nnpx px-to-units --help\nnpx px-to-units node_modules/px-to-units/example.css --width 375 --diff\n```\n\n### 从源码运行\n\n在 [GitHub 仓库](https://github.com/liuguowei4/px-to-units) 根目录安装依赖并运行示例。\n\n```sh\nnpm ci\nnode bin/cli.js example.css --width 1920 --diff\nnode bin/cli.js example.css --width 1920\n```\n\n打开新生成的 `example.vw.css`，其中的 `96px` 已换成 `5.0000vw`，`1px` 边框保持原样。\n\n要在另一个项目中试用开发中的功能，在目标项目根目录运行以下命令。将 `../px-to-units` 换成本仓库在你电脑上的实际路径。源码更新后需要重新安装。\n\n```sh\nnpm install -D --install-links ../px-to-units\n```\n\n## VS Code 扩展\n\n在 CSS、SCSS、Less 或 HTML、Vue 的样式块中，悬停查看转换结果，选中样式或将光标放在尺寸上，按 `Ctrl+Alt+U`（macOS 用 `⌘+⌥+U`）即可转换。支持多光标、右键选择单位和命令面板整文档转换。默认保留细线，不自动保存。详见[扩展使用说明](https://github.com/liuguowei4/px-to-units/blob/main/vscode/README.md)。\n\n使用 VS Code 1.96 或更高版本，从 [Visual Studio Marketplace 安装 PX to Units](https://marketplace.visualstudio.com/items?itemName=liuguowei4.px-to-units-vscode)，或运行以下命令。无需另装 npm 包。\n\n```sh\ncode --install-extension liuguowei4.px-to-units-vscode\n```\n\n若已手动安装旧扩展 `liuguowei4.px-to-units`，请先将其卸载，避免命令冲突。已有的 `pxToUnits.*` 设置可继续使用。\n\n如需离线安装，在 [GitHub Releases](https://github.com/liuguowei4/px-to-units/releases) 下载文件名以 `px-to-units-vscode-` 开头的 VSIX，在扩展视图的「…」菜单中选择「从 VSIX 安装」。\n\n如需自行构建，使用 Node.js 22.12 或更高版本，在仓库根目录执行以下命令。\n\n```sh\nnpm ci\nnpm ci --prefix vscode\nnpm test\nnpm run typecheck\nnpm --prefix vscode test\nnpm run pack:vscode\ncode --install-extension ./vscode/px-to-units-vscode-0.1.1.vsix\n```\n\n## PostCSS 插件\n\n从 v3.2.0 起，使用 PostCSS 8 的项目可以直接加载 `px-to-units/postcss`。\n\n```sh\nnpm install -D postcss@8 px-to-units@^3.2.0\n```\n\n在项目的 `postcss.config.cjs` 中加入插件。以下配置会将 `margin: 24px 1px` 转成 `margin: 1.50rem 1px`。\n\n```js\nmodule.exports = {\n    plugins: {\n        'px-to-units/postcss': { unit: 'rem', base: 16, precision: 2 }\n    }\n}\n```\n\n也可以在脚本中直接使用。\n\n```js\nimport postcss from 'postcss'\nimport pxToUnits from 'px-to-units/postcss'\n\nconst result = await postcss([pxToUnits({ width: 375, precision: 2 })])\n    .process('.card { width: 75px; }', { from: 'card.css' })\nconsole.log(result.css) // .card { width: 20.00vw; }\n```\n\n插件接受与 [Node.js API](#nodejs-api) 相同的换算选项。它在 `OnceExit` 阶段直接修改 PostCSS 已解析的声明，保留上游插件的改动和源映射。默认通过 `result.warnings()` 报告[转换保护](#转换保护)触发的位置。提供 `onWarning` 后，提示只发送给回调。\n\n同一份样式只需启用一个转换插件。如果需要按文件路径设置 `include` 或 `exclude`，可使用下方的 Vite 插件。\n\n## Vite 插件\n\n从 v3.0.0 起，`px-to-units/vite` 支持 Vite 7 和 8。使用命令行或 Node.js API 时无需安装 Vite。\n\n在 Vite 项目中安装或升级到 v3。\n\n```sh\nnpm install -D px-to-units@3\n```\n\n将 `pxToUnits()` 加入已有的 `vite.config.ts` 或 `vite.config.js`。\n\n```ts\nimport { defineConfig } from 'vite'\nimport pxToUnits from 'px-to-units/vite'\n\nexport default defineConfig({\n    plugins: [\n        pxToUnits({\n            unit: 'vw',\n            width: 375,\n            precision: 2,\n            include: 'src/**',\n            exclude: '**/vendor/**'\n        })\n    ]\n})\n```\n\n启动开发服务器或执行生产构建，插件会自动处理引入的样式，源文件保持原样。例如在 `src/card.css` 中写入以下规则。\n\n```css\n/* 输入 */\n.card { width: 75px; border: 1px solid; }\n\n/* 转换后，压缩前 */\n.card { width: 20.00vw; border: 1px solid; }\n```\n\n只写 `pxToUnits()` 时，默认按 `1920px` 设计稿宽度转为 `vw`，保留四位小数。换算为 `rem` 可用 `pxToUnits({ unit: 'rem', base: 16 })`。\n\n| 配置 | 默认值 | 作用 |\n| --- | --- | --- |\n| `unit` | `'vw'` | 目标单位，见[换算规则](#换算规则) |\n| `width` / `height` | `1920` / `1080` | 设计稿宽高，单位为 px |\n| `base` | `16` | 1rem 对应的像素数 |\n| `precision` | `4` | 小数位数，取 0 到 10 的整数 |\n| `keepSmall` | `true` | 设为 `false` 时也尝试转换细线，零值保持原样 |\n| `onWarning` | 每个模块提示一次 | 设置回调以逐个接收[转换提示](#转换保护)，替代默认提示 |\n| `include` / `exclude` | 全部样式入口，跳过 `node_modules` | 支持 glob、正则或两者组成的数组，排除优先 |\n\n### 样式处理范围\n\n- 支持普通 CSS、CSS Modules、`?inline` 和 Vue 组件样式。SCSS、Less 等先由 Vite 和项目中安装的预处理器编译为 CSS，再进行换算。已有的 PostCSS 配置仍然生效。\n- 路径过滤会去掉查询参数，相对 glob 以 Vite 的 `root` 为基准。Vue 的内联样式按 `.vue` 文件路径匹配。直接导入的 `node_modules` 样式和 `?raw` 原文请求会跳过。\n- Vite 会先合并 CSS 的 `@import`，合并的内容跟随入口一起转换。若想保留第三方样式的 px，请在 JS 或 TS 中单独导入该样式，并用 `exclude` 排除其入口。\n\n## 命令行\n\n```sh\n# 按 375px 宽的设计稿转换单个文件，生成 style.vw.css\nnpx px-to-units style.css --width 375\n\n# 按 900px 高的设计稿换算，生成 dist/card.css\nnpx px-to-units card.css --unit vh --height 900 --output dist/card.css\n\n# 整个目录转 rem，保留三位小数\nnpx px-to-units ./src --unit rem --base 16 --precision 3 --output ./dist\n\n# 连同 1px 和 0.5px 一起转为 rem\nnpx px-to-units style.css --unit rem --no-keep-small\n```\n\n每次提供一个文件或目录，选择一种目标单位。路径相对于命令运行目录，含空格的路径请加引号。\n\n| 参数 | 默认值 | 作用 |\n| --- | --- | --- |\n| `-u, --unit` | `vw` | 目标单位 |\n| `-w, --width` | `1920` | 设计稿宽度，单位为 px |\n| `--height` | `1080` | 设计稿高度，单位为 px |\n| `-b, --base` | `16` | 1rem 对应的根字号，单位为 px |\n| `-p, --precision` | `4` | 保留的小数位数，可取 0 到 10 的整数 |\n| `--keep-small` | 开启 | 保留绝对值不超过 1px 的尺寸 |\n| `--no-keep-small` | 关闭 | 也尝试转换细线，不能与 `--keep-small` 同时使用 |\n| `-o, --output` | 自动生成 | 单文件指定目标文件名，目录指定目标目录 |\n| `--dry-run` | 关闭 | 预览文件路径、改动和警告数量，不写入文件 |\n| `--diff` | 关闭 | 同时显示有变化的行，自动开启 `--dry-run` |\n| `--concurrency` | `4` | 目录读写的并发数，取 1 到 16 的整数 |\n| `-h, --help` | | 查看帮助 |\n| `-v, --version` | | 查看版本 |\n\n### 转换预览\n\n先用 `--dry-run` 查看会生成哪些文件，再用 `--diff` 检查具体改动。满意后去掉预览参数即可写入。\n\n```sh\nnpx px-to-units ./src -o ./dist -u rem -p 2 --dry-run\nnpx px-to-units ./src -o ./dist -u rem -p 2 --diff\nnpx px-to-units ./src -o ./dist -u rem -p 2\n```\n\n两个预览选项均可用于文件或目录，不会创建输出目录或临时文件。`--diff` 用 `-` 显示输入原文，用 `+` 显示按当前选项转换的结果。即使目标已存在，仍可预览并看到冲突提示。正式写入时会拒绝覆盖。\n\n### 输出路径和文件保护\n\n- 单文件默认写到同目录的 `文件名.单位.css`。例如 `card.css` 转成 `card.rem.css`，百分比输出使用 `card.percent.css`。\n- 目录默认写到同级的 `目录名.单位`。例如 `src/ui/card.css` 在默认配置下生成 `src.vw/ui/card.css`。指定 `-o dist` 则生成 `dist/ui/card.css`。\n- 递归查找 `.css` 文件，扩展名不区分大小写。跳过 `.git`、`node_modules`、遍历中遇到的符号链接和本次输出目录。只写转换后的 CSS，不复制图片或改写资源路径。\n- 批量转换会先检查同名冲突并解析所有输入，成功后才创建输出目录并写入。发现已有目标或 CSS 解析错误时，本批不会写入目标目录。如果写入过程中遇到磁盘空间不足等问题，已写入的文件会保留。\n- 目录转换分批读写，最多缓存 4 MiB 的已转换结果，超出预算的部分会暂存到系统临时目录，在任务完成或报错时清理。输入、正在处理的批次和 CSS 解析本身仍需内存。目录里有多个大文件时，可用 `--concurrency 1` 减少同时读取的数据量。\n- 出错时命令返回非零退出码。请更换输出路径或移走旧文件后再运行。\n\n## 换算规则\n\n| 目标单位 | 换算公式 | 默认配置下的示例 |\n| --- | --- | --- |\n| `vw`、`%` | px ÷ 宽度 × 100 | `192px` → `10.0000vw` 或 `10.0000%` |\n| `vh` | px ÷ 高度 × 100 | `108px` → `10.0000vh` |\n| `vmin` | px ÷ 短边 × 100 | `108px` → `10.0000vmin` |\n| `vmax` | px ÷ 长边 × 100 | `192px` → `10.0000vmax` |\n| `rem` | px ÷ 根字号 | `24px` → `1.5000rem` |\n\n也支持 `vi`、`vb` 和带 `s`、`l`、`d` 前缀的视口单位，例如 `dvh`。按水平书写模式，`vi` 用宽度，`vb` 用高度。百分比以给定宽度为基准，实际显示效果取决于 CSS 属性和容器尺寸。\n\n命令行和 Node.js API 接受 UTF-8 编码的纯 CSS。工具只转换声明值中的尺寸，包括 CSS 变量、`calc()` 和 `var()` 的回退值。默认保留绝对值不超过 `1px` 的尺寸。选择器、字符串、注释、URL 和媒体查询条件不变。\n\n```css\n/* 输入 */\n.icon-16px {\n    width: calc(100% - 192px);\n    margin: -12.5px 0.5px;\n    border: 1px solid #ccc;\n    background: url(\"logo-32px.png\") 96px 0;\n}\n\n/* 默认输出 */\n.icon-16px {\n    width: calc(100% - 10.0000vw);\n    margin: -0.6510vw 0.5px;\n    border: 1px solid #ccc;\n    background: url(\"logo-32px.png\") 5.0000vw 0;\n}\n```\n\n### 转换保护\n\n从 v3.1.0 起，以下两种情况会保留原始尺寸，并从已转换数量中排除。VS Code 扩展从 0.1.1 起采用同样的规则。\n\n- **百分比换算**仅处理可识别的布局属性，包括宽高及其上下限、内外边距、定位偏移、间隙、圆角、网格轨道、背景尺寸和位置、二维平移等。允许这些上下文中的 `calc()`、`min()`、`max()`、`clamp()` 和 `var()` 回退值等。边框线宽、阴影、字号、行高、自定义属性定义及未识别的函数保留原值。即使 CSS 允许百分比，实际参照尺寸也可能与设计稿宽度不同。\n- **舍入保护**适用于全部目标单位。默认宽度下，`8px` 保留零位小数时会变成 `0vw`，因此工具保留 `8px`。把精度调到两位即可得到 `0.42vw`。关闭细线保护仍会保留零值和会舍入为零的尺寸。\n\n命令行将前 10 条提示和省略数量写入标准错误流，附带文件路径与行列号。提示不影响成功退出。网页会汇总保留原因，VS Code 可悬停查看详情。\n\n## Node.js API\n\n```js\nconst { convert, convertFile, convertDirectory } = require('px-to-units')\n\nconst css = convert('.card { width: 75px; }', { width: 375 })\nconsole.log(css) // .card { width: 20.0000vw; }\n\nasync function build() {\n    const file = await convertFile({ path: 'card.css', unit: 'rem', base: 16 })\n    const files = await convertDirectory({ path: 'src', output: 'dist', unit: 'vh', height: 900 })\n    console.log(file, files)\n}\n\nbuild().catch(console.error)\n```\n\n`convert` 同步返回 CSS 字符串。`convertFile` 返回输出路径，`convertDirectory` 返回输出文件的绝对路径数组，两个文件方法均为异步函数。\n\n### 在代码中预览\n\n使用 `preview` 查看每处改动和全部警告。`count` 只统计实际换算的尺寸，`changes` 中的行列号指向原文，从 1 开始。\n\n```js\nimport { preview, previewFiles } from 'px-to-units'\n\nconst result = preview('a{width:24px}', { unit: 'rem', precision: 2 })\nconsole.log(result.css)        // a{width:1.50rem}\nconsole.log(result.changes[0]) // { property: 'width', before: '24px', after: '1.50rem', line: 1, column: 9 }\nconsole.log(result.warnings)   // []\n\nfor await (const file of previewFiles({ path: 'src', output: 'dist', unit: 'rem', concurrency: 2 })) {\n    console.log(file.input, file.target, file.count, file.warningCount, file.exists)\n}\n```\n\n`previewFiles` 接受单个文件或目录，逐个返回原文 `source`、转换结果 `css`、路径和统计信息。`exists` 表示检查时目标已经存在。与 `convertDirectory` 一样，可用 `concurrency` 控制目录读写并发数，默认值为 4。\n\n### TypeScript 和转换提示\n\n包内提供 `Unit`、`ConvertOptions`、`FileOptions`、`DirectoryOptions` 和 `ConversionWarning` 类型。预览结果使用 `ConversionPreview`、`ConversionChange` 和 `FilePreview`。\n\n所有 Node.js 方法均可通过 `onWarning` 逐个接收提示，省略回调时保持静默。行列号从 1 开始，文件转换时还提供 `file`。按设置跳过的细线和零值不会产生提示。\n\n```ts\nimport { convert, type ConvertOptions } from 'px-to-units'\n\nconst options: ConvertOptions = {\n    unit: '%',\n    width: 375,\n    precision: 2,\n    onWarning({ code, line, column, message }) {\n        console.warn(code, line, column, message)\n    }\n}\n\nconvert('.card { width: 75px; border: 2px solid; }', options)\n// .card { width: 20.00%; border: 2px solid; }\n```\n\n`UNSUPPORTED_PERCENTAGE` 表示该位置不在百分比换算范围内，`ROUNDED_TO_ZERO` 表示转换会导致非零值归零。\n\n## 升级与兼容\n\n- 从 v2 升级到 v3 时，原有 CLI 命令和 Node.js API 用法保持不变。使用 Vite 插件时请从 `px-to-units/vite` 导入。\n- 从旧包名 `replace-px` 或 `px-convert-vw` 迁移到 `px-to-units` 时，请将代码中的导入改为 `require('px-to-units')`。\n- 安装 `px-to-units` 后，原有脚本仍可使用命令行别名 `px-convert-vw`，源码仓库中仍可使用 `require('./')`。\n- 如果你曾通过 HTTPS 克隆旧仓库，可运行 `git remote set-url origin https://github.com/liuguowei4/px-to-units.git` 更新远程地址。\n- 无参数的 `npm run dev` 和 `node index.js` 继续读取仓库 `package.json` 的 `config`。带参数时按命令行选项执行，例如 `npm run dev -- src -u rem -o dist`。\n- 旧 API 的 `replace`、`divisor` 仍然可用。新代码建议搭配 `unit` 使用 `width`、`height` 或 `base`。\n\n## 测试与性能对比\n\n在源码仓库运行 `npm test` 可执行转换、预览、文件保护、命令行、网页、PostCSS 和 Vite 集成测试。运行 `npm run typecheck` 可验证 CommonJS 和 ESM 的类型声明。\n\n运行 `npm run benchmark` 可测试批量转换耗时和进程峰值内存。也可传入另一份已安装依赖的源码入口，例如 `npm run benchmark -- ../px-to-units-3.1.0/index.js`。脚本使用 320 个 CSS 文件，其中一半含有 px，分别启动独立进程转换，逐个验证输出并清理样本。结果会随设备、文件大小和样式内容变化。\n\n## 开发网页版\n\n运行 `npm ci` 和 `npm run build:web`，然后用静态 HTTP 服务预览 `dist/`。例如，在仓库根目录运行 `python -m http.server 4173 --bind 127.0.0.1 --directory dist` 后打开 `http://127.0.0.1:4173/`。\n\n站点源码位于 `web/`。推送到 `main` 后，[部署工作流](.github/workflows/pages.yml) 会先运行测试，再构建并将静态文件发布到 GitHub Pages。\n",
+	"readme": "# px-to-units\n\n将 CSS 中的 `px` 转成 `vw`、`vh`、`rem` 等单位。可在线试算、在 [VS Code](#vs-code-扩展) 中直接编辑、用[命令行预览](#转换预览)和批量转换文件，也可接入 [PostCSS](#postcss-插件) 或 [Vite](#vite-插件) 自动转换。\n\n**[打开在线转换器](https://liuguowei4.github.io/px-to-units/)** · 无需安装，可输入单个尺寸、粘贴 CSS 或拖入一个 CSS 文件，实时查看、复制和下载结果。代码仅在浏览器本地处理。\n\n网页版复用命令行的换算规则，提供六种常用目标单位。默认保留绝对值不超过 `1px` 的细线，关闭「保留细线」后也会尝试转换这些尺寸。需要批量处理目录时请使用下方命令行工具。\n\n**v3.3.0** 支持[忽略规则](#忽略规则)、[去除小数尾零和严格百分比](#小数与百分比)、[文件监听](#文件监听)。沿用原有配置时，精度、百分比换算和单次转换的写入方式保持不变。\n\n## 快速开始\n\n推荐 Node.js 22.12 或更高版本。使用 Node.js 20 时，至少需要 20.19。\n\n在项目中安装 [npm 包 `px-to-units`](https://www.npmjs.com/package/px-to-units) 并查看命令行帮助。\n\n```sh\nnpm install -D px-to-units\nnpx px-to-units --help\nnpx px-to-units node_modules/px-to-units/example.css --width 375 --diff\n```\n\n### 从源码运行\n\n在 [GitHub 仓库](https://github.com/liuguowei4/px-to-units) 根目录安装依赖并运行示例。\n\n```sh\nnpm ci\nnode bin/cli.js example.css --width 1920 --diff\nnode bin/cli.js example.css --width 1920\n```\n\n打开新生成的 `example.vw.css`，其中的 `96px` 已换成 `5.0000vw`，`1px` 边框保持原样。\n\n要在另一个项目中试用开发中的功能，在目标项目根目录运行以下命令。将 `../px-to-units` 换成本仓库在你电脑上的实际路径。源码更新后需要重新安装。\n\n```sh\nnpm install -D --install-links ../px-to-units\n```\n\n## VS Code 扩展\n\n在 CSS、SCSS、Less 或 HTML、Vue 的样式块中，悬停查看转换结果，选中样式或将光标放在尺寸上，按 `Ctrl+Alt+U`（macOS 用 `⌘+⌥+U`）即可转换。支持多光标、右键选择单位和命令面板整文档转换。默认保留细线，不自动保存。详见[扩展使用说明](https://github.com/liuguowei4/px-to-units/blob/main/vscode/README.md)。\n\n使用 VS Code 1.96 或更高版本，从 [Visual Studio Marketplace 安装 PX to Units](https://marketplace.visualstudio.com/items?itemName=liuguowei4.px-to-units-vscode)，或运行以下命令。无需另装 npm 包。\n\n```sh\ncode --install-extension liuguowei4.px-to-units-vscode\n```\n\n若已手动安装旧扩展 `liuguowei4.px-to-units`，请先将其卸载，避免命令冲突。已有的 `pxToUnits.*` 设置可继续使用。\n\n如需离线安装，在 [GitHub Releases](https://github.com/liuguowei4/px-to-units/releases) 下载文件名以 `px-to-units-vscode-` 开头的 VSIX，在扩展视图的「…」菜单中选择「从 VSIX 安装」。\n\n如需自行构建，使用 Node.js 22.12 或更高版本，在仓库根目录执行以下命令。\n\n```sh\nnpm ci\nnpm ci --prefix vscode\nnpm test\nnpm run typecheck\nnpm --prefix vscode test\nnpm run pack:vscode\ncode --install-extension ./vscode/px-to-units-vscode-0.2.0.vsix\n```\n\n## PostCSS 插件\n\n从 v3.2.0 起，使用 PostCSS 8 的项目可以直接加载 `px-to-units/postcss`。\n\n```sh\nnpm install -D postcss@8 px-to-units@^3.3.0\n```\n\n在项目的 `postcss.config.cjs` 中加入插件。以下配置会将 `margin: 24px 1px` 转成 `margin: 1.50rem 1px`。\n\n```js\nmodule.exports = {\n    plugins: {\n        'px-to-units/postcss': { unit: 'rem', base: 16, precision: 2 }\n    }\n}\n```\n\n也可以在脚本中直接使用。\n\n```js\nimport postcss from 'postcss'\nimport pxToUnits from 'px-to-units/postcss'\n\nconst result = await postcss([pxToUnits({ width: 375, precision: 2 })])\n    .process('.card { width: 75px; }', { from: 'card.css' })\nconsole.log(result.css) // .card { width: 20.00vw; }\n```\n\n插件接受与 [Node.js API](#nodejs-api) 相同的换算选项。它在 `OnceExit` 阶段直接修改 PostCSS 已解析的声明，保留上游插件的改动和源映射。默认通过 `result.warnings()` 报告[转换保护](#转换保护)触发的位置。提供 `onWarning` 后，提示只发送给回调。\n\n同一份样式只需启用一个转换插件。如果需要按文件路径设置 `include` 或 `exclude`，可使用下方的 Vite 插件。\n\n## Vite 插件\n\n从 v3.0.0 起，`px-to-units/vite` 支持 Vite 7 和 8。使用命令行或 Node.js API 时无需安装 Vite。\n\n在 Vite 项目中安装或升级到 v3。\n\n```sh\nnpm install -D px-to-units@3\n```\n\n将 `pxToUnits()` 加入已有的 `vite.config.ts` 或 `vite.config.js`。\n\n```ts\nimport { defineConfig } from 'vite'\nimport pxToUnits from 'px-to-units/vite'\n\nexport default defineConfig({\n    plugins: [\n        pxToUnits({\n            unit: 'vw',\n            width: 375,\n            precision: 2,\n            include: 'src/**',\n            exclude: '**/vendor/**'\n        })\n    ]\n})\n```\n\n启动开发服务器或执行生产构建，插件会自动处理引入的样式，源文件保持原样。例如在 `src/card.css` 中写入以下规则。\n\n```css\n/* 输入 */\n.card { width: 75px; border: 1px solid; }\n\n/* 转换后，压缩前 */\n.card { width: 20.00vw; border: 1px solid; }\n```\n\n只写 `pxToUnits()` 时，默认按 `1920px` 设计稿宽度转为 `vw`，保留四位小数。换算为 `rem` 可用 `pxToUnits({ unit: 'rem', base: 16 })`。\n\n| 配置 | 默认值 | 作用 |\n| --- | --- | --- |\n| `unit` | `'vw'` | 目标单位，见[换算规则](#换算规则) |\n| `width` / `height` | `1920` / `1080` | 设计稿宽高，单位为 px |\n| `base` | `16` | 1rem 对应的像素数 |\n| `precision` | `4` | 小数位数，取 0 到 10 的整数 |\n| `keepSmall` | `true` | 设为 `false` 时也尝试转换细线，零值保持原样 |\n| `onWarning` | 每个模块提示一次 | 设置回调以逐个接收[转换提示](#转换保护)，替代默认提示 |\n| `include` / `exclude` | 全部样式入口，跳过 `node_modules` | 支持 glob、正则或两者组成的数组，排除优先 |\n\nVite、PostCSS 和 Node.js API 还共享下方的[属性与选择器筛选选项](#忽略规则)以及[小数与百分比选项](#小数与百分比)。\n\n### 样式处理范围\n\n- 支持普通 CSS、CSS Modules、`?inline` 和 Vue 组件样式。SCSS、Less 等先由 Vite 和项目中安装的预处理器编译为 CSS，再进行换算。已有的 PostCSS 配置仍然生效。\n- 路径过滤会去掉查询参数，相对 glob 以 Vite 的 `root` 为基准。Vue 的内联样式按 `.vue` 文件路径匹配。直接导入的 `node_modules` 样式和 `?raw` 原文请求会跳过。\n- Vite 会先合并 CSS 的 `@import`，合并的内容跟随入口一起转换。若想保留第三方样式的 px，请在 JS 或 TS 中单独导入该样式，并用 `exclude` 排除其入口。\n\n## 命令行\n\n```sh\n# 按 375px 宽的设计稿转换单个文件，生成 style.vw.css\nnpx px-to-units style.css --width 375\n\n# 按 900px 高的设计稿换算，生成 dist/card.css\nnpx px-to-units card.css --unit vh --height 900 --output dist/card.css\n\n# 整个目录转 rem，保留三位小数\nnpx px-to-units ./src --unit rem --base 16 --precision 3 --output ./dist\n\n# 连同 1px 和 0.5px 一起转为 rem\nnpx px-to-units style.css --unit rem --no-keep-small\n```\n\n每次提供一个文件或目录，选择一种目标单位。路径相对于命令运行目录，含空格的路径请加引号。\n\n| 参数 | 默认值 | 作用 |\n| --- | --- | --- |\n| `-u, --unit` | `vw` | 目标单位 |\n| `-w, --width` | `1920` | 设计稿宽度，单位为 px |\n| `--height` | `1080` | 设计稿高度，单位为 px |\n| `-b, --base` | `16` | 1rem 对应的根字号，单位为 px |\n| `-p, --precision` | `4` | 保留的小数位数，可取 0 到 10 的整数 |\n| `--keep-small` | 开启 | 保留绝对值不超过 1px 的尺寸 |\n| `--no-keep-small` | 关闭 | 也尝试转换细线，不能与 `--keep-small` 同时使用 |\n| `-o, --output` | 自动生成 | 单文件指定目标文件名，目录指定目标目录 |\n| `--dry-run` | 关闭 | 预览文件路径、改动和警告数量，不写入文件 |\n| `--diff` | 关闭 | 同时显示有变化的行，自动开启 `--dry-run` |\n| `--concurrency` | `4` | 目录读写的并发数，取 1 到 16 的整数 |\n| `--watch` | 关闭 | 首次转换后持续处理新增或修改的 CSS |\n| `--trim-zeros` | 关闭 | 按当前精度舍入后去掉小数末尾的零 |\n| `--percent-base` | 与 `--width` 相同 | 单独指定百分比参考宽度，单位为 px |\n| `--strict-percent` | 关闭 | 换算百分比时保留参考尺寸不明确的值 |\n| `--include-prop` / `--ignore-prop` | 无 | 只转换或排除匹配的属性，可重复 |\n| `--ignore-selector` | 无 | 忽略匹配的选择器所在的整条规则，可重复 |\n| `--no-custom-properties` | 关闭 | 跳过 CSS 自定义属性定义 |\n| `--min-px` / `--max-px` | `0` / 无上限 | 仅转换绝对值在指定范围内的尺寸，包含边界 |\n| `--exclude` | 无 | 相对输入目录排除文件或子目录，支持 glob，可重复 |\n| `-h, --help` | | 查看帮助 |\n| `-v, --version` | | 查看版本 |\n\n### 转换预览\n\n先用 `--dry-run` 查看会生成哪些文件，再用 `--diff` 检查具体改动。满意后去掉预览参数即可写入。\n\n```sh\nnpx px-to-units ./src -o ./dist -u rem -p 2 --dry-run\nnpx px-to-units ./src -o ./dist -u rem -p 2 --diff\nnpx px-to-units ./src -o ./dist -u rem -p 2\n```\n\n两个预览选项均可用于文件或目录，不会创建输出目录或临时文件。`--diff` 用 `-` 显示输入原文，用 `+` 显示按当前选项转换的结果。即使目标已存在，仍可预览并看到冲突提示。正式写入时会拒绝覆盖。\n\n### 文件监听\n\n```sh\nnpx px-to-units card.css -u rem --trim-zeros --watch\nnpx px-to-units ./src -o ./dist -w 375 --exclude \"vendor/**\" --exclude \"**/*.min.css\" --watch\n```\n\n- 首次扫描后，每 500 毫秒检查一次输入文件信息。仅重新读取新增或有变化的 CSS。可以从空目录开始，编辑器用新文件替换旧文件时也会重新转换。\n- 监听只更新**本次进程创建且仍保持原样**的文件。启动前已存在的输出、手工改过的结果和符号链接都会受到保护。重启监听时建议指定新输出目录。解决冲突后，再保存一次源文件即可重试。\n- 单个 CSS 解析失败时保留上次成功的输出，其他文件继续处理。删除源文件会保留已有输出。按 `Ctrl+C` 退出。不能与 `--dry-run` 或 `--diff` 共用。\n\n### 输出路径和文件保护\n\n- 单文件默认写到同目录的 `文件名.单位.css`。例如 `card.css` 转成 `card.rem.css`，百分比输出使用 `card.percent.css`。\n- 目录默认写到同级的 `目录名.单位`。例如 `src/ui/card.css` 在默认配置下生成 `src.vw/ui/card.css`。指定 `-o dist` 则生成 `dist/ui/card.css`。\n- 递归查找 `.css` 文件，扩展名不区分大小写。跳过 `.git`、`node_modules`、遍历中遇到的符号链接和本次输出目录。只写转换后的 CSS，不复制图片或改写资源路径。\n- 单次批量转换会先检查同名冲突并解析所有输入，成功后才创建输出目录并写入。发现已有目标或 CSS 解析错误时，本批不会写入目标目录。如果写入过程中遇到磁盘空间不足等问题，已写入的文件会保留。\n- 单次目录转换分批读写，最多缓存 4 MiB 的已转换结果，超出预算的部分会暂存到系统临时目录，在任务完成或报错时清理。输入、正在处理的批次和 CSS 解析本身仍需内存。目录里有多个大文件时，可用 `--concurrency 1` 减少同时读取的数据量。\n- 单次转换出错时命令返回非零退出码。请更换输出路径或移走旧文件后再运行。\n\n## 换算规则\n\n| 目标单位 | 换算公式 | 默认配置下的示例 |\n| --- | --- | --- |\n| `vw`、`%` | px ÷ 宽度 × 100 | `192px` → `10.0000vw` 或 `10.0000%` |\n| `vh` | px ÷ 高度 × 100 | `108px` → `10.0000vh` |\n| `vmin` | px ÷ 短边 × 100 | `108px` → `10.0000vmin` |\n| `vmax` | px ÷ 长边 × 100 | `192px` → `10.0000vmax` |\n| `rem` | px ÷ 根字号 | `24px` → `1.5000rem` |\n\n也支持 `vi`、`vb` 和带 `s`、`l`、`d` 前缀的视口单位，例如 `dvh`。按水平书写模式，`vi` 用宽度，`vb` 用高度。百分比以给定宽度为基准，实际显示效果取决于 CSS 属性和容器尺寸。\n\n命令行和 Node.js API 接受 UTF-8 编码的纯 CSS。工具只转换声明值中的尺寸，包括 CSS 变量、`calc()` 和 `var()` 的回退值。默认保留绝对值不超过 `1px` 的尺寸。选择器、字符串、注释、URL 和媒体查询条件不变。\n\n```css\n/* 输入 */\n.icon-16px {\n    width: calc(100% - 192px);\n    margin: -12.5px 0.5px;\n    border: 1px solid #ccc;\n    background: url(\"logo-32px.png\") 96px 0;\n}\n\n/* 默认输出 */\n.icon-16px {\n    width: calc(100% - 10.0000vw);\n    margin: -0.6510vw 0.5px;\n    border: 1px solid #ccc;\n    background: url(\"logo-32px.png\") 5.0000vw 0;\n}\n```\n\n### 忽略规则\n\n使用独立的 CSS 注释控制局部转换。指令会保留在原文中。\n\n```css\n.card {\n    /* px-to-units-ignore-next */\n    padding: 20px;\n    width: 75px;\n}\n\n/* px-to-units-disable */\n.logo { width: 120px; height: 60px; }\n/* px-to-units-enable */\n```\n\n这里只换算 `75px`。`ignore-next` 会跳过同一层的下一条声明、样式规则或 at 规则，中间可以有普通注释。`disable` 和 `enable` 可嵌套，作用范围到同层配对的启用指令或当前块结尾。字符串和声明值内部的注释不会触发指令。使用构建插件时，请确保上游工具仍保留这些注释。\n\n```js\nconst { convert } = require('px-to-units')\nconst css = convert('.card{padding:24px;border:2px solid}.logo{width:32px}', {\n    unit: 'rem',\n    trimZeros: true,\n    ignoreProperties: ['border*', 'box-shadow'],\n    ignoreSelectors: ['.logo', '.vendor-*'],\n    convertCustomProperties: false,\n    minPx: 2,\n    maxPx: 640\n})\n// .card{padding:1.5rem;border:2px solid}.logo{width:32px}\n```\n\n- `includeProperties`、`ignoreProperties` 和 `ignoreSelectors` 接受一个字符串或字符串数组，按完整名称匹配，`*` 表示任意片段。普通属性名不区分大小写，自定义属性名和选择器区分大小写。排除优先。省略 `includeProperties` 表示不限属性，空数组表示不转换任何属性。\n- 分组选择器只要有一项匹配，就跳过整组及其嵌套规则。`convertCustomProperties: false` 跳过 `--gap: 16px` 这样的定义，其他属性中 `var(--gap, 16px)` 的回退值仍可转换。\n- `minPx` 和 `maxPx` 按绝对值筛选，仍遵循 `keepSmall`。例如要转换 0.5px 至 10px，可设置 `minPx: 0.5, maxPx: 10, keepSmall: false`。主动忽略的值不计数、不发出警告。\n- `convertDirectory` 与目录形式的 `previewFiles` 支持 `exclude: ['vendor/**', '**/*.min.css']`。路径相对于输入目录，单文件不能传此选项。命令行的通配模式请加引号。\n\n### 小数与百分比\n\n`trimZeros: true` 或 `--trim-zeros` 会先按 `precision` 舍入，再将 `1.5000rem` 简化为 `1.5rem`、`10.0000vw` 简化为 `10vw`。整数末尾的零和非零值舍入保护仍然保留。\n\n```sh\nnpx px-to-units card.css -u \"%\" --percent-base 375 --strict-percent --trim-zeros --diff\n```\n\n```diff\n-.card { width: 75px; height: 75px; transform: translateX(75px); }\n+.card { width: 20%; height: 75px; transform: translateX(75px); }\n```\n\n`percentBase` 只影响百分比，默认沿用 `width`。请填写实际参考容器的宽度。上例的高度与平移量可能分别依赖容器高度和元素自身的尺寸，因此严格模式会保留它们并提示位置。\n\n`strictPercent: true` 以水平书写模式为前提，仅换算 `width`、`min-width`、`max-width`、`left`、`right`、`margin`、`padding` 和内外边距的物理方向长写。原有的函数限制继续生效。工具无法读取页面布局，嵌套容器的实际宽度仍需自行确认。\n\n### 转换保护\n\n从 v3.1.0 起，以下两种情况会保留原始尺寸，并从已转换数量中排除。VS Code 扩展从 0.1.1 起采用同样的规则。\n\n- **百分比换算**仅处理可识别的布局属性，包括宽高及其上下限、内外边距、定位偏移、间隙、圆角、网格轨道、背景尺寸和位置、二维平移等。允许这些上下文中的 `calc()`、`min()`、`max()`、`clamp()` 和 `var()` 回退值等。边框线宽、阴影、字号、行高、自定义属性定义及未识别的函数保留原值。即使 CSS 允许百分比，实际参照尺寸也可能与设计稿宽度不同。\n- **舍入保护**适用于全部目标单位。默认宽度下，`8px` 保留零位小数时会变成 `0vw`，因此工具保留 `8px`。把精度调到两位即可得到 `0.42vw`。关闭细线保护仍会保留零值和会舍入为零的尺寸。\n\n命令行将前 10 条提示和省略数量写入标准错误流，附带文件路径与行列号。提示不影响成功退出。网页会汇总保留原因，VS Code 可悬停查看详情。\n\n## Node.js API\n\n```js\nconst { convert, convertFile, convertDirectory } = require('px-to-units')\n\nconst css = convert('.card { width: 75px; }', { width: 375 })\nconsole.log(css) // .card { width: 20.0000vw; }\n\nasync function build() {\n    const file = await convertFile({ path: 'card.css', unit: 'rem', base: 16 })\n    const files = await convertDirectory({ path: 'src', output: 'dist', unit: 'vh', height: 900 })\n    console.log(file, files)\n}\n\nbuild().catch(console.error)\n```\n\n`convert` 同步返回 CSS 字符串。`convertFile` 返回输出路径，`convertDirectory` 返回输出文件的绝对路径数组，两个文件方法均为异步函数。\n\n### 在代码中预览\n\n使用 `preview` 查看每处改动和全部警告。`count` 只统计实际换算的尺寸，`changes` 中的行列号指向原文，从 1 开始。\n\n```js\nimport { preview, previewFiles } from 'px-to-units'\n\nconst result = preview('a{width:24px}', { unit: 'rem', precision: 2 })\nconsole.log(result.css)        // a{width:1.50rem}\nconsole.log(result.changes[0]) // { property: 'width', before: '24px', after: '1.50rem', line: 1, column: 9 }\nconsole.log(result.warnings)   // []\n\nfor await (const file of previewFiles({ path: 'src', output: 'dist', unit: 'rem', concurrency: 2 })) {\n    console.log(file.input, file.target, file.count, file.warningCount, file.exists)\n}\n```\n\n`previewFiles` 接受单个文件或目录，逐个返回原文 `source`、转换结果 `css`、路径和统计信息。`exists` 表示检查时目标已经存在。与 `convertDirectory` 一样，可用 `concurrency` 控制目录读写并发数，默认值为 4。\n\n### TypeScript 和转换提示\n\n包内提供 `Unit`、`ConvertOptions`、`FileOptions`、`DirectoryOptions` 和 `ConversionWarning` 类型。预览结果使用 `ConversionPreview`、`ConversionChange` 和 `FilePreview`。\n\n所有 Node.js 方法均可通过 `onWarning` 逐个接收提示，省略回调时保持静默。行列号从 1 开始，文件转换时还提供 `file`。按设置跳过的细线和零值不会产生提示。\n\n```ts\nimport { convert, type ConvertOptions } from 'px-to-units'\n\nconst options: ConvertOptions = {\n    unit: '%',\n    width: 375,\n    precision: 2,\n    onWarning({ code, line, column, message }) {\n        console.warn(code, line, column, message)\n    }\n}\n\nconvert('.card { width: 75px; border: 2px solid; }', options)\n// .card { width: 20.00%; border: 2px solid; }\n```\n\n`UNSUPPORTED_PERCENTAGE` 表示该位置不在百分比换算范围内，`ROUNDED_TO_ZERO` 表示转换会导致非零值归零。\n\n## 升级与兼容\n\n- 从 v2 升级到 v3 时，原有 CLI 命令和 Node.js API 用法保持不变。使用 Vite 插件时请从 `px-to-units/vite` 导入。\n- 从旧包名 `replace-px` 或 `px-convert-vw` 迁移到 `px-to-units` 时，请将代码中的导入改为 `require('px-to-units')`。\n- 安装 `px-to-units` 后，原有脚本仍可使用命令行别名 `px-convert-vw`，源码仓库中仍可使用 `require('./')`。\n- 如果你曾通过 HTTPS 克隆旧仓库，可运行 `git remote set-url origin https://github.com/liuguowei4/px-to-units.git` 更新远程地址。\n- 无参数的 `npm run dev` 和 `node index.js` 继续读取仓库 `package.json` 的 `config`。带参数时按命令行选项执行，例如 `npm run dev -- src -u rem -o dist`。\n- 旧 API 的 `replace`、`divisor` 仍然可用。新代码建议搭配 `unit` 使用 `width`、`height` 或 `base`。\n\n## 测试与性能对比\n\n在源码仓库运行 `npm test` 可执行转换、预览、文件保护、命令行、网页、PostCSS 和 Vite 集成测试。运行 `npm run typecheck` 可验证 CommonJS 和 ESM 的类型声明。\n\n运行 `npm run benchmark` 可测试批量转换耗时和进程峰值内存。也可传入另一份已安装依赖的源码入口，例如 `npm run benchmark -- ../px-to-units-3.1.0/index.js`。脚本使用 320 个 CSS 文件，其中一半含有 px，分别启动独立进程转换，逐个验证输出并清理样本。结果会随设备、文件大小和样式内容变化。\n\n## 开发网页版\n\n运行 `npm ci` 和 `npm run build:web`，然后用静态 HTTP 服务预览 `dist/`。例如，在仓库根目录运行 `python -m http.server 4173 --bind 127.0.0.1 --directory dist` 后打开 `http://127.0.0.1:4173/`。\n\n站点源码位于 `web/`。推送到 `main` 后，[部署工作流](.github/workflows/pages.yml) 会先运行测试，再构建并将静态文件发布到 GitHub Pages。\n",
 	"readmeFilename": "README.md",
 	"_downloads": [
-		812
+		812,
+		1031
 	]
 }
